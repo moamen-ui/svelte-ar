@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { link, dir } from '../site';
-	import { find } from './arabic';
+	import { find, plain } from './arabic';
 	import type { BlockGroup } from './types';
 
 	interface Props {
@@ -57,7 +57,7 @@
 
 							{#if block?.content}
 								<div class="excerpt">
-									<span>{@html excerpt(block.content, query)}</span>
+									<span>{@html excerpt(plain(block.content), query)}</span>
 								</div>
 							{/if}
 						</a>

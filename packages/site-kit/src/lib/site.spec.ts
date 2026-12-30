@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { base, link, local, localize } from './site';
 import { slugify, without_id } from './markdown/utils';
-import { find, terms } from './search/arabic';
+import { find, plain, terms } from './search/arabic';
 import { init, search } from './search/search';
 
 describe('addresses', () => {
@@ -59,6 +59,8 @@ describe('Arabic search', () => {
 
 	it('finds the place to mark', () => {
 		expect(find('تمرير الحالة', 'حاله')).toEqual([8, 4]);
+		expect(find(plain('نحدّث تحديدًا'), 'تحديدا')).toEqual([5, 6]);
+		expect(find('نحدث تحديدا', 'تحديدًا')).toEqual([5, 6]);
 	});
 });
 
