@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { base, link, local, localize } from './site';
 import { slugify, without_id } from './markdown/utils';
 import { find, terms } from './search/arabic';
+import { init, search } from './search/search';
 
 describe('addresses', () => {
 	it('puts the pages of this site under its base, once', () => {
@@ -59,4 +60,21 @@ describe('Arabic search', () => {
 	it('finds the place to mark', () => {
 		expect(find('تمرير الحالة', 'حاله')).toEqual([8, 4]);
 	});
+});
+
+it('finds a section by its Arabic or its English title', () => {
+	const block = (href: string, title: string) => ({
+		href,
+		breadcrumbs: ['التوثيق', 'Svelte', title],
+		content: 'نص',
+		rank: 0
+	});
+	init([
+		block('/docs/svelte/each#Keyed-each-blocks', 'كتل each ذات المفتاح'),
+		block('/docs/svelte/if', '{#if ...}')
+	]);
+
+	for (const query of ['keyed each', 'المفتاح', 'مفتاح']) {
+		expect(search(query, '')[0]?.blocks[0].href).toBe('/docs/svelte/each#Keyed-each-blocks');
+	}
 });

@@ -15,6 +15,11 @@ const map = new Map<string, Block>();
 
 const hrefs = new Map<string, string>();
 
+/** The address of a page or a section holds its English title: many readers search for that */
+function english(block: Block) {
+	return block.href.replace(/^.*[/#]/, '').replace(/-/g, ' ');
+}
+
 /**
  * Initialize the search index
  */
@@ -40,7 +45,7 @@ export function init(blocks: Block[]) {
 		// We'd probably want to test both implementations across browsers if memory usage becomes an issue
 		// TODO: fix the type by updating flexsearch after
 		// https://github.com/nextapps-de/flexsearch/pull/364 is merged and released
-		indexes[block.rank ?? 0].add(block.href, `${title} ${block.content}`);
+		indexes[block.rank ?? 0].add(block.href, `${title} ${english(block)} ${block.content}`);
 
 		hrefs.set(block.breadcrumbs.join('::'), block.href);
 	}
@@ -87,11 +92,13 @@ export function search(query: string, path: string): BlockGroup[] {
 			score +=
 				(matching_parts === -1 ? block_parts.length : matching_parts) * CURRENT_SECTION_BOOST;
 
-			if (block.breadcrumbs.some((text) => exact_match.test(text))) {
+			const titles = [...block.breadcrumbs, english(block)];
+
+			if (titles.some((text) => exact_match.test(text))) {
 				score += EXACT_MATCH_BOOST;
-			} else if (block.breadcrumbs.some((text) => word_match.test(text))) {
+			} else if (titles.some((text) => word_match.test(text))) {
 				score += WORD_MATCH_BOOST;
-			} else if (block.breadcrumbs.some((text) => near_match.test(text))) {
+			} else if (titles.some((text) => near_match.test(text))) {
 				score += NEAR_MATCH_BOOST;
 			}
 

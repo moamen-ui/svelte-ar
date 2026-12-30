@@ -41,7 +41,7 @@
 
 <div class="modal-background"></div>
 
-<dialog class="modal" tabindex="-1" bind:this={modal} on:close>
+<dialog class="modal" dir="rtl" tabindex="-1" bind:this={modal} on:close>
 	<slot />
 </dialog>
 
