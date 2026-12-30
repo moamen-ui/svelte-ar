@@ -1,0 +1,1 @@
+import{E as e,J as t,X as n,_t as r,it as i}from"../chunks/BU6qF_ro.js";import"../chunks/Bmix1VDC.js";import{t as a}from"../chunks/BkkVYIGv.js";var o=n(`<meta name="robots" content="noindex"/>`);function s(n){e(`15h4f4n`,e=>{var n=o();r(()=>{i.title=`الصفحة غير موجودة • Svelte بالعربية`}),t(e,n)}),a(n,{})}export{s as component};

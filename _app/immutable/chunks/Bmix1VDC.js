@@ -1,0 +1,1 @@
+import{Ft as e}from"./BU6qF_ro.js";e();
