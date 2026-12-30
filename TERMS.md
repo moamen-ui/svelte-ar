@@ -117,6 +117,17 @@ The kit writes the titles of the pages of docs and tutorial (tools/titles.json).
 | resolve a promise, reject | «يكتمل الـ promise»؛ «يفشل الـ promise» |
 | `.svelte` file | «ملف `.svelte`» with the code marks |
 | static assets | «الـ assets الثابتة (static)» |
+| fallback value; default value | «قيمة احتياطية (fallback)»؛ «قيمة افتراضية» |
+| nullish; truthy, falsy | «فارغة (nullish)»؛ truthy وfalsy stay English |
+| primitive value; enumerable; arrow function | «قيمة بسيطة (primitive)»؛ «قابل للعدّ (enumerable)»؛ «دالة سهمية (arrow function)» |
+| escape hatch | «مخرج طوارئ (escape hatch)» |
+| analytics; logging | «التحليلات (analytics)»؛ «التسجيل (logging)» |
+| identity function; type arguments | «دالة الهوية (identity function)»؛ «معاملات الأنواع (type arguments)» |
+| renderer; host; crossing; package; iterable; lifecycle; shim; prop-drilling | stay English |
+| demo (link) | «مثال» |
+| minimal implementation | «تنفيذ مبسّط» |
+| control flow | «سير التنفيذ (control flow)» |
+| migrate (verb) | «ينتقل إلى»، «ينقل التطبيق إلى»؛ the noun «الـ migration» |
 | people who are thanked | no guess of their gender |
 
 ## Writing

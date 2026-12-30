@@ -76,6 +76,11 @@
 			justify-content: space-between;
 			gap: 2rem;
 
+			> * {
+				min-width: 0;
+				overflow-wrap: anywhere;
+			}
+
 			.next {
 				text-align: end;
 			}

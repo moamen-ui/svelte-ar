@@ -682,6 +682,20 @@
 			}
 		}
 
+		/* long names, addresses and tables stay inside narrow screens */
+		@media (max-width: 47.9375em) {
+			a,
+			:is(p, li, h1, h2, h3, h4, dd, summary) code {
+				white-space: normal;
+				overflow-wrap: anywhere;
+			}
+
+			table {
+				display: block;
+				overflow-x: auto;
+			}
+		}
+
 		.since p {
 			font: var(--sk-font-ui-medium);
 			text-transform: uppercase;

@@ -130,7 +130,7 @@ def problems(p):
     paragraphs = lambda t: len([x for x in re.split(r'\n\s*\n', t) if x.strip()])
     if paragraphs(be) != paragraphs(ba): w.append(f'paragraphs {paragraphs(be)}->{paragraphs(ba)}')
     left = [l.strip()[:60] for l in bare(ba).split('\n') if len(re.findall(r'[A-Za-z][A-Za-z-]+', l)) >= 6 and not re.search(f'[{A}]', l)
-            and not re.match(r'(https?:|<|—|- <|\|)', l.strip())]
+            and not re.match(r'(https?:|<|—|- <|\||#+ \S+$)', l.strip())]
     if left: w.append(f'English lines {left[:3]}')
     return w + terms(a)
 
