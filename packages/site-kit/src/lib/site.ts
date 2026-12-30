@@ -32,7 +32,8 @@ const posts = new Set([
 function current(pathname: string) {
 	if (pathname === '/docs/kit/configuration') return '/docs/kit/@sveltejs-kit-vite';
 	if (pathname === '/docs/svelte-components') return '/docs/svelte/svelte-files';
-	if (pathname === '/tutorial/svelte/introducing-stores') return '/tutorial/svelte/stores';
+	if (/^\/tutorial\/(?:svelte\/)?introducing-stores$/.test(pathname))
+		return '/tutorial/svelte/stores';
 	if (/^\/docs\/(svelte-|v4-)[\w-]+$/.test(pathname))
 		return pathname.replace('/docs/', '/docs/svelte/');
 	if (/^\/tutorial\/(?!svelte$|kit$)[\w-]+$/.test(pathname))

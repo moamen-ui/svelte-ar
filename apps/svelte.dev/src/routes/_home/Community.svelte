@@ -13,7 +13,7 @@
 		تدعم شركة <a href="https://vercel.com">Vercel</a> و<a href="https://opencollective.com/svelte">
 			متبرعون لا يُحصَون
 		</a>
-		مشروع Svelte، ويطوّره مشرفون (maintainer) بدوام كامل وجزئي، فهو باقٍ. وهو
+		مشروع Svelte، ويطوّره قائمون على المشروع بدوام كامل وجزئي، فهو باقٍ. وهو
 		<a href="https://github.com/sveltejs/svelte">برنامج حر ومفتوح المصدر</a> صادر برخصة MIT.
 	</p>
 </Section>

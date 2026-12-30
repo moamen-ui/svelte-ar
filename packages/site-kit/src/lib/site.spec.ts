@@ -26,6 +26,7 @@ describe('addresses', () => {
 
 	it('follows old addresses', () => {
 		expect(link('/docs/kit/configuration#alias')).toBe(`${base}/docs/kit/@sveltejs-kit-vite#alias`);
+		expect(link('/tutorial/introducing-stores')).toBe(`${base}/tutorial/svelte/stores`);
 		expect(link('/tutorial/state')).toBe(`${base}/tutorial/svelte/state`);
 	});
 

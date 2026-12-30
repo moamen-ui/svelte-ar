@@ -169,6 +169,7 @@ def join(p):
         f = [ours.get(l.split(':')[0], l) if re.match(BLOG, l) else l for l in f]
     else: f = title(f)
     body = re.sub(r'[ \t>]*⟦CODE (\d+)⟧', lambda m: code[int(m[1]) - 1], body)
+    if api: body = body.rstrip() + '\n'
     if api: body = body.replace('⟦API⟧\n', '<div class="from-source" dir="ltr" lang="en">\n\n' + api.strip() + '\n\n</div>\n')
     t = '---\n' + '\n'.join(f) + '\n---\n\n' + body.strip() + '\n'
     for x, y in PATCH.get(p, ()):
@@ -200,5 +201,5 @@ if __name__ == '__main__':
             if c == 'check' and len(sys.argv) > 2:
                 for h in hints(p): print('hint', p, '|', h)
         print('pages', len(todo), 'missing', len(miss), miss[:5], 'with problems', bad)
-        sys.exit(1 if bad or (miss and sys.argv[2:]) else 0)
+        sys.exit(1 if bad or miss else 0)
     else: print(__doc__)

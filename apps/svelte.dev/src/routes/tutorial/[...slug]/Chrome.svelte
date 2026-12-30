@@ -54,7 +54,7 @@
 		disabled={loading || !toggle_terminal}
 		class="terminal raised"
 		onclick={() => toggle_terminal?.()}
-		aria-label="إظهار الـ console أو إخفاؤها"
+		aria-label="إظهار الـ console أو إخفاؤه"
 	>
 		<span class="icon"></span>
 	</button>

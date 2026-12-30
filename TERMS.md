@@ -123,11 +123,19 @@ The kit writes the titles of the pages of docs and tutorial (tools/titles.json).
 | escape hatch | «مخرج طوارئ (escape hatch)» |
 | analytics; logging | «التحليلات (analytics)»؛ «التسجيل (logging)» |
 | identity function; type arguments | «دالة الهوية (identity function)»؛ «معاملات الأنواع (type arguments)» |
-| renderer; host; crossing; package; iterable; lifecycle; shim; prop-drilling | stay English |
+| renderer; host, guest, crossing (of custom renderers); package; iterable; lifecycle; shim; prop-drilling | stay English |
 | demo (link) | «مثال» |
 | minimal implementation | «تنفيذ مبسّط» |
 | control flow | «سير التنفيذ (control flow)» |
 | migrate (verb) | «ينتقل إلى»، «ينقل التطبيق إلى»؛ the noun «الـ migration» |
+| type annotation | «توضيحات الأنواع (type annotation)» |
+| namespace; alias | «فضاء الأسماء (namespace)»؛ «اسم بديل (alias)» |
+| ambient types, ambient module | «الأنواع المحيطة (ambient)»؛ «module محيط» |
+| stack trace; history entry, history stack | «تتبّع المكدّس (stack trace)»؛ «عنصر السجل (history entry)»، «مكدّس السجل» |
+| modal; layout shift; latency | «نافذة حوار (modal)»؛ «اهتزاز التخطيط (layout shift)»؛ «زمن التأخير (latency)» |
+| shallow navigation | «التنقّل الضحل (shallow)»; the feature is «الـ shallow routing» |
+| read-only | «للقراءة فقط» |
+| memoized, curried, peer dependency, reverse proxy, polling, intro, outro | stay English |
 | people who are thanked | no guess of their gender |
 
 ## Writing

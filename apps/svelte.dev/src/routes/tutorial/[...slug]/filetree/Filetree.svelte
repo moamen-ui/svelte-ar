@@ -38,7 +38,7 @@
 			const expected = $solution[name];
 
 			if (expected && type !== expected.type) {
-				modal_text = `المطلوب أن يكون ${name.slice(exercise.scope.prefix.length)} ${kinds[expected.type]}، لا ${kinds[type]}!`;
+				modal_text = `المطلوب لـ ${name.slice(exercise.scope.prefix.length)} هو ${kinds[expected.type]}، لا ${kinds[type]}!`;
 				return;
 			}
 
@@ -149,7 +149,7 @@
 {#if modal_text}
 	<Modal on:close={() => (modal_text = '')}>
 		<div class="modal-contents">
-			<h2>هذا الإجراء غير متاح</h2>
+			<h2>هذا الإجراء غير مسموح</h2>
 			<p>{modal_text}</p>
 			<button class="raised primary" onclick={() => (modal_text = '')}>حسنًا</button>
 		</div>

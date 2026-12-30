@@ -34,7 +34,7 @@
 	class="raised"
 	type="button"
 	aria-pressed={theme.current === 'dark'}
-	aria-label="المظهر الداكن"
+	aria-label="تبديل المظهر الداكن"
 >
 	<span class="icon"></span>
 </button>
