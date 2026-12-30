@@ -15,7 +15,7 @@ const documents = import.meta.glob<string>('./**/*.md', {
 });
 
 const assets = import.meta.glob<string>(
-	['./**/+assets/**', '!**/node_modules', '!**/.svelte-kit'],
+	['./**/+assets/**', '!**/node_modules/**', '!**/.svelte-kit/**'],
 	{
 		// required to include .env tutorial files
 		exhaustive: true,
