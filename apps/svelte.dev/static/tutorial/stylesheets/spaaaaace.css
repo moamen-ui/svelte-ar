@@ -1,8 +1,3 @@
-@font-face {
-	font-family: 'Edge of the Galaxy';
-	src: url('./fonts/edge-of-the-galaxy.woff2') format('woff2');
-}
-
 body {
 	display: flex;
 	flex-direction: column;

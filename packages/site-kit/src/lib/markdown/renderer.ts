@@ -22,6 +22,7 @@ import { language as create_tsx_highlighter } from '@twinkleplop/tsx';
 import { create_highlighter as create_twoslash_highlighter } from '@twinkleplop/twoslash';
 import { language as create_typescript_highlighter } from '@twinkleplop/typescript';
 import { language as create_yaml_highlighter } from '@twinkleplop/yaml';
+import { dir } from '../site.ts';
 import { compress_and_encode_text } from 'gzip';
 import { create_tree_highlighter } from './tree.ts';
 import { link_references, type DocumentationReferences } from './references.ts';
@@ -33,7 +34,8 @@ import {
 	TWINKLEPLOP_LANGUAGE_MAP,
 	slugify,
 	smart_quotes,
-	transform
+	transform,
+	without_id
 } from './utils.ts';
 
 interface SnippetOptions {
@@ -87,7 +89,7 @@ function blockquote(this: marked.Renderer, token: marked.Tokens.Blockquote) {
 	let content = this.parser?.parse(token.tokens) ?? '';
 
 	if (content.includes('[!LEGACY]')) {
-		content = `<details class="legacy"><summary>Legacy mode</summary>${content.replace('[!LEGACY]', '')}</details>`;
+		content = `<details class="legacy"><summary>الـ legacy mode</summary>${content.replace('[!LEGACY]', '')}</details>`;
 	}
 
 	if (content.includes('[!DETAILS]')) {
@@ -120,12 +122,12 @@ const docs_markdown = new marked.Marked({
 			}
 
 			if (options.copy) {
-				controls += `<button class="copy-to-clipboard raised" title="Copy to clipboard" aria-label="Copy to clipboard"></button>`;
+				controls += `<button class="copy-to-clipboard raised" title="نسخ" aria-label="نسخ"></button>`;
 			}
 
 			if (controls) controls = `<div class="controls">${controls}</div>`;
 
-			return `<div class="code-block">${controls}${highlight_source(source, lang)}</div>`;
+			return `<div class="code-block" dir="ltr">${controls}${highlight_source(source, lang)}</div>`;
 		}
 	}
 });
@@ -648,12 +650,12 @@ export async function render_content_markdown(
 				});
 
 				return `
-					<div class="code-block">
+					<div class="code-block" dir="ltr">
 						<div class="controls">
-							<div class="tabs" role="tablist" aria-label="Files">${buttons.join('')}</div>
-							<div class="open-in-playground"><a href="/playground/untitled#${current_block.hash}">Open <span class="if-large">in playground</span></a></div>
-							${current_block.converted ? `<input class="ts-toggle raised" checked title="Toggle language" type="checkbox" aria-label="Toggle JS/TS">` : ``}
-							<button class="copy-to-clipboard raised" title="Copy to clipboard" aria-label="Copy to clipboard"></button>
+							<div class="tabs" role="tablist" aria-label="الملفات">${buttons.join('')}</div>
+							<div class="open-in-playground"><a href="/playground/untitled#${current_block.hash}">افتح <span class="if-large">في الـ playground</span></a></div>
+							${current_block.converted ? `<input class="ts-toggle raised" checked title="تبديل اللغة" type="checkbox" aria-label="تبديل JS/TS">` : ``}
+							<button class="copy-to-clipboard raised" title="نسخ" aria-label="نسخ"></button>
 						</div>`;
 			} else if (text.trim() === '<!-- codeblock:end -->') {
 				current_block = null;
@@ -662,15 +664,16 @@ export async function render_content_markdown(
 
 			return text;
 		},
-		heading({ tokens, depth }) {
+		heading({ tokens, depth, text: source }) {
 			const text = this.parser!.parseInline(tokens);
-			const html = text.replace(/<\/?code>/g, '');
+			const id = / \[#[^\]\s]+\]$/.exec(source)?.[0];
+			const html = without_id(text).replace(/<\/?code>/g, '');
 
-			headings[depth - 1] = slugify(text);
+			headings[depth - 1] = slugify(id ?? text);
 			headings.length = depth;
 			const slug = headings.filter(Boolean).join('-');
 
-			return `<h${depth} id="${slug}"><span>${html}</span><a href="#${slug}" class="permalink" aria-label="permalink"></a></h${depth}>`;
+			return `<h${depth} id="${slug}"><span dir="${dir(html)}">${html}</span><a href="#${slug}" class="permalink" aria-label="رابط هذا القسم"></a></h${depth}>`;
 		},
 		code() {
 			const block = current_block ?? codeblocks.shift()!;
@@ -683,7 +686,7 @@ export async function render_content_markdown(
 				html = `<div id="${file.panel_id}" aria-labelledby="${file.tab_id}" role="tabpanel" data-visible="${file.selected}">`;
 			} else {
 				// single file
-				html = `<div class="code-block">`;
+				html = `<div class="code-block" dir="ltr">`;
 
 				const needs_controls = file.name !== null || file.can_copy || file.rendered.length > 1;
 
@@ -695,11 +698,11 @@ export async function render_content_markdown(
 					}
 
 					if (file.rendered.length > 1) {
-						html += `<input class="ts-toggle raised" checked title="Toggle language" type="checkbox" aria-label="Toggle JS/TS">`;
+						html += `<input class="ts-toggle raised" checked title="تبديل اللغة" type="checkbox" aria-label="تبديل JS/TS">`;
 					}
 
 					if (file.can_copy) {
-						html += `<button class="copy-to-clipboard raised" title="Copy to clipboard" aria-label="Copy to clipboard"></button>`;
+						html += `<button class="copy-to-clipboard raised" title="نسخ" aria-label="نسخ"></button>`;
 					}
 
 					html += '</div>';

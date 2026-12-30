@@ -65,8 +65,8 @@
 	.banner {
 		position: fixed;
 		top: 0;
-		left: 0;
-		right: 0;
+		inset-inline-start: 0;
+		inset-inline-end: 0;
 		z-index: 80;
 		display: flex;
 		justify-content: center;
@@ -82,7 +82,7 @@
 
 	button {
 		position: absolute;
-		right: var(--sk-page-padding-side);
+		inset-inline-end: var(--sk-page-padding-side);
 		height: 100%;
 		width: 3.2rem;
 		height: 3.2rem;
@@ -125,7 +125,7 @@
 		}
 
 		button {
-			right: 1rem;
+			inset-inline-end: 1rem;
 		}
 
 		.large {

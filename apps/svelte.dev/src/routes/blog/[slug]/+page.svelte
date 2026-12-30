@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { Text } from '@sveltejs/site-kit/components';
 	import { setupDocsHovers } from '@sveltejs/site-kit/docs';
 	import Byline from '../Byline.svelte';
@@ -10,15 +9,11 @@
 </script>
 
 <svelte:head>
-	<title>{data.metadata.title}</title>
+	<title>{data.metadata.title} • مدونة Svelte</title>
 
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={data.metadata.title} />
-	<meta name="twitter:description" content={data.metadata.description} />
 	<meta name="description" content={data.metadata.description} />
-
-	<meta name="twitter:image" content="https://svelte.dev/blog/{page.params.slug}/card.png" />
-	<meta name="og:image" content="https://svelte.dev/blog/{page.params.slug}/card.png" />
+	<meta property="og:title" content={data.metadata.title} />
+	<meta property="og:description" content={data.metadata.description} />
 </svelte:head>
 
 <article>
@@ -58,8 +53,9 @@
 			}
 
 			aside {
-				float: right;
-				margin: 0 0 1em 1em;
+				float: inline-end;
+				margin-block: 0 1em;
+				margin-inline: 1em 0;
 				width: 16rem;
 				z-index: 2;
 				color: var(--sk-fg-4);
@@ -116,7 +112,7 @@
 			.max {
 				width: 100vw;
 				/* padding: 0 var(--sk-page-padding-side); */
-				margin-left: calc(var(--sk-page-content-width) / 2 - 50vw);
+				margin-inline-start: calc(var(--sk-page-content-width) / 2 - 50vw);
 				text-align: center;
 
 				& > * {

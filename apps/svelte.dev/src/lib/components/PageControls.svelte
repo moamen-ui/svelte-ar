@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/state';
+	import { link, dir, site } from '@sveltejs/site-kit/site';
 	import { Icon } from '@sveltejs/site-kit/components';
 
 	interface Props {
 		repo: string;
-		llms?: boolean;
 		prev: null | {
 			path: string;
 			title: string;
@@ -15,33 +14,28 @@
 		};
 	}
 
-	let { repo, prev, next, llms }: Props = $props();
+	let { repo, prev, next }: Props = $props();
 </script>
 
 <p class="edit">
-	<a href={repo}>
-		<Icon name="edit" /> Edit this page on GitHub
+	<a href="{site.repo}/edit/main/{repo}">
+		<Icon name="edit" /> اقترح تعديلًا على ترجمة هذه الصفحة
 	</a>
-	{#if llms}
-		<a href={page.url.pathname.replace(/\/$/, '') + '.md'}>
-			<Icon name="contents" /> View as Markdown
-		</a>
-	{/if}
 </p>
 
 <div class="controls">
 	<div class="flex">
-		<span class:faded={!prev}>previous</span>
-		<span class="next" class:faded={!next}>next</span>
+		<span class:faded={!prev}>السابق</span>
+		<span class="next" class:faded={!next}>التالي</span>
 	</div>
 
 	<div class="flex">
 		{#if prev}
-			<a href={prev.path}>{prev.title}</a>
+			<a href={link(prev.path)}><bdi dir={dir(prev.title)}>{prev.title}</bdi></a>
 		{/if}
 
 		{#if next}
-			<a class="next" href={next.path}>{next.title}</a>
+			<a class="next" href={link(next.path)}><bdi dir={dir(next.title)}>{next.title}</bdi></a>
 		{/if}
 	</div>
 </div>
@@ -56,17 +50,17 @@
 		a {
 			text-decoration: none;
 			&:first-of-type {
-				margin-right: 5rem;
+				margin-inline-end: 5rem;
 			}
 		}
 
 		:global(svg) {
 			position: relative;
 			top: -0.1rem;
-			left: 0.3rem;
+			inset-inline-start: 0.3rem;
 			width: 1.4rem;
 			height: 1.4rem;
-			margin-right: 0.5rem;
+			margin-inline-end: 0.5rem;
 		}
 	}
 
@@ -83,7 +77,7 @@
 			gap: 2rem;
 
 			.next {
-				text-align: right;
+				text-align: end;
 			}
 
 			.next:first-child {

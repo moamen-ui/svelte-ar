@@ -12,6 +12,9 @@ The main shell of the application. It provides a slot for the top navigation, th
 	import type { Snippet } from 'svelte';
 	import ModalOverlay from './ModalOverlay.svelte';
 
+	import TranslationStrip from './TranslationStrip.svelte';
+	import { site } from '../site';
+
 	let {
 		nav_visible = true,
 		top_nav,
@@ -33,6 +36,10 @@ The main shell of the application. It provides a slot for the top navigation, th
 
 {#if nav_visible}
 	<SkipLink href="#main" />
+
+	{#if site.strip}
+		<TranslationStrip />
+	{/if}
 
 	{@render top_nav?.()}
 {/if}
@@ -58,7 +65,7 @@ The main shell of the application. It provides a slot for the top navigation, th
 
 	@media (min-width: 52em) {
 		main {
-			padding-top: var(--sk-nav-height);
+			padding-top: calc(var(--sk-nav-height) + var(--sk-strip-height));
 			padding-bottom: var(--sk-banner-height);
 		}
 	}

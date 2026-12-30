@@ -1,5 +1,6 @@
 import { create_summary, docs } from '#lib/server/content.ts';
 import { redirect } from '@sveltejs/kit';
+import { link } from '@sveltejs/site-kit/site';
 import { error } from '@sveltejs/kit';
 
 export async function load({ params }) {
@@ -8,7 +9,7 @@ export async function load({ params }) {
 	if (!document) {
 		// in many cases, https://svelte.dev/docs/foo is now https://svelte.dev/docs/svelte/foo
 		if (docs.pages[`docs/svelte/${params.path}`]) {
-			redirect(308, `/docs/svelte/${params.path}`);
+			redirect(308, link(`/docs/svelte/${params.path}`));
 		}
 
 		error(404, 'Not found');

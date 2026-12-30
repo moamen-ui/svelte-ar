@@ -45,7 +45,7 @@ describe('expanded type placeholders', () => {
 
 		expect(markdown.startsWith('An extension of the Vite options.\n\n## adapter\n\n')).toBe(true);
 		const html = await render_content_markdown('config.md', markdown, { check: false });
-		expect(html).toContain('<h2 id="adapter"><span>adapter</span>');
+		expect(html).toContain('<h2 id="adapter"><span dir="ltr">adapter</span>');
 	});
 
 	test('preserves spacing for empty comments and multiple overloads', async () => {

@@ -1,4 +1,5 @@
 <script>
+	import { link } from '@sveltejs/site-kit/site';
 	import { Icon } from '@sveltejs/site-kit/components';
 	// @ts-expect-error
 	import MachineDesktop from './svelte-machine-desktop.png?w=1200;2000;2800;4400&format=avif;webp;png&as=picture';
@@ -8,8 +9,8 @@
 
 <div class="hero">
 	<div class="hero-content">
-		<h1>web development for the rest of us</h1>
-		<a href="/docs" class="cta">get started <Icon name="arrow-right" /></a>
+		<h1>تطوير الويب لنا جميعًا</h1>
+		<a href={link('/docs')} class="cta">ابدأ الآن <Icon name="arrow-right" /></a>
 	</div>
 
 	<picture class="machine">
@@ -38,7 +39,7 @@
 		<source srcset={MachineMobile.sources.webp} width="2208" height="936" type="image/webp" />
 		<source srcset={MachineMobile.sources.png} width="2208" height="936" type="image/png" />
 		<img
-			alt="The Svelte compiler packaging up your component code"
+			alt="مصرّف Svelte يحزم شيفرة الـ components"
 			src={MachineMobile.img.src}
 			fetchpriority="high"
 		/>
@@ -57,7 +58,7 @@
 			position: absolute;
 			width: 100%;
 			height: 200%;
-			left: 0;
+			inset-inline-start: 0;
 			top: -8rem; /* prevent cutoff on overscroll */
 			background:
 				linear-gradient(to bottom, transparent, var(--sk-bg-1)),
@@ -141,10 +142,12 @@
 			--width: clamp(60rem, 50vw, 80rem);
 			align-items: start;
 			position: absolute;
-			width: var(--width);
+			/* the free place in the picture is at the left */
+			width: fit-content;
+			max-width: var(--width);
 			left: calc(0.5 * (100% - min(100vw, 120rem)) + var(--sk-page-padding-side));
 			top: calc(8vw - 2rem);
-			text-align: left;
+			text-align: start;
 		}
 
 		.hero {

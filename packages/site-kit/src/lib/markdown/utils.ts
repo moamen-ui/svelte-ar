@@ -53,7 +53,7 @@ export function is_in_code_block(body: string, index: number) {
  */
 export function clean(markdown: string) {
 	return (
-		markdown
+		without_id(markdown)
 			.replace(/(?:^|b)\*\*(.+?)\*\*(?:\b|$)/g, '$1') // bold
 			.replace(/(?:^|b)_(.+?)_(?:\b|$)/g, '$1') // Italics
 			.replace(/(?:^|b)\*(.+?)\*(?:\b|$)/g, '$1') // Italics
@@ -92,7 +92,17 @@ export function decode_html_entities(text: string): string {
 		});
 }
 
+/** Translated headings carry the id of the English one: `## النص [#English-slug]` */
+const heading_id = /\s*\[#([^\]\s]+)\]\s*$/;
+
+export function without_id(heading: string) {
+	return heading.replace(heading_id, '');
+}
+
 export const slugify = (str: string) => {
+	const id = heading_id.exec(str)?.[1];
+	if (id) return id;
+
 	return (
 		decode_html_entities(clean(str).replace(/(’|&rsquo;)/g, "'"))
 			// removes <code>...</code> or <em>...</em> etc, but leaves the contents intact

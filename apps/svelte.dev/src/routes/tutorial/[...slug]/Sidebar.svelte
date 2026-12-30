@@ -23,7 +23,7 @@
 	let show_modal = false;
 </script>
 
-<section bind:this={sidebar}>
+<section dir="rtl" bind:this={sidebar}>
 	<div
 		class="text"
 		on:copy={(e) => {
@@ -78,7 +78,7 @@
 		</div>
 
 		<PageControls
-			repo="https://github.com/sveltejs/svelte.dev/edit/main/apps/svelte.dev/content/{exercise.dir}"
+			repo="apps/svelte.dev/content/{exercise.dir}/index.md"
 			prev={exercise.prev && {
 				title: exercise.prev.title,
 				path: `/tutorial/${exercise.prev.slug}`
@@ -94,12 +94,9 @@
 {#if show_modal}
 	<Modal on:close={() => (show_modal = false)}>
 		<div class="modal-contents">
-			<h2>Copy and paste is currently disabled!</h2>
+			<h2>النسخ واللصق متوقفان الآن!</h2>
 
-			<p>
-				We recommend typing the code into the editor to complete the exercise, as this results in
-				better retention and understanding.
-			</p>
+			<p>ننصحك بكتابة الشيفرة بنفسك في المحرر لإكمال التمرين، فذلك أعون على التذكر والفهم.</p>
 			<label>
 				<input
 					type="checkbox"
@@ -107,10 +104,10 @@
 						session_storage.set(copy_enabled, e.currentTarget.checked ? 'true' : '');
 					}}
 				/>
-				enable copy-and-paste for the duration of this session
+				فعّل النسخ واللصق حتى نهاية هذه الجلسة
 			</label>
 
-			<button class="raised primary" on:click={() => (show_modal = false)}>OK</button>
+			<button class="raised primary" on:click={() => (show_modal = false)}>حسنًا</button>
 		</div>
 	</Modal>
 {/if}
@@ -133,7 +130,7 @@
 			[data-file],
 			.filename {
 				cursor: pointer;
-				text-align: left;
+				text-align: start;
 
 				&::before {
 					position: relative;
@@ -142,7 +139,7 @@
 					width: 1rem;
 					height: 1rem;
 					top: 0.1rem;
-					margin-right: 0.5rem;
+					margin-inline-end: 0.5rem;
 					background: currentColor;
 					mask: url(icons/file) 50% 50% no-repeat;
 					mask-size: 100%;
@@ -171,7 +168,7 @@
 
 	@media (max-width: 49.9375em) {
 		.text {
-			border-right: none;
+			border-inline-end: none;
 		}
 	}
 

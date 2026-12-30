@@ -10,6 +10,7 @@
 	import { escape_html } from '#lib/utils/escape.js';
 	import { page } from '$app/state';
 	import { get_topic_title } from '#lib/topics.ts';
+	import { dir } from '@sveltejs/site-kit/site';
 	import RelatedLinks from '#lib/components/RelatedLinks.svelte';
 
 	let { data } = $props();
@@ -18,11 +19,7 @@
 
 	let content = $state() as HTMLElement;
 
-	const repo = $derived.by(() => {
-		const name = data.document.slug.split('/')[1];
-		const link = 'docs/' + data.document.file.split('/').slice(2).join('/');
-		return `https://github.com/sveltejs/${name}/edit/main/documentation/${link}`;
-	});
+	const repo = $derived(`apps/svelte.dev/content/${data.document.file}`);
 
 	const topic_title = $derived(get_topic_title(page.params.topic));
 
@@ -62,35 +59,23 @@
 </script>
 
 <svelte:head>
-	<title>{data.document.metadata.title} • {topic_title} Docs</title>
-
-	<link
-		rel="alternate"
-		type="text/markdown"
-		href="https://svelte.dev/docs/{page.params.topic}/{page.params.path}.md"
-	/>
-
-	<meta name="twitter:title" content="{data.document.metadata.title} • {topic_title} Docs" />
+	<title>{data.document.metadata.title} • توثيق {topic_title}</title>
 	<meta
-		name="twitter:description"
-		content="{data.document.metadata.title} • {topic_title} documentation"
+		name="description"
+		content="{data.document.metadata.title} • توثيق {topic_title} بالعربية"
 	/>
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="description" content="{data.document.metadata.title} • {topic_title} documentation" />
-	<meta
-		name="twitter:image"
-		content="https://svelte.dev/docs/{page.params.topic}/{page.params.path}/card.png"
-	/>
-	<meta
-		name="og:image"
-		content="https://svelte.dev/docs/{page.params.topic}/{page.params.path}/card.png"
-	/>
+	<meta property="og:title" content="{data.document.metadata.title} • توثيق {topic_title}" />
 </svelte:head>
 
 <div id="docs-content" {@attach legacy_details}>
 	<header>
 		<Breadcrumbs breadcrumbs={data.document.breadcrumbs.slice(1)} />
-		<h1>{@html escape_html(data.document.metadata.title).replaceAll('/', '/<wbr>')}</h1>
+		<h1
+			dir={dir(data.document.metadata.title)}
+			class:code={dir(data.document.metadata.title) === 'ltr'}
+		>
+			{@html escape_html(data.document.metadata.title).replaceAll('/', '/<wbr>')}
+		</h1>
 
 		{#if data.related}
 			<RelatedLinks links={data.related} />
@@ -107,7 +92,6 @@
 	</div>
 
 	<PageControls
-		llms
 		{repo}
 		prev={data.document.prev && {
 			title: data.document.prev.title,
@@ -119,3 +103,9 @@
 		}}
 	/>
 </div>
+
+<style>
+	h1.code {
+		width: fit-content;
+	}
+</style>

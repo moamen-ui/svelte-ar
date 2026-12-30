@@ -2,6 +2,10 @@ import { error } from '@sveltejs/kit';
 import { blog_posts, docs } from '#lib/server/content.ts';
 import { render_content } from '#lib/server/renderer.ts';
 
+export function entries() {
+	return blog_posts.map((post) => ({ slug: post.slug.split('/').pop() ?? '' }));
+}
+
 export async function load({ params }) {
 	const document = blog_posts.find((document) => document.slug === `blog/${params.slug}`);
 

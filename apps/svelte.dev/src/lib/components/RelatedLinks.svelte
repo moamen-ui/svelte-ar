@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { link as to, dir } from '@sveltejs/site-kit/site';
+
 	interface Props {
 		links: Array<{ path: string; breadcrumbs: string[] }>;
 	}
@@ -7,14 +9,14 @@
 </script>
 
 <div class="related-links">
-	<h2>See also</h2>
+	<h2>انظر أيضًا</h2>
 
 	<ul>
 		{#each links as link}
 			<li>
-				<a href={link.path}>
+				<a href={to(link.path)}>
 					{#each link.breadcrumbs as breadcrumb}
-						<span>{breadcrumb}</span>
+						<span><bdi dir={dir(breadcrumb)}>{breadcrumb}</bdi></span>
 					{/each}
 				</a>
 			</li>

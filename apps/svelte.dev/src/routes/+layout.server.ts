@@ -1,13 +1,13 @@
-import { PRERENDER } from '$app/env/private';
 import { docs, index } from '#lib/server/content.ts';
-import type { BannerData, NavigationLink } from '@sveltejs/site-kit';
+import { get_slug } from './tutorial/[...slug]/content.server.ts';
+import type { NavigationLink } from '@sveltejs/site-kit';
 
-// by default, all pages are prerendered
-export const prerender = PRERENDER !== 'false';
+// every page is a file: there is no server
+export const prerender = true;
 
 const nav_links: NavigationLink[] = [
 	{
-		title: 'Docs',
+		title: 'التوثيق',
 		slug: 'docs',
 		sections: [
 			docs.topics['docs/svelte'],
@@ -27,16 +27,7 @@ const nav_links: NavigationLink[] = [
 		}))
 	},
 	{
-		title: 'Playground',
-		slug: 'playground',
-		match: /^\/(playground|apps)(\/|$)/,
-		sections: [
-			{ title: 'Create new app', path: '/playground', match: false, sections: [] },
-			{ title: 'Your saved apps', path: '/apps', match: /^\/apps$/, sections: [] }
-		]
-	},
-	{
-		title: 'Tutorial',
+		title: 'الدليل التفاعلي',
 		slug: 'tutorial',
 		sections: index.tutorial.children.map((topic) => ({
 			title: topic.metadata.title,
@@ -44,40 +35,28 @@ const nav_links: NavigationLink[] = [
 				title: section.metadata.title,
 				sections: section.children.map((page) => ({
 					title: page.metadata.title,
-					path:
-						'/tutorial/' +
-						(page.slug.includes('sveltekit/') ? 'kit' : 'svelte') +
-						'/' +
-						page.slug.split('/').pop()
+					path: '/' + get_slug(topic, page)
 				}))
 			}))
 		}))
 	},
 	{
-		title: 'Packages',
-		slug: 'packages'
+		title: 'المدونة',
+		slug: 'blog'
+	},
+	// these two are on svelte.dev
+	{
+		title: 'Playground',
+		slug: 'playground'
 	},
 	{
-		title: 'Blog',
-		slug: 'blog'
+		title: 'الحزم',
+		slug: 'packages'
 	}
 ];
 
-const banner: BannerData = {
-	id: 'ljubljana-2026-tickets-available',
-	start: new Date('1 August, 2026 00:00:00 UTC'),
-	end: new Date('20 November, 2026 23:59:59 UTC'),
-	arrow: true,
-	content: {
-		lg: 'Svelte Summit Ljubljana and online, Nov 19-20: Tickets now available!',
-		sm: 'Svelte Summit Nov 19-20'
-	},
-	href: 'https://www.sveltesummit.com/'
-};
-
 export const load = async () => {
 	return {
-		nav_links,
-		banner
+		nav_links
 	};
 };

@@ -23,6 +23,7 @@
 	const hidden = new Set(['__client.js', 'node_modules', '__delete']);
 
 	let modal_text = $state('');
+	const kinds = { file: 'ملف', directory: 'مجلد' };
 
 	const collapsed = writable({} as Record<string, boolean>);
 
@@ -37,20 +38,20 @@
 			const expected = $solution[name];
 
 			if (expected && type !== expected.type) {
-				modal_text = `${name.slice(exercise.scope.prefix.length)} should be a ${expected.type}, not a ${type}!`;
+				modal_text = `المطلوب أن يكون ${name.slice(exercise.scope.prefix.length)} ${kinds[expected.type]}، لا ${kinds[type]}!`;
 				return;
 			}
 
 			if (!constraints.can_create.has(name)) {
 				modal_text =
-					'Only the following files and folders are allowed to be created in this exercise:\n' +
+					'لا يمكن في هذا التمرين إنشاء ملفات أو مجلدات غير هذه:\n' +
 					Array.from(constraints.can_create).join('\n');
 				return;
 			}
 
 			const existing = workspace.files.find((file) => file.name === name);
 			if (existing) {
-				modal_text = `A ${existing.type} already exists with this name`;
+				modal_text = `يوجد ${kinds[existing.type]} بهذا الاسم بالفعل`;
 				return;
 			}
 
@@ -68,20 +69,20 @@
 			const new_full_name = to_rename.name.slice(0, -to_rename.basename.length) + new_name;
 
 			if (workspace.files.some((f) => f.name === new_full_name)) {
-				modal_text = `A file or folder named ${new_full_name} already exists`;
+				modal_text = `يوجد ملف أو مجلد باسم ${new_full_name} بالفعل`;
 				return;
 			}
 
 			if (!constraints.can_create.has(new_full_name)) {
 				modal_text =
-					'Only the following files and folders are allowed to be created in this exercise:\n' +
+					'لا يمكن في هذا التمرين إنشاء ملفات أو مجلدات غير هذه:\n' +
 					Array.from(constraints.can_create).join('\n');
 				return;
 			}
 
 			if (exercise.a[to_rename.name] && !constraints.can_remove.has(to_rename.name)) {
 				modal_text =
-					'Only the following files and folders are allowed to be removed in this exercise:\n' +
+					'لا يمكن في هذا التمرين حذف ملفات أو مجلدات غير هذه:\n' +
 					Array.from(constraints.can_remove).join('\n');
 				return;
 			}
@@ -93,7 +94,7 @@
 		remove: async (file) => {
 			if (exercise.a[file.name] && !constraints.can_remove.has(file.name)) {
 				modal_text =
-					'Only the following files and folders are allowed to be deleted in this tutorial chapter:\n' +
+					'لا يمكن في هذا الفصل حذف ملفات أو مجلدات غير هذه:\n' +
 					Array.from(constraints.can_remove).join('\n');
 				return;
 			}
@@ -148,9 +149,9 @@
 {#if modal_text}
 	<Modal on:close={() => (modal_text = '')}>
 		<div class="modal-contents">
-			<h2>This action is not allowed</h2>
+			<h2>هذا الإجراء غير متاح</h2>
 			<p>{modal_text}</p>
-			<button class="raised primary" onclick={() => (modal_text = '')}>OK</button>
+			<button class="raised primary" onclick={() => (modal_text = '')}>حسنًا</button>
 		</div>
 	</Modal>
 {/if}

@@ -6,6 +6,7 @@
 	import { expoOut, quintOut } from 'svelte/easing';
 	import type { TransitionConfig } from 'svelte/transition';
 	import Icon from '../components/Icon.svelte';
+	import { link as to } from '../site';
 	import MobileSubMenu from './MobileSubMenu.svelte';
 	import type { NavigationLink } from '../types';
 	import ModalOverlay from '../components/ModalOverlay.svelte';
@@ -120,7 +121,7 @@
 						<ul>
 							{#each links as link}
 								<li>
-									<a href="/{link.slug}">
+									<a href={to(`/${link.slug}`)}>
 										{link.title}
 									</a>
 
@@ -140,7 +141,7 @@
 
 												nav_context_instance?.scrollToActive();
 											}}
-											aria-label="Show {link.title} submenu"
+											aria-label="القائمة الفرعية: {link.title}"
 										>
 											<Icon name="arrow-right-chevron" size={18} />
 										</button>
@@ -152,7 +153,7 @@
 						<hr />
 
 						<ul>
-							<li><a href="/chat">Discord</a></li>
+							<li><a href={to('/chat')}>Discord</a></li>
 							<li><a href="https://bsky.app/profile/svelte.dev">Bluesky</a></li>
 							<li>
 								<a href="https://github.com/sveltejs">GitHub</a>
@@ -180,7 +181,7 @@
 					<span class="raised">
 						<Icon name="arrow-left" size={18} />
 					</span>
-					<span>Back to main menu</span>
+					<span>العودة إلى القائمة الرئيسية</span>
 				</button>
 			</div>
 		</div>
@@ -194,7 +195,7 @@
 
 		display: block;
 		position: fixed;
-		left: 0px;
+		inset-inline-start: 0px;
 		bottom: var(--bottom, var(--sk-nav-height));
 		z-index: 100;
 		width: 100%;
@@ -218,7 +219,7 @@
 	.menu-background {
 		position: absolute;
 		width: 100%;
-		left: 0;
+		inset-inline-start: 0;
 		bottom: 0;
 		height: 99.5%;
 		border-radius: 1rem 1rem 0 0;
@@ -267,7 +268,7 @@
 		}
 
 		&.offset {
-			transform: translate3d(-50%, 0, 0);
+			transform: translate3d(50%, 0, 0);
 		}
 
 		& > * {
@@ -310,7 +311,7 @@
 	.back-button {
 		position: absolute;
 		bottom: 0;
-		right: 0;
+		inset-inline-end: 0;
 		display: flex;
 		align-items: center;
 		justify-content: start;

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { link, dir } from '../site';
+	import { find } from './arabic';
 	import type { BlockGroup } from './types';
 
 	interface Props {
@@ -14,7 +16,7 @@
 	}
 
 	function excerpt(content: string, query: string) {
-		const index = content.toLowerCase().indexOf(query.toLowerCase());
+		const [index, length] = find(content, query);
 		if (index === -1) {
 			return `${escape(content.slice(0, 150))}`;
 		}
@@ -24,13 +26,10 @@
 				? `${escape(content.slice(index - 35, index))}`
 				: `<span class="spacer"></span>${escape(content.slice(0, index))}`;
 		const suffix = escape(
-			content.slice(
-				index + query.length,
-				index + query.length + (130 - (prefix.length + query.length))
-			)
+			content.slice(index + length, index + length + (130 - (prefix.length + length)))
 		);
 
-		return prefix + `<mark>${escape(content.slice(index, index + query.length))}</mark>` + suffix;
+		return prefix + `<mark>${escape(content.slice(index, index + length))}</mark>` + suffix;
 	}
 </script>
 
@@ -39,17 +38,21 @@
 		<li>
 			<details open>
 				<summary>
-					{#each group.breadcrumbs as breadcrumb}<span>{breadcrumb}</span>{/each}
+					{#each group.breadcrumbs as breadcrumb}<span>
+							<bdi dir={dir(breadcrumb)}>{breadcrumb}</bdi>
+						</span>{/each}
 				</summary>
 				<ul>
 					{#each group.blocks as block (block.href)}
 						<a
 							class:fragment={block.breadcrumbs.length > 4}
-							href={block.href}
+							href={link(block.href)}
 							onclick={() => onselect?.(block.href)}
 						>
 							<strong>
-								{#each block.breadcrumbs.slice(2) as t}<span>{t}</span>{/each}
+								{#each block.breadcrumbs.slice(2) as t}<span>
+										<bdi dir={dir(t)}>{t}</bdi>
+									</span>{/each}
 							</strong>
 
 							{#if block?.content}
@@ -94,7 +97,7 @@
 			&::after {
 				content: '';
 				position: absolute;
-				right: 1.6rem;
+				inset-inline-end: 1.6rem;
 				top: calc(50% - 1rem);
 				width: 2rem;
 				height: 2rem;
@@ -123,7 +126,8 @@
 		display: block;
 		text-decoration: none;
 		line-height: 1;
-		padding: 1.2rem var(--padding) 1.2rem calc(4rem + var(--padding));
+		padding-block: 1.2rem;
+		padding-inline: calc(4rem + var(--padding)) var(--padding);
 		overflow: hidden;
 		background: var(--background);
 		font: var(--sk-font-ui-medium);
@@ -134,7 +138,7 @@
 			position: absolute;
 			width: 5rem;
 			top: 0;
-			left: 0;
+			inset-inline-start: 0;
 			height: 100%;
 			background: currentColor;
 			mask: url(icons/document) no-repeat 50% 50%;
@@ -183,7 +187,7 @@
 		.excerpt {
 			position: relative;
 			width: calc(100% + 1rem);
-			left: -0.5rem;
+			inset-inline-start: -0.5rem;
 			overflow: hidden;
 
 			&::before,
@@ -196,14 +200,14 @@
 			}
 
 			&::before {
-				left: 0;
-				background: linear-gradient(to left, transparent, var(--background));
+				inset-inline-start: 0;
+				background: linear-gradient(to right, transparent, var(--background));
 			}
 
 			&::after {
-				right: 0;
+				inset-inline-end: 0;
 
-				background: linear-gradient(to right, transparent, var(--background));
+				background: linear-gradient(to left, transparent, var(--background));
 			}
 
 			span {

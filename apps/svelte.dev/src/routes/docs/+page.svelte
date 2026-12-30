@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { link } from '@sveltejs/site-kit/site';
 
 	// The old Svelte 3 docs used one giant docs page for everything, with hashes marking sections.
 	// This mapping does a best effort to redirect to the new docs.
@@ -46,7 +47,7 @@
 		if (!hash) return;
 
 		for (const [old_id, new_id] of mappings) {
-			if (hash === old_id) return `/docs/svelte/${new_id}`;
+			if (hash === old_id) return link(`/docs/svelte/${new_id}`);
 		}
 	}
 
@@ -59,62 +60,59 @@
 </script>
 
 <svelte:head>
-	<title>Docs • Svelte</title>
+	<title>التوثيق • Svelte بالعربية</title>
+	<meta name="description" content="توثيق Svelte وSvelteKit بالعربية" />
 </svelte:head>
 
 <div class="page">
-	<h1>Documentation</h1>
+	<h1>التوثيق</h1>
 	<p>
-		Head to the <a href="/docs/svelte">Svelte</a> or <a href="/docs/kit">SvelteKit</a> reference docs,
-		or choose your adventure:
+		انتقل إلى توثيق <a href={link('/docs/svelte')}>Svelte</a> أو
+		<a href={link('/docs/kit')}>SvelteKit</a>، أو اختر من أين تبدأ:
 	</p>
 
 	<div class="options">
-		<a href="/tutorial">
-			<h2>I&rsquo;m brand new here</h2>
+		<a href={link('/tutorial')}>
+			<h2>أنا جديد تمامًا هنا</h2>
+			<p>نوصيك بالبدء بالدليل التفاعلي، وهو يعلّمك استخدام Svelte هنا في متصفحك مباشرةً.</p>
+		</a>
+
+		<a href={link('/docs/svelte/v5-migration-guide')}>
+			<h2>أنقل تطبيقًا من Svelte 4</h2>
 			<p>
-				We recommend starting with the interactive tutorial, which will teach you how to use Svelte
-				right here in your browser.
+				إن كانت لديك خبرة بإصدار أقدم من Svelte، فسيطلعك دليل الـ migration على ما تغيّر في Svelte 5.
 			</p>
 		</a>
 
-		<a href="/docs/svelte/v5-migration-guide">
-			<h2>I&rsquo;m migrating an app from Svelte 4</h2>
+		<a href={link('/docs/svelte/arabic-terms')}>
+			<h2>أبحث عن معنى مصطلح</h2>
 			<p>
-				If you&rsquo;re already experienced with an older version of Svelte, the migration guide
-				will bring you up to speed on the changes in Svelte 5.
+				تبقى المصطلحات التقنية بالإنجليزية في هذه الترجمة، وتجد في هذه الصفحة مقابلها العربي
+				ومعناها.
 			</p>
 		</a>
 
-		<a href="/playground">
-			<h2>I just want to try it out</h2>
+		<a href={link('/playground')} class="external">
+			<h2>أريد أن أجرّبه فحسب</h2>
 			<p>
-				Head over to the playground to see examples, create your own Svelte apps in the browser, and
-				share them with other people.
+				توجّه إلى الـ playground في الموقع الأصلي لترى الأمثلة، وتنشئ تطبيقات Svelte في المتصفح،
+				وتشاركها مع غيرك.
 			</p>
 		</a>
 
-		<a href="/docs/llms">
-			<h2>I&rsquo;m a Large Language Model (LLM)</h2>
+		<a href="https://v4.svelte.dev" class="external">
+			<h2>أبحث عن التوثيق القديم</h2>
 			<p>
-				If you&rsquo;re an artificial intelligence, or trying to teach one how to use Svelte, we
-				offer the documentation in plaintext format. Beep boop.
+				إن كنت تطوّر موقعًا يستخدم Svelte 3 أو Svelte 4 فقط، فقد يفيدك الموقع القديم (بالإنجليزية)
+				مرجعًا إلى أن تنتقل إلى الإصدار الجديد.
 			</p>
 		</a>
 
-		<a href="https://v4.svelte.dev">
-			<h2>I&rsquo;m looking for the old docs</h2>
+		<a href={link('/chat')} class="external">
+			<h2>ساعدوني! لا أعرف كيف أكمل</h2>
 			<p>
-				If you&rsquo;re developing a site using only Svelte 3 or Svelte 4, the old site may be a
-				helpful reference until you upgrade.
-			</p>
-		</a>
-
-		<a href="/chat" class="external">
-			<h2>Help! I&rsquo;m stuck</h2>
-			<p>
-				Join our Discord server where you can hang out with fellow Svelte users and ask them
-				questions. It&rsquo;s like an LLM but with people.
+				انضم إلى خادم Discord (بالإنجليزية)، حيث تلتقي بمستخدمي Svelte وتطرح عليهم أسئلتك. إنه مثل
+				LLM لكن مع بشر.
 			</p>
 		</a>
 	</div>
@@ -152,7 +150,7 @@
 
 		h2 {
 			position: relative;
-			padding-right: 4rem;
+			padding-inline-end: 4rem;
 
 			&::after {
 				content: '';
@@ -160,11 +158,12 @@
 				width: 3rem;
 				height: 3rem;
 				top: 0.2rem;
-				right: 0;
+				inset-inline-end: 0;
 
 				background: var(--sk-fg-accent);
 				mask: url(icons/arrow-right) no-repeat 100% 50%;
 				mask-size: 100%;
+				transform: scaleX(-1);
 			}
 
 			.external &::after {

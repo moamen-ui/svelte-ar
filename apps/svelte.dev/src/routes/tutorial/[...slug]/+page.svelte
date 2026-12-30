@@ -6,13 +6,11 @@
 	import ContextMenu from './filetree/ContextMenu.svelte';
 	import Filetree from './filetree/Filetree.svelte';
 	import ImageViewer from './ImageViewer.svelte';
-	import Output from './Output.svelte';
 	import { ScreenToggle } from '@sveltejs/site-kit/components';
 	import Sidebar from './Sidebar.svelte';
 	import { solution } from './state.svelte';
-	import { needs_webcontainers, text_files } from './shared';
+	import { text_files } from './shared';
 	import OutputRollup from './OutputRollup.svelte';
-	import { page } from '$app/state';
 	import Controls from './Controls.svelte';
 	import Editor from '@sveltejs/repl/editor';
 	import type { Snapshot, PageProps } from './$types.js';
@@ -237,20 +235,9 @@
 </script>
 
 <svelte:head>
-	<title>{data.exercise.chapter.title} / {data.exercise.title} • Svelte Tutorial</title>
+	<title>{data.exercise.chapter.title} / {data.exercise.title} • دليل Svelte التفاعلي</title>
 
-	<meta name="twitter:title" content="{data.exercise.title} • Svelte Tutorial" />
-	<meta name="twitter:card" content="summary" />
-	<meta name="twitter:site" content="@sveltejs" />
-	<meta name="twitter:creator" content="@sveltejs" />
-	<meta name="twitter:image" content="https://svelte.dev/images/twitter-thumbnail.jpg" />
-	<meta property="twitter:domain" content="https://svelte.dev" />
-	<meta property="twitter:url" content="https://svelte.dev/tutorial" />
-
-	<meta property="og:title" content="{data.exercise.title} • Svelte Tutorial" />
-	<meta property="og:url" content="https://svelte.dev/tutorial" />
-	<meta property="og:type" content="website" />
-	<meta property="og:image" content="https://svelte.dev/images/twitter-thumbnail.jpg" />
+	<meta property="og:title" content="{data.exercise.title} • دليل Svelte التفاعلي" />
 </svelte:head>
 
 <svelte:window
@@ -269,33 +256,24 @@
 
 <ContextMenu />
 
-<div class="container" class:mobile>
-	<Controls
-		index={data.index}
-		exercise={data.exercise}
-		{completed}
-		toggle={() => {
-			workspace.set(Object.values(completed ? a : b));
-		}}
-		{workspace}
-	/>
+<!-- the editor and what surrounds it are left to right, the texts are not -->
+<div class="container" class:mobile dir="ltr">
+	<div dir="rtl">
+		<Controls
+			index={data.index}
+			exercise={data.exercise}
+			{completed}
+			toggle={() => {
+				workspace.set(Object.values(completed ? a : b));
+			}}
+			{workspace}
+		/>
+	</div>
 
 	<div class="top" class:offset={show_editor}>
-		<SplitPane id="main" type="columns" min="360px" max="50%" pos="33%">
+		<SplitPane id="main" type="columns" min="50%" max="-360px" pos="67%">
+			<!-- unlike on svelte.dev, the text is at the right -->
 			{#snippet a()}
-				<section class="content">
-					<Sidebar
-						bind:sidebar
-						exercise={data.exercise}
-						related={data.related}
-						on:select={(e) => {
-							navigate_to_file(e.detail.file);
-						}}
-					/>
-				</section>
-			{/snippet}
-
-			{#snippet b()}
 				<SplitPane type="rows" min="100px" max="-4.1rem" pos="50%">
 					{#snippet a()}
 						<SplitPane
@@ -312,7 +290,7 @@
 											{workspace.current.name.replace(
 												data.exercise.scope.prefix,
 												data.exercise.scope.name + '/'
-											) ?? 'Files'}
+											) ?? 'الملفات'}
 										</button>
 									{:else}
 										<Filetree exercise={data.exercise} {workspace} {constraints} />
@@ -347,22 +325,31 @@
 
 					{#snippet b()}
 						<section class="preview">
-							{#if needs_webcontainers(page.data.exercise)}
-								<Output exercise={data.exercise} {paused} {workspace} />
-							{:else}
-								<OutputRollup />
-							{/if}
+							<OutputRollup />
 						</section>
 					{/snippet}
 				</SplitPane>
 			{/snippet}
+
+			{#snippet b()}
+				<section class="content">
+					<Sidebar
+						bind:sidebar
+						exercise={data.exercise}
+						related={data.related}
+						on:select={(e) => {
+							navigate_to_file(e.detail.file);
+						}}
+					/>
+				</section>
+			{/snippet}
 		</SplitPane>
 	</div>
 
-	<div class="screen-toggle">
+	<div class="screen-toggle" dir="rtl">
 		<ScreenToggle
-			left="show text"
-			right="show editor"
+			left="النص"
+			right="المحرر"
 			onchange={(checked) => {
 				show_editor = checked;
 
@@ -383,25 +370,22 @@
 	.container {
 		display: flex;
 		flex-direction: column;
-		height: calc(100dvh - var(--sk-nav-height) - var(--sk-banner-height));
+		height: calc(100dvh - var(--sk-nav-height) - var(--sk-strip-height));
 		width: 100vw;
 		overflow: hidden;
 	}
 
 	.top {
 		width: 200vw;
-		margin-left: -100vw;
+		margin-inline-start: -100vw;
 		height: 0;
 		flex: 1;
 		transition: transform 0.2s;
-		/* we transform the default state, rather than the editor state, because otherwise
-		   the positioning of tooltips is wrong (doesn't take into account transforms) */
-		transform: translate(50%, 0);
 		border-top: 1px solid var(--sk-border);
 	}
 
 	.top.offset {
-		transform: none;
+		transform: translate(50%, 0);
 	}
 
 	.screen-toggle {
@@ -439,14 +423,14 @@
 	.mobile .navigator .file {
 		flex: 1;
 		padding: 1rem;
-		text-align: left;
+		text-align: start;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 
 		/* put ellipsis at start */
 		direction: rtl;
-		text-align: left;
+		text-align: start;
 		cursor: pointer;
 	}
 
@@ -475,7 +459,8 @@
 	}
 
 	@media (min-width: 50em) {
-		.top {
+		.top,
+		.top.offset {
 			width: 100vw;
 			margin: 0;
 			transform: none;

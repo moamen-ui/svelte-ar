@@ -23,12 +23,12 @@
 		disabled={loading || !refresh}
 		class="reload icon raised"
 		onclick={refresh}
-		aria-label="reload"
+		aria-label="إعادة التحميل"
 	></button>
 
 	<input
 		disabled={loading || !change}
-		aria-label="URL"
+		aria-label="العنوان"
 		value={path}
 		onchange={(e) => {
 			change?.({ value: e.currentTarget.value });
@@ -54,7 +54,7 @@
 		disabled={loading || !toggle_terminal}
 		class="terminal raised"
 		onclick={() => toggle_terminal?.()}
-		aria-label="toggle terminal"
+		aria-label="إظهار الـ console أو إخفاؤها"
 	>
 		<span class="icon"></span>
 	</button>
@@ -104,7 +104,7 @@
 	.reload::after {
 		content: '';
 		position: absolute;
-		left: 0;
+		inset-inline-start: 0;
 		top: 0;
 		background: currentColor;
 		mask: url(icons/refresh) no-repeat 50% 50%;

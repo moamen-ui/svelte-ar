@@ -15,7 +15,7 @@
 	.modal-overlay {
 		position: fixed;
 		top: 0;
-		left: 0;
+		inset-inline-start: 0;
 		z-index: 99;
 		opacity: 0.7;
 		pointer-events: auto;

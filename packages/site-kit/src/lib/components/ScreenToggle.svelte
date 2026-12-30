@@ -16,7 +16,7 @@
 
 <!-- svelte-ignore a11y_label_has_associated_control -->
 <label class="input-output-toggle">
-	<span aria-current={!checked} style="text-align: right">{left}</span>
+	<span aria-current={!checked} style="text-align: end">{left}</span>
 	<span style="display:grid; place-items: center">
 		<Checkbox
 			{checked}

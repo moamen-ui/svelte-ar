@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
+	import { link, dir } from '@sveltejs/site-kit/site';
 	import type { Document } from '@sveltejs/site-kit';
 
 	let { content, document }: { content: HTMLElement; document: Document } = $props();
@@ -44,22 +45,22 @@
 
 <aside class="on-this-page">
 	<label>
-		<input type="checkbox" aria-label="Toggle 'on this page' menu" />
-		<h3>On this page</h3>
+		<input type="checkbox" aria-label="إظهار «في هذه الصفحة» أو إخفاؤه" />
+		<h3>في هذه الصفحة</h3>
 	</label>
 
 	<nav>
 		<ul>
 			<li>
-				<a href="/{document.slug}" class:active={current === ''}>
-					{document.metadata.title}
+				<a href={link(`/${document.slug}`)} class:active={current === ''}>
+					<bdi dir={dir(document.metadata.title)}>{document.metadata.title}</bdi>
 				</a>
 			</li>
 
 			{#each document.sections as section}
 				<li>
 					<a href="#{section.slug}" class:active={current === section.slug}>
-						{@html section.title}
+						<bdi dir={dir(section.title)}>{@html section.title}</bdi>
 					</a>
 
 					{#if section.subsections.length > 0}
@@ -70,7 +71,7 @@
 							{#each section.subsections as subsection}
 								<li>
 									<a href="#{subsection.slug}" class:active={current === subsection.slug}>
-										{@html subsection.title}
+										<bdi dir={dir(subsection.title)}>{@html subsection.title}</bdi>
 									</a>
 								</li>
 							{/each}
@@ -93,7 +94,8 @@
 			}
 
 			li ul {
-				margin: 0 0 0 1.6rem;
+				margin-block: 0;
+				margin-inline: 1.6rem 0;
 			}
 
 			/* Only show the title link if it's in the sidebar */
@@ -124,9 +126,10 @@
 				position: relative;
 				display: flex;
 				align-items: center;
-				background: url(icons/contents) 0 50% no-repeat;
+				background: url(icons/contents) 100% 50% no-repeat;
 				background-size: 2rem 2rem;
-				padding: 0.2rem 0 0 3rem;
+				padding-block: 0.2rem 0;
+				padding-inline: 3rem 0;
 				height: 3rem;
 				text-transform: uppercase;
 				user-select: none;
@@ -135,7 +138,7 @@
 				&::after {
 					content: '';
 					position: absolute;
-					right: 0;
+					inset-inline-end: 0;
 					top: 0.3rem;
 					width: 2.4rem;
 					height: 2.4rem;
@@ -162,7 +165,7 @@
 					mask: url(icons/chevron) 50% 50% no-repeat;
 					mask-size: 2rem;
 					top: 0.4rem;
-					right: 0.2rem;
+					inset-inline-end: 0.2rem;
 					rotate: -90deg;
 					transition: rotate 0.2s;
 					transition: rotate 0.2s;
@@ -170,7 +173,7 @@
 
 				&:active::after {
 					top: 0.5rem;
-					right: 0.1rem;
+					inset-inline-end: 0.1rem;
 				}
 
 				h3 {
@@ -201,13 +204,14 @@
 				position: absolute;
 				width: 100%;
 				height: 100%;
-				left: 0;
+				inset-inline-start: 0;
 				top: 0;
 			}
 
 			nav {
 				display: none;
-				padding: 0 0 0 3rem;
+				padding-block: 0;
+				padding-inline: 3rem 0;
 			}
 		}
 
@@ -215,9 +219,9 @@
 			position: fixed;
 			display: flex;
 			flex-direction: column;
-			top: 14rem;
-			height: calc(100vh - 14rem);
-			left: calc(100dvw - var(--sidebar-width));
+			top: calc(14rem + var(--sk-strip-height));
+			height: calc(100vh - 14rem - var(--sk-strip-height));
+			inset-inline-start: calc(100dvw - var(--sidebar-width));
 			width: var(--sidebar-width);
 			box-sizing: border-box;
 
@@ -242,8 +246,9 @@
 				display: block;
 				overflow-y: auto;
 				scrollbar-width: none;
-				margin-left: -1rem; /* negative margin avoids focus rings being cut off */
-				padding: 0 var(--sk-page-padding-side) var(--sk-page-padding-top) 1rem;
+				margin-inline-start: -1rem; /* negative margin avoids focus rings being cut off */
+				padding-block: 0 var(--sk-page-padding-top);
+				padding-inline: 1rem var(--sk-page-padding-side);
 
 				li {
 					text-indent: 1ch hanging;

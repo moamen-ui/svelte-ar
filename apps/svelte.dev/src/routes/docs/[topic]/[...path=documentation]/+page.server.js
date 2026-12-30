@@ -1,5 +1,6 @@
 import { docs, get_related_links } from '#lib/server/content.ts';
 import { render_content } from '#lib/server/renderer.ts';
+import { local } from '@sveltejs/site-kit/site';
 import { error } from '@sveltejs/kit';
 
 export async function load({ url, params }) {
@@ -20,6 +21,6 @@ export async function load({ url, params }) {
 				referenceModule: referenceModules[document.file]
 			})
 		},
-		related: get_related_links(url.pathname)
+		related: get_related_links(local(url.pathname))
 	};
 }

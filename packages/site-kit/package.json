@@ -33,11 +33,7 @@
 		"@codemirror/search": "^6.6.0",
 		"@codemirror/state": "^6.5.4",
 		"@codemirror/view": "^6.39.15",
-		"@fontsource/atkinson-hyperlegible": "^5.2.8",
-		"@fontsource/dm-serif-display": "^5.2.8",
-		"@fontsource/eb-garamond": "^5.2.7",
 		"@fontsource/fira-mono": "^5.2.7",
-		"@fontsource/fira-sans": "^5.2.7",
 		"@lezer/common": "^1.5.1",
 		"@replit/codemirror-lang-svelte": "^6.0.0",
 		"@twinkleplop/bash": "^0.1.8",
@@ -133,6 +129,12 @@
 		"./server/content": {
 			"default": "./src/lib/server/content/index.ts",
 			"svelte": "./src/lib/server/content/index.ts"
+		},
+		"./site": {
+			"default": "./src/lib/site.ts"
+		},
+		"./dates": {
+			"default": "./src/lib/dates.ts"
 		},
 		"./styles/base.css": "./src/lib/styles/base.css",
 		"./styles/code.css": "./src/lib/styles/code.css",

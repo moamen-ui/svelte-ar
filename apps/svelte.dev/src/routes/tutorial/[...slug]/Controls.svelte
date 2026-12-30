@@ -4,6 +4,7 @@
 	import ModalDropdown from '#lib/components/ModalDropdown.svelte';
 	import type { Exercise, PartStub } from '#lib/tutorial/index.d.ts';
 	import { Checkbox, Icon, Toolbox } from '@sveltejs/site-kit/components';
+	import { link, local, dir } from '@sveltejs/site-kit/site';
 	import type { Workspace } from '@sveltejs/repl/workspace';
 
 	interface Props {
@@ -18,7 +19,7 @@
 </script>
 
 <SecondaryNav>
-	<ModalDropdown label="Menu">
+	<ModalDropdown label="القائمة">
 		<div class="secondary-nav-dropdown">
 			{#each index as part}
 				<details>
@@ -32,12 +33,12 @@
 								{#each chapter.exercises as exercise}
 									<li value={exercise.slug}>
 										<a
-											aria-current={page.url.pathname === `/tutorial/${exercise.slug}`
+											aria-current={local(page.url.pathname) === `/tutorial/${exercise.slug}`
 												? 'page'
 												: undefined}
-											href="/tutorial/{exercise.slug}"
+											href={link(`/tutorial/${exercise.slug}`)}
 										>
-											{exercise.title}
+											<bdi dir={dir(exercise.title)}>{exercise.title}</bdi>
 										</a>
 									</li>
 								{/each}
@@ -46,18 +47,22 @@
 					{/each}
 				</details>
 			{/each}
+
+			<a class="elsewhere" href="https://svelte.dev/tutorial/kit/introducing-sveltekit">
+				دليل SvelteKit (بالإنجليزية)
+			</a>
 		</div>
 	</ModalDropdown>
 
 	<a
-		href={exercise.prev ? `/tutorial/${exercise.prev?.slug}` : undefined}
-		aria-label={exercise.prev && 'Previous exercise'}
+		href={exercise.prev ? link(`/tutorial/${exercise.prev?.slug}`) : undefined}
+		aria-label={exercise.prev && 'التمرين السابق'}
 	>
 		<Icon name="arrow-left" size={18} />
 	</a>
 	<a
-		href={exercise.next ? `/tutorial/${exercise.next?.slug}` : undefined}
-		aria-label={exercise.next && 'Next exercise'}
+		href={exercise.next ? link(`/tutorial/${exercise.next?.slug}`) : undefined}
+		aria-label={exercise.next && 'التمرين التالي'}
 	>
 		<Icon name="arrow-right" size={18} />
 	</a>
@@ -65,26 +70,31 @@
 	<div class="breadcrumbs">
 		<span>{exercise.part.title}</span>
 		<span>{exercise.chapter.title}</span>
-		<span>{exercise.title}</span>
+		<span><bdi dir={dir(exercise.title)}>{exercise.title}</bdi></span>
 	</div>
 
 	<button class="raised" class:completed disabled={!exercise.has_solution} onclick={toggle}>
 		{#if completed && exercise.has_solution}
-			reset
+			البداية
 		{:else}
-			solve
+			الحل
 		{/if}
 	</button>
 
 	<Toolbox>
 		<label class="option">
-			<span>Toggle Vim mode</span>
+			<span>وضع Vim</span>
 			<Checkbox bind:checked={workspace.vim}></Checkbox>
 		</label>
 	</Toolbox>
 </SecondaryNav>
 
 <style>
+	.elsewhere {
+		display: block;
+		padding-inline-start: 2rem;
+	}
+
 	a {
 		color: inherit;
 		text-decoration: none;

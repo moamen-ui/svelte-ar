@@ -3,6 +3,7 @@
 	import type { NavigationLink } from '../types';
 	import { onMount } from 'svelte';
 	import { is_active } from './utils';
+	import { link as to, local, dir } from '../site';
 
 	let {
 		title,
@@ -47,7 +48,7 @@
 				{#each contents as { path, title, match }}
 					<li>
 						<a
-							href={path}
+							href={to(path!)}
 							aria-current={is_active(page.url.pathname, path!, match) ? 'page' : undefined}
 						>
 							{title}
@@ -80,8 +81,11 @@
 						<ul>
 							{#each subsections as { path, title }}
 								<li>
-									<a href={path} aria-current={path === page.url.pathname ? 'page' : undefined}>
-										{title}
+									<a
+										href={to(path)}
+										aria-current={path === local(page.url.pathname) ? 'page' : undefined}
+									>
+										<bdi dir={dir(title)}>{title}</bdi>
 									</a>
 								</li>
 							{/each}
@@ -141,9 +145,9 @@
 
 	h2 + ul > li {
 		/* h2 anchor padding - margin-left - border width */
-		padding-left: calc(1.75rem - 1px);
-		margin-left: 0.25rem;
-		border-left: 1px solid var(--sk-border);
+		padding-inline-start: calc(1.75rem - 1px);
+		margin-inline-start: 0.25rem;
+		border-inline-start: 1px solid var(--sk-border);
 	}
 
 	h2,
@@ -181,12 +185,13 @@
 	}
 
 	h2 a {
-		padding: 0 0 0 2rem !important;
+		padding-block: 0 !important;
+		padding-inline: 2rem 0 !important;
 
 		&::before {
 			content: '#';
 			position: absolute;
-			left: 0;
+			inset-inline-start: 0;
 			color: var(--sk-fg-3);
 		}
 

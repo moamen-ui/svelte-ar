@@ -27,7 +27,7 @@
 		opacity: 0;
 		pointer-events: none;
 		position: absolute;
-		left: -1rem;
+		inset-inline-start: -1rem;
 		/* this is a bit of a kludge, but it ensures a contiguous hit area (50% + 50%) while also working for tall links like `Docs` (50% + 1.5rem) */
 		top: calc(50% + min(50%, 1.5rem));
 		background-color: var(--sk-bg-2);
@@ -40,8 +40,8 @@
 		will-change: opacity;
 
 		&.align-right {
-			left: auto;
-			right: -1rem;
+			inset-inline-start: auto;
+			inset-inline-end: -1rem;
 		}
 	}
 

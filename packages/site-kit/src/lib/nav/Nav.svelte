@@ -14,8 +14,8 @@ Top navigation bar for the application. It provides a slot for the left side, th
 	import { HoverMenu } from '../components';
 	import Search from '../search/Search.svelte';
 	import { tick } from 'svelte';
-	import FontToggle from '../components/FontToggle.svelte';
 	import { is_active } from './utils';
+	import { link as to } from '../site';
 
 	interface Props {
 		home_title?: string;
@@ -23,7 +23,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 		links: NavigationLink[];
 	}
 
-	let { home_title = 'Homepage', title, links }: Props = $props();
+	let { home_title = 'الصفحة الرئيسية', title, links }: Props = $props();
 
 	let visible = $state(true);
 
@@ -70,9 +70,9 @@ Top navigation bar for the application. It provides a slot for the left side, th
 <nav
 	class:visible
 	style:z-index={$overlay_open && (search.active || $on_this_page_open) ? 80 : null}
-	aria-label="Primary"
+	aria-label="القائمة الرئيسية"
 >
-	<a class="home-link" href="/" title={home_title} aria-label="Svelte"></a>
+	<a class="home-link" href={to('/')} title={home_title} aria-label="Svelte"></a>
 
 	{#if title}
 		<div class="current-section mobile">
@@ -86,7 +86,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 				{#if link.sections?.[0].path}
 					<Dropdown>
 						<a
-							href="/{link.slug}"
+							href={to(`/${link.slug}`)}
 							aria-current={is_active(page.url.pathname, `/${link.slug}`, link.match)
 								? 'page'
 								: undefined}
@@ -101,7 +101,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 								{#each link.sections! as section}
 									<a
 										class="secondary"
-										href={section.path}
+										href={to(section.path!)}
 										aria-current={is_active(page.url.pathname, section.path!, section.match)
 											? 'page'
 											: undefined}
@@ -114,7 +114,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 					</Dropdown>
 				{:else}
 					<a
-						href="/{link.slug}"
+						href={to(`/${link.slug}`)}
 						aria-current={is_active(page.url.pathname, `/${link.slug}`, link.match) ? 'page' : null}
 					>
 						{link.title}
@@ -127,20 +127,18 @@ Top navigation bar for the application. It provides a slot for the left side, th
 			<Search />
 
 			<div class="external-links">
-				<a href="/chat" aria-label="Discord Chat">
+				<a href={to('/chat')} aria-label="محادثة Discord">
 					<span data-icon="discord"></span>
 				</a>
 
-				<a href="https://bsky.app/profile/svelte.dev" aria-label="Svelte on Bluesky">
+				<a href="https://bsky.app/profile/svelte.dev" aria-label="‏Svelte على Bluesky">
 					<span data-icon="bluesky"></span>
 				</a>
 
-				<a href="https://github.com/sveltejs" aria-label="GitHub Organization">
+				<a href="https://github.com/sveltejs" aria-label="‏Svelte على GitHub">
 					<span data-icon="github"></span>
 				</a>
 			</div>
-
-			<FontToggle />
 
 			<ThemeToggle />
 		</div>
@@ -148,7 +146,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 
 	<div class="mobile mobile-menu">
 		<button
-			aria-label="Search"
+			aria-label="البحث"
 			class="raised icon search"
 			onclick={() => {
 				search.active = true;
@@ -157,13 +155,11 @@ Top navigation bar for the application. It provides a slot for the left side, th
 			<Icon name="search" size={18} />
 		</button>
 
-		<FontToggle />
-
 		<ThemeToggle />
 
 		<button
 			bind:this={menu_button}
-			aria-label="Toggle menu"
+			aria-label="فتح القائمة أو إغلاقها"
 			aria-expanded={open}
 			class="menu-toggle raised icon"
 			class:open
@@ -190,7 +186,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 	nav {
 		position: fixed;
 		display: flex;
-		top: 0;
+		top: var(--sk-strip-height);
 		z-index: 101;
 		width: 100vw;
 		height: var(--sk-nav-height);
@@ -205,7 +201,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 		&::after {
 			content: '';
 			position: absolute;
-			left: 0;
+			inset-inline-start: 0;
 			top: -4px;
 			width: 100%;
 			height: 4px;
@@ -230,7 +226,7 @@ Top navigation bar for the application. It provides a slot for the left side, th
 		display: flex;
 		align-items: center;
 		color: inherit;
-		margin-left: 0.4em;
+		margin-inline-start: 0.4em;
 		font: var(--sk-font-ui-medium);
 	}
 
@@ -308,9 +304,10 @@ Top navigation bar for the application. It provides a slot for the left side, th
 		text-decoration: none;
 		width: 3.4rem;
 		height: 100%;
-		background: url(../branding/svelte-logo.svg) no-repeat 0 50% / calc(100% - var(--padding-right))
-			auto;
-		padding: 0 var(--padding-right) 0 calc(var(--sk-page-padding-side) + 0rem);
+		background: url(../branding/svelte-logo.svg) no-repeat 100% 50% /
+			calc(100% - var(--padding-right)) auto;
+		padding-block: 0;
+		padding-inline: calc(var(--sk-page-padding-side) + 0rem) var(--padding-right);
 	}
 
 	.mobile-menu {
@@ -357,9 +354,10 @@ Top navigation bar for the application. It provides a slot for the left side, th
 	@media (min-width: 30em) {
 		.home-link {
 			width: 11.2rem;
-			background: url(../branding/svelte.svg) no-repeat 0 50% / calc(100% - var(--padding-right))
+			background: url(../branding/svelte.svg) no-repeat 100% 50% / calc(100% - var(--padding-right))
 				auto;
-			padding: 0 var(--padding-right) 0 calc(var(--sk-page-padding-side) + 0rem);
+			padding-block: 0;
+			padding-inline: calc(var(--sk-page-padding-side) + 0rem) var(--padding-right);
 
 			:root:not(.light) & {
 				@media (prefers-color-scheme: dark) {

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { link, local, dir } from '../site';
 	import type { Document, DocumentSummary } from '../types';
 
 	interface Props {
@@ -22,7 +23,7 @@
 	});
 </script>
 
-<nav aria-label="Docs" bind:this={nav}>
+<nav aria-label="صفحات التوثيق" bind:this={nav}>
 	<ul class="sidebar">
 		{#each contents ?? [] as section}
 			<li>
@@ -35,10 +36,10 @@
 						<li>
 							<a
 								class="page"
-								aria-current={`/${slug}` === page.url.pathname ? 'page' : undefined}
-								href="/{slug}"
+								aria-current={`/${slug}` === local(page.url.pathname) ? 'page' : undefined}
+								href={link(`/${slug}`)}
 							>
-								{metadata.title}
+								<bdi dir={dir(metadata.title)}>{metadata.title}</bdi>
 							</a>
 						</li>
 					{/each}
@@ -51,7 +52,7 @@
 <style>
 	nav {
 		top: 0;
-		left: 0;
+		inset-inline-start: 0;
 		color: var(--sk-fg-2);
 		position: relative;
 	}
@@ -70,7 +71,7 @@
 		display: block;
 		margin: 0;
 		margin-bottom: 4rem;
-		padding-right: 0.5rem; /* leave space for focus ring */
+		padding-inline-end: 0.5rem; /* leave space for focus ring */
 	}
 
 	li:last-child {
@@ -113,11 +114,12 @@
 	@media (min-width: 52em) {
 		.sidebar {
 			columns: 1;
-			padding-left: 3.2rem;
-			padding-right: 0;
+			padding-inline-start: 3.2rem;
+			padding-inline-end: 0;
 			padding-top: var(--sk-page-padding-top);
 			width: var(--sidebar-menu-width);
-			margin: 0 0 0 auto;
+			margin-block: 0;
+			margin-inline: auto 0;
 		}
 
 		nav {
@@ -133,7 +135,7 @@
 			width: var(--size);
 			height: var(--size);
 			top: calc(1.4rem - var(--size) * 0.5);
-			right: calc(-0.5rem - 0.5 * var(--size));
+			inset-inline-end: calc(-0.5rem - 0.5 * var(--size));
 			background-color: var(--sk-bg-1);
 			z-index: 2;
 			position: absolute;

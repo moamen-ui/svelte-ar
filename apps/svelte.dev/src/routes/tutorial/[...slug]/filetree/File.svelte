@@ -24,14 +24,14 @@
 			? [
 					{
 						icon: 'rename',
-						label: 'Rename',
+						label: 'إعادة التسمية',
 						fn: () => {
 							renaming = true;
 						}
 					},
 					{
 						icon: 'delete',
-						label: 'Delete',
+						label: 'حذف',
 						fn: () => {
 							remove(file);
 						}

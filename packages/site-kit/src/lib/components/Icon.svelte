@@ -13,11 +13,16 @@ use an svg icon that was provided through `Icons.svelte` from
 	} = $props();
 </script>
 
-<svg width={size} height={size}>
+<svg width={size} height={size} class:directional={/^arrow-(left|right)/.test(name)}>
 	<use href="#{name}" />
 </svg>
 
 <style>
+	/* arrows point the other way in a right to left page */
+	.directional:dir(rtl) {
+		transform: scaleX(-1);
+	}
+
 	svg {
 		position: relative;
 		overflow: hidden;

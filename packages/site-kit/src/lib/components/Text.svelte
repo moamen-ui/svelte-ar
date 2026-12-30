@@ -135,11 +135,14 @@
 		h2,
 		h3 {
 			max-width: 100%;
-			padding: 0 2.4rem 0 0;
+			padding-block: 0;
+			padding-inline: 0 2.4rem;
 
 			@media (min-width: 48em) {
-				margin: 0 0 0 -4.8rem;
-				padding: 0 2.4rem 0 4.8rem;
+				margin-block: 0;
+				margin-inline: -4.8rem 0;
+				padding-block: 0;
+				padding-inline: 4.8rem 2.4rem;
 			}
 
 			/* we can't use `text-overflow` on the heading itself,
@@ -149,6 +152,17 @@
 				overflow: hidden;
 				text-overflow: ellipsis;
 			}
+		}
+
+		/* code reads left to right inside an Arabic sentence too */
+		code:not(pre *),
+		kbd {
+			direction: ltr;
+			unicode-bidi: isolate;
+		}
+
+		.from-source {
+			margin-block: 1em;
 		}
 
 		img {
@@ -192,7 +206,7 @@
 				align-items: center;
 				position: absolute;
 				top: 0;
-				right: 0;
+				inset-inline-end: 0;
 				height: var(--height);
 				padding: 0 0.5rem;
 				gap: 0.5rem;
@@ -205,7 +219,7 @@
 					background: var(--sk-bg-3);
 
 					&:not(:has(.tabs)) {
-						padding-left: 1rem;
+						padding-inline-start: 1rem;
 					}
 				}
 
@@ -225,8 +239,8 @@
 					button[aria-selected='true']::after {
 						content: '';
 						position: absolute;
-						left: 0;
-						right: 0;
+						inset-inline-start: 0;
+						inset-inline-end: 0;
 						height: 1px;
 						bottom: -0.4rem;
 						background: var(--sk-fg-4);
@@ -303,7 +317,7 @@
 
 					&::after {
 						content: 'TS';
-						border-left: none;
+						border-inline-start: none;
 						opacity: 0.6;
 					}
 
@@ -337,7 +351,7 @@
 						position: absolute;
 						width: 100%;
 						height: 100%;
-						left: 0;
+						inset-inline-start: 0;
 						top: 0;
 						background: currentColor;
 						mask: no-repeat 50% 50% / 1.6rem 1.6rem;
@@ -526,7 +540,7 @@
 
 		/* permalinks */
 		[id] {
-			scroll-margin-top: calc(var(--sk-nav-height) + 4rem);
+			scroll-margin-top: calc(var(--sk-nav-height) + var(--sk-strip-height) + 4rem);
 		}
 
 		a.permalink {
@@ -541,12 +555,12 @@
 			top: calc(50% - 1rem);
 
 			@media (max-width: 47.9375em) {
-				right: 0;
+				inset-inline-end: 0;
 				scale: 0.8;
 			}
 
 			@media (min-width: 48em) {
-				left: 1.6rem;
+				inset-inline-start: 1.6rem;
 				opacity: 0;
 				transition: opacity 0.2s;
 
@@ -560,7 +574,7 @@
 		ol,
 		ul {
 			--list-padding: 3rem;
-			margin-left: var(--list-padding);
+			margin-inline-start: var(--list-padding);
 		}
 
 		ul {
@@ -570,7 +584,7 @@
 				content: '';
 				position: absolute;
 				top: 0.65em;
-				left: -1.8rem;
+				inset-inline-start: -1.8rem;
 				background-color: var(--sk-fg-4);
 				width: 0.3em;
 				height: 0.3em;
@@ -605,14 +619,15 @@
 
 		small {
 			font: var(--sk-font-body-small);
-			float: right;
+			float: inline-end;
 			pointer-events: all;
 			color: var(--sk-fg-accent);
 			cursor: pointer;
 		}
 
 		blockquote {
-			padding: 0 0 0 4.5rem;
+			padding-block: 0;
+			padding-inline: 4.5rem 0;
 
 			&.note,
 			&:has(details.legacy) {
@@ -623,9 +638,13 @@
 					height: 2em;
 					top: 0.05em;
 					background: var(--sk-fg-accent);
-					mask: url(icons/lightbulb) no-repeat 0.5rem 0 / 2.6rem;
+					mask: url(icons/lightbulb) no-repeat right 0.5rem top 0 / 2.6rem;
 					pointer-events: none;
 				}
+			}
+
+			&:dir(ltr)::before {
+				mask-position: 0.5rem 0;
 			}
 
 			&:first-child {
@@ -638,7 +657,7 @@
 
 			&.deprecated {
 				p:first-child::before {
-					content: 'Deprecated ';
+					content: 'مهمل ';
 					font: var(--sk-font-ui-medium);
 					text-transform: uppercase;
 					color: var(--sk-fg-4);
@@ -650,7 +669,7 @@
 				position: absolute;
 				font-size: 6.4em;
 				line-height: 1;
-				left: 0;
+				inset-inline-start: 0;
 				top: 0;
 				font-family: var(--sk-font-family-heading);
 				color: var(--sk-fg-4);
@@ -676,7 +695,7 @@
 			&::after {
 				content: '';
 				position: absolute;
-				right: 0.6rem;
+				inset-inline-end: 0.6rem;
 				top: 0.1rem;
 				width: 2.4rem;
 				height: 2.4rem;
@@ -706,12 +725,12 @@
 				rotate: -90deg;
 				transition: rotate 0.2s;
 				top: 0.2rem;
-				right: 0.8rem;
+				inset-inline-end: 0.8rem;
 			}
 
 			&:has(summary:active)::after {
 				top: 0.3rem;
-				right: 0.7rem;
+				inset-inline-end: 0.7rem;
 			}
 
 			& > summary {
@@ -731,11 +750,11 @@
 					position: absolute;
 					display: flex;
 					align-items: center;
-					right: 4rem;
+					inset-inline-end: 4rem;
 					top: 0;
 					height: 100%;
-					content: 'show all';
-					float: right;
+					content: 'إظهار الكل';
+					float: inline-end;
 				}
 			}
 
@@ -748,7 +767,7 @@
 					margin-bottom: 1.4rem;
 
 					.legacy &::after {
-						content: 'hide all';
+						content: 'إخفاء الكل';
 					}
 				}
 			}

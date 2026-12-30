@@ -3,12 +3,13 @@ import {
 	strip_origin,
 	type DocumentationReferences
 } from '@sveltejs/site-kit/markdown';
+import { localize } from '@sveltejs/site-kit/site';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const docs_types_root = path.dirname(fileURLToPath(import.meta.resolve('docs-types/package.json')));
 
-export const render_content = (
+export const render_content = async (
 	filename: string,
 	body: string,
 	options: {
@@ -25,7 +26,7 @@ export const render_content = (
 		twoslashRoot: docs_types_root
 	};
 
-	return render_content_markdown(filename, body, render_options, (filename, source) => {
+	const html = await render_content_markdown(filename, body, render_options, (filename, source) => {
 		// TODO these are copied from Svelte and SvelteKit - adjust for new filenames
 		const injected = [];
 
@@ -114,4 +115,12 @@ export const render_content = (
 
 		return injected.join('\n');
 	});
+
+	// 'docs/svelte/02-runes/02-$state.md' is the page /docs/svelte/$state
+	const slug = filename.replace(/(^|\/)[\d-]+-/g, '$1').replace(/(\/index)?\.md$/, '');
+	const from = slug.startsWith('docs/')
+		? slug.replace(/\/[^/]+(\/[^/]+)$/, '$1')
+		: slug.replace(/^tutorial\/.*\//, 'tutorial/svelte/');
+
+	return localize(html, `/${from}`);
 };

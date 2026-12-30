@@ -11,6 +11,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 	import Icon from '../components/Icon.svelte';
 	import SearchResults from './SearchResults.svelte';
 	import { page } from '$app/state';
+	import { link, local, dir } from '../site';
 
 	interface Props {
 		placeholder?: string;
@@ -19,7 +20,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 		no_results?: Snippet;
 	}
 
-	let { placeholder = 'Search', idle, search_description, no_results }: Props = $props();
+	let { placeholder = 'ابحث', idle, search_description, no_results }: Props = $props();
 
 	let modal = $state() as HTMLElement;
 
@@ -59,7 +60,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 		worker.postMessage({
 			type: 'init',
 			payload: {
-				origin: location.origin
+				url: new URL(link('/content.json'), location.origin).href
 			}
 		});
 	});
@@ -102,7 +103,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 				id,
 				payload: {
 					query: search.query,
-					path: page.url.pathname
+					path: local(page.url.pathname)
 				}
 			});
 		}
@@ -193,12 +194,12 @@ It appears when the user clicks on the `Search` component or presses the corresp
 						spellcheck="false"
 					/>
 
-					<button aria-label="Clear" onclick={() => (search.query = '')}>
+					<button aria-label="مسح" onclick={() => (search.query = '')}>
 						<Icon name="close" />
 					</button>
 				</div>
 
-				<button class="raised" aria-label="Close" onclick={close}>
+				<button class="raised" aria-label="إغلاق" data-close onclick={close}>
 					<!-- <Icon name="close" /> -->
 					<kbd>Esc</kbd>
 				</button>
@@ -208,7 +209,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 				{#if search_description}
 					{@render search_description()}
 				{:else}
-					Results will update as you type
+					تتحدث النتائج وأنت تكتب
 				{/if}
 			</span>
 
@@ -228,7 +229,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 						{#if idle}
 							{@render idle(recent_searches.length)}
 						{:else}
-							{recent_searches.length ? 'Recent searches' : 'No recent searches'}
+							{recent_searches.length ? 'عمليات البحث الأخيرة' : 'لا توجد عمليات بحث سابقة'}
 						{/if}
 					</span>
 
@@ -237,13 +238,14 @@ It appears when the user clicks on the `Search` component or presses the corresp
 							<ul class="recent">
 								{#each recent_searches as result}
 									<li>
-										<a onclick={() => navigate(result.href)} href={result.href}>
-											{result.breadcrumbs.at(-1)}
+										<a onclick={() => navigate(result.href)} href={link(result.href)}>
+											<bdi dir={dir(result.breadcrumbs.at(-1))}>{result.breadcrumbs.at(-1)}</bdi>
 										</a>
 
 										<button
 											class="raised icon"
-											aria-label="Delete"
+											aria-label="حذف"
+											data-delete
 											onclick={(e) => {
 												search.recent = search.recent.filter((href) => href !== result.href);
 												e.stopPropagation();
@@ -269,7 +271,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 			{#if no_results}
 				{@render no_results()}
 			{:else}
-				No results
+				لا توجد نتائج
 			{/if}
 		</p>
 	{/if}
@@ -279,7 +281,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 	.pseudo-overlay {
 		position: fixed;
 		top: 0;
-		left: 0;
+		inset-inline-start: 0;
 		width: 100vw;
 		height: 100vh;
 		z-index: 100;
@@ -291,7 +293,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 		justify-content: center;
 		align-items: center;
 		pointer-events: none;
-		left: 0;
+		inset-inline-start: 0;
 		top: 0;
 		width: 100%;
 		height: 100%;
@@ -337,7 +339,8 @@ It appears when the user clicks on the `Search` component or presses the corresp
 		input {
 			font: var(--sk-font-ui-large);
 			width: 100%;
-			padding: var(--padding) 6rem var(--padding) calc(var(--padding) - 0.5rem);
+			padding-block: var(--padding);
+			padding-inline: calc(var(--padding) - 0.5rem) 6rem;
 			height: 6rem;
 			border: none;
 			flex-shrink: 0;
@@ -357,7 +360,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 
 		button {
 			position: absolute;
-			right: 0;
+			inset-inline-end: 0;
 			top: 0;
 			height: 100%;
 			aspect-ratio: 1;
@@ -374,7 +377,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 		}
 	}
 
-	button[aria-label='Close'] {
+	button[data-close] {
 		height: 100%;
 		aspect-ratio: 1;
 		background: none;
@@ -439,7 +442,7 @@ It appears when the user clicks on the `Search` component or presses the corresp
 				}
 			}
 
-			button[aria-label='Delete'] {
+			button[data-delete] {
 				width: 3.2rem;
 				height: 3.2rem;
 				color: var(--sk-fg-4);

@@ -35,7 +35,7 @@
 
 	@media (min-width: 52em) {
 		.content {
-			padding-left: calc(var(--sidebar-width) + var(--sk-page-padding-side));
+			padding-inline-start: calc(var(--sidebar-width) + var(--sk-page-padding-side));
 		}
 	}
 
@@ -57,25 +57,25 @@
 		.toc-container {
 			display: block;
 			width: var(--sidebar-width);
-			height: calc(100vh - var(--sk-nav-height) - var(--sk-banner-height));
+			height: calc(100vh - var(--sk-strip-height) - var(--sk-nav-height) - var(--sk-banner-height));
 			position: fixed;
-			left: 0;
-			top: var(--sk-nav-height);
+			inset-inline-start: 0;
+			top: calc(var(--sk-nav-height) + var(--sk-strip-height));
 			overflow: hidden;
 
 			&::after {
 				content: '';
 				position: absolute;
-				right: 0;
+				inset-inline-end: 0;
 				top: 0;
 				width: 3px;
 				height: 100%;
-				background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.03));
+				background: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.03));
 			}
 		}
 
 		.page {
-			padding-left: calc(var(--sidebar-width) + var(--sk-page-padding-side));
+			padding-inline-start: calc(var(--sidebar-width) + var(--sk-page-padding-side));
 		}
 	}
 

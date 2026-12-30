@@ -52,7 +52,7 @@
 		position: fixed;
 		width: 100%;
 		height: 100%;
-		left: 0;
+		inset-inline-start: 0;
 		top: 0;
 		background: rgba(0, 0, 0, 0.3);
 		backdrop-filter: grayscale(0.7) blur(3px);

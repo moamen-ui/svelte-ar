@@ -1,0 +1,11 @@
+{
+	"repo": "https://github.com/sveltejs/svelte.dev",
+	"commit": "1f255e8e4b10545b705c9f4fafee28b23a9cb658",
+	"date": "2026-12-28",
+	"sources": {
+		"docs/svelte": { "repo": "https://github.com/sveltejs/svelte", "commit": "3179dd430b93a3a985fa264f366867665c686550", "date": "2026-12-22" },
+		"docs/kit": { "repo": "https://github.com/sveltejs/kit", "commit": "46dc51f8fa9c3f0b5d763375220426f7fdd8d8e2", "date": "2026-12-23" },
+		"docs/cli": { "repo": "https://github.com/sveltejs/cli", "commit": "88899ecb7f31b97f3bac08c218a2c1892629f836", "date": "2026-12-21" },
+		"docs/ai": { "repo": "https://github.com/sveltejs/ai-tools", "commit": "d3e755be770277d8c75fe61109b103b801b12775", "date": "2026-11-06" }
+	}
+}

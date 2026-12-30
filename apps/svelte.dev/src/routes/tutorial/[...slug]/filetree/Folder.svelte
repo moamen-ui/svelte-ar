@@ -79,7 +79,7 @@
 		[
 			can_create.file && {
 				icon: 'file-new',
-				label: 'New file',
+				label: 'ملف جديد',
 				fn: () => {
 					workspace.creating = {
 						parent: directory.name,
@@ -89,7 +89,7 @@
 			},
 			can_create.directory && {
 				icon: 'folder-new',
-				label: 'New folder',
+				label: 'مجلد جديد',
 				fn: () => {
 					workspace.creating = {
 						parent: directory.name,
@@ -99,14 +99,14 @@
 			},
 			can_remove && {
 				icon: 'rename',
-				label: 'Rename',
+				label: 'إعادة التسمية',
 				fn: () => {
 					renaming = true;
 				}
 			},
 			can_remove && {
 				icon: 'delete',
-				label: 'Delete',
+				label: 'حذف',
 				fn: () => {
 					remove(directory);
 				}

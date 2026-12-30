@@ -8,7 +8,7 @@ Accessibility helper component to skip to the main content
 </script>
 
 <a {href}>
-	{#if children}{@render children()}{:else}Skip to main content{/if}
+	{#if children}{@render children()}{:else}انتقل إلى المحتوى{/if}
 </a>
 
 <style>

@@ -3,6 +3,7 @@ import { index, docs } from '#lib/server/content.ts';
 import type { Exercise, ExerciseStub, PartStub, Scope } from '#lib/tutorial/index.d.ts';
 import { error } from '@sveltejs/kit';
 import { text_files } from './shared';
+import { base } from '@sveltejs/site-kit/site';
 import type { Document } from '@sveltejs/site-kit';
 import { render_content } from '#lib/server/renderer.ts';
 
@@ -82,13 +83,18 @@ export const parts: PartStub[] = index.tutorial.children.map((part) => {
 	};
 });
 
+/** The pictures and stylesheets of some exercises are in static/tutorial */
+function with_base(code: string) {
+	return code.replace(/(["'])(\/tutorial\/(?:image|stylesheets))/g, `$1${base}$2`);
+}
+
 async function get(assets: Record<string, string>, key: string) {
 	const response = read(assets[key]);
 	const match = /\.[^.]+$/.exec(key);
 	const ext = match ? match[0] : '';
 
 	return text_files.has(ext)
-		? await response.text()
+		? with_base(await response.text())
 		: Buffer.from(await response.arrayBuffer()).toString('base64');
 }
 
@@ -154,7 +160,9 @@ export async function load_exercise(slug: string): Promise<Exercise> {
 		prev,
 		next,
 		markdown: exercise.body,
-		html: (await render_content(exercise.file, exercise.body, { check: false, references }))
+		html: (
+			await render_content(exercise.file, with_base(exercise.body), { check: false, references })
+		)
 			.replace(/<code>(.+?)<\/code>/g, (match, filename) => {
 				// TODO wire this up
 				return filenames.size > 1 && filenames.has(filename)

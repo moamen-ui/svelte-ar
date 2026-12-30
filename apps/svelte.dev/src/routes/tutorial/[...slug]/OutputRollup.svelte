@@ -7,6 +7,7 @@
 	import Loading from './Loading.svelte';
 	import { adapter_state, update } from './adapter.svelte';
 	import { SplitPane, type Length } from '@rich_harris/svelte-split-pane';
+	import { base } from '@sveltejs/site-kit/site';
 	import { Spring } from 'svelte/motion';
 
 	let terminal_visible = $state(false);
@@ -52,18 +53,14 @@
 					onLog={(l: Log[]) => (logs = l)}
 					bundler={adapter_state.bundler}
 					theme={theme.current}
-					injectedCSS="@import '/tutorial/shared.css';"
+					injectedCSS="@import '{base}/tutorial/shared.css';"
 					error={null}
 					status={null}
 				/>
 			{/if}
 
 			{#if adapter_state.progress.value !== 1}
-				<Loading
-					initial={false}
-					progress={adapter_state.progress.value}
-					status={adapter_state.progress.text}
-				/>
+				<Loading progress={adapter_state.progress.value} status={adapter_state.progress.text} />
 			{/if}
 		{/snippet}
 

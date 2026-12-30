@@ -3,12 +3,13 @@ Renders a search widget which when clicked (or the corresponding keyboard shortc
 -->
 <script lang="ts">
 	import { BROWSER } from 'esm-env';
+	import { link } from '../site';
 	import { search } from '../state/search.svelte';
 
-	let { q = '', label = 'Search' }: { q?: string; label?: string } = $props();
+	let { q = '', label = 'ابحث' }: { q?: string; label?: string } = $props();
 </script>
 
-<form class="search-container" action="/search">
+<form class="search-container" action={link('/search')}>
 	<input
 		value={q}
 		oninput={(e) => {
@@ -61,7 +62,8 @@ Renders a search widget which when clicked (or the corresponding keyboard shortc
 
 	input {
 		position: relative;
-		padding: 0.5em 0.5em 0.4em 2em;
+		padding-block: 0.5em 0.4em;
+		padding-inline: 2em 0.5em;
 		border: none;
 		font-family: inherit;
 		font-size: 1em;
@@ -71,7 +73,7 @@ Renders a search widget which when clicked (or the corresponding keyboard shortc
 		height: 3.4rem;
 		border-radius: 5.6rem;
 		background:
-			no-repeat 0.6em 55% / 1.2em 1.2em url(icons/search),
+			no-repeat calc(100% - 0.6em) 55% / 1.2em 1.2em url(icons/search),
 			var(--sk-bg-4);
 	}
 
@@ -88,9 +90,9 @@ Renders a search widget which when clicked (or the corresponding keyboard shortc
 	.shortcut {
 		position: absolute;
 		top: calc(50% - 0.9rem);
-		right: 1.6rem;
+		inset-inline-end: 1.6rem;
 		width: 100%;
-		text-align: right;
+		text-align: end;
 		pointer-events: none;
 		font-size: 1.2rem;
 		text-transform: uppercase;

@@ -22,21 +22,22 @@ pre a.doc-reference {
 :where(.token.comment.wrapped, .comment.wrapped) {
 	display: block;
 	white-space: pre-wrap;
-	padding-left: calc(var(--indent) + 2ch);
+	padding-inline-start: calc(var(--indent) + 2ch);
 	text-indent: calc(-1 * var(--indent) - 2ch);
 	min-height: 1.35em;
 }
 
 .ts-block-property > pre {
 	margin: 0;
-	padding-left: 1rem;
+	padding-inline-start: 1rem;
 	border-radius: 0;
 	box-shadow: none;
 	border-top: 1px solid var(--sk-border);
 }
 
 .ts-block-property-details {
-	padding: 0 1rem 0 2rem;
+	padding-block: 0;
+	padding-inline: 2rem 1rem;
 }
 
 .ts-block-property-details blockquote {
@@ -44,7 +45,8 @@ pre a.doc-reference {
 }
 
 .ts-block-property-children {
-	margin: 0rem -1rem 0rem 1rem;
+	margin-block: 0rem;
+	margin-inline: 1rem -1rem;
 }
 
 .ts-block-property-bullets {

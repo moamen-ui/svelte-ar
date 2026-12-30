@@ -1,26 +1,40 @@
-<script>
-	import { SearchResults } from '@sveltejs/site-kit/search';
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { SearchResults, type BlockGroup } from '@sveltejs/site-kit/search';
+	import { init, search } from '@sveltejs/site-kit/search/engine';
+	import { link } from '@sveltejs/site-kit/site';
 
-	export let data;
+	// the page is a file, so the query is read, and the search done, in the browser
+	let query = $state('');
+	let results = $state.raw<BlockGroup[]>();
+
+	onMount(async () => {
+		query = new URLSearchParams(location.search).get('q') ?? '';
+		init((await (await fetch(link('/content.json'))).json()).blocks);
+		results = query ? search(query, '') : [];
+	});
 </script>
 
 <svelte:head>
-	<title>Search • Svelte</title>
+	<title>البحث • Svelte بالعربية</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main>
 	<form>
 		<input
 			name="q"
-			value={data.query}
+			value={query}
 			type="search"
-			aria-label="Search"
-			placeholder="Search"
+			aria-label="ابحث"
+			placeholder="ابحث"
 			spellcheck="false"
 		/>
 	</form>
 
-	<SearchResults results={data.results} query={data.query} />
+	{#if results}
+		<SearchResults {results} {query} />
+	{/if}
 </main>
 
 <style>
@@ -45,8 +59,9 @@
 		font: var(--sk-font-ui-large);
 		border: none;
 		border-radius: var(--sk-border-radius);
-		padding: 2rem 2rem 2rem 5rem;
-		background: no-repeat 1rem 50% / 3rem 3rem url(icons/search);
+		padding-block: 2rem;
+		padding-inline: 5rem 2rem;
+		background: no-repeat calc(100% - 1rem) 50% / 3rem 3rem url(icons/search);
 		color: var(--sk-fg-1);
 	}
 </style>

@@ -9,6 +9,7 @@
 	--sk-border-radius-inner: 0.2rem;
 	--sk-page-content-width: 76rem;
 	--sk-banner-height: 0px;
+	--sk-strip-height: 0px;
 	--sk-pane-controls-height: 4.2rem;
 
 	@media screen and (min-width: 30em) {

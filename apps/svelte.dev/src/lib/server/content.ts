@@ -1,5 +1,6 @@
 import { read } from '$app/server';
-import { PACKAGES_META } from '#lib/packages-meta.ts';
+import { arabic_date } from '@sveltejs/site-kit/dates';
+import { link } from '@sveltejs/site-kit/site';
 import type { Document, DocumentSummary } from '@sveltejs/site-kit';
 import { create_index } from '@sveltejs/site-kit/server/content';
 import crosslinked from './generated/crosslinked.json';
@@ -25,15 +26,6 @@ const assets = import.meta.glob<string>(
 	}
 );
 
-const registry_docs = import.meta.glob<string>(
-	'../../../src/lib/server/generated/registry/*.json',
-	{
-		eager: true,
-		query: '?raw',
-		import: 'default'
-	}
-);
-
 /** Relative to the repository root, so that errors name files as they appear in a PR */
 const content_dir = 'apps/svelte.dev/content';
 
@@ -50,21 +42,6 @@ if (stray.length > 0) {
 }
 
 export const index = await create_index(documents, assets, read, content_dir);
-
-const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-
-function format_date(date: string) {
-	if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-		throw new Error(`Invalid blog post date for date ${date}, should be in the format YYYY-MM-DD`);
-	}
-
-	const [y, m, d] = date.split('-');
-	const month = months[+m - 1];
-	if (month === undefined) {
-		throw new Error(`Invalid blog post month for date ${date}`);
-	}
-	return `${months[+m - 1]} ${+d} ${y}`;
-}
 
 const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -89,7 +66,7 @@ export const blog_posts = index.blog.children
 		return {
 			...post,
 			date,
-			date_formatted: format_date(date),
+			date_formatted: arabic_date(date),
 			authors,
 			pinned: post.metadata.pinnedUntil ? post.metadata.pinnedUntil > today : false
 		};
@@ -143,7 +120,7 @@ function create_docs() {
 		// `./$types` is generated per route by SvelteKit, so it has no reference page of its
 		// own. A string destination links every type imported from it (`PageLoad`, `PageProps`…)
 		// to the section that explains them.
-		references: { './$types': '/docs/kit/types#Generated-types' },
+		references: { './$types': link('/docs/kit/types#Generated-types') },
 		referenceModules: {}
 	};
 
@@ -192,7 +169,7 @@ function create_docs() {
 					const baseUrl = `/${slug}`;
 					for (const section of page.sections) {
 						if (!is_identifier(section.title)) continue;
-						references[section.title] = `${baseUrl}#${section.slug}`;
+						references[section.title] = link(`${baseUrl}#${section.slug}`);
 					}
 				}
 			}
@@ -212,120 +189,29 @@ export function create_summary(document: Document): DocumentSummary {
 
 export const docs = create_docs();
 
-export const examples = index.examples.children;
-
-/**
- * Represents a Svelte package in the registry
- */
-export interface Package
-	extends PackageKey, PackageManual, PackageNpm, PackageGithub, PackageCalculated {}
-
-export interface PackageKey {
-	/** Package name */
-	name: string;
-}
-
-export interface PackageManual {
-	description?: string;
-
-	/** sv info */
-	svAlias?: string;
-	svOptions?: string;
-}
-
-export interface PackageDefinition extends PackageKey, PackageManual {}
-
-export interface PackageNpm {
-	/** Package description (HTML formatted) */
-	npm_description?: string;
-
-	/** Repository URL (typically GitHub) */
-	repo_url?: string;
-
-	/** Author username */
-	authors?: string[];
-
-	/** Homepage URL */
-	homepage?: string;
-
-	/** Latest version */
-	version: string;
-
-	/** Why the package is deprecated */
-	deprecated_reason: false | string;
-
-	/** Weekly download count */
-	downloads?: number;
-
-	/** Last update timestamp */
-	updated: string;
-
-	/** Svelte version range */
-	svelte_range?: string;
-
-	/** SvelteKit version range */
-	kit_range?: string;
-
-	// SHOULD BE CALCULATED WHEN GET FROM NPM
-	/** @deprecated */
-	typescript?: boolean;
-	// SHOULD BE CALCULATED WHEN GET FROM NPM
-	/** @deprecated */
-	runes?: boolean;
-	// SHOULD BE DELETED (in *.json files as well)
-	/** @deprecated */
-	last_rune_check_version?: string;
-}
-
-export interface PackageGithub {
-	/** Number of GitHub stars */
-	github_stars?: number;
-}
-
-export interface PackageCalculated {
-	description?: string;
-	dist_tag?: string;
-	official?: boolean;
-	outdated?: boolean;
-	svelte: {
-		3: boolean;
-		4: boolean;
-		5: boolean;
-	};
-}
-
-export interface Category {
-	title: string;
-	hash: string;
-	description?: string;
-	packages: Package[];
-}
-
-function create_registry() {
-	let output: Package[] = [];
-
-	for (const frontmatter of Object.values(registry_docs)) {
-		const json = JSON.parse(frontmatter);
-
-		json.description = PACKAGES_META.calculate_description(json);
-		json.dist_tag = PACKAGES_META.DIST_TAGS[json.name];
-		json.homepage = PACKAGES_META.calculate_homepage(json);
-		json.official = PACKAGES_META.is_official(json.name);
-		json.outdated = PACKAGES_META.is_outdated(json.updated);
-		json.svelte = PACKAGES_META.supports_svelte_versions(json.svelte_range);
-
-		output.push(json as unknown as Package);
-	}
-
-	return output;
-}
-
-export const registry = create_registry();
-
 const crosslinks_by_path: Map<string, RelatedLink> = new Map();
 const crosslinks_by_tag: Map<string, RelatedLink[]> = new Map();
 
-for (const page of crosslinked) {
+/** The titles above a page and its own, or nothing if this site does not have the page */
+function get_breadcrumbs(path: string) {
+	const slug = path.slice(1);
+	let page: Document | undefined = docs.pages[slug];
+
+	if (slug.startsWith('tutorial/svelte/')) {
+		page = index.tutorial.children
+			.flatMap((part) => part.children.flatMap((chapter) => chapter.children))
+			.find((exercise) => exercise.slug.split('/').pop() === slug.split('/').pop());
+	}
+
+	return page && [...page.breadcrumbs.map((b) => b.title), page.metadata.title];
+}
+
+for (const { path, tags } of crosslinked) {
+	const breadcrumbs = get_breadcrumbs(path);
+	if (!breadcrumbs) continue;
+
+	const page = { path, tags, breadcrumbs };
+
 	crosslinks_by_path.set(page.path, page);
 
 	for (const tag of page.tags) {

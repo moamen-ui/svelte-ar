@@ -1,5 +1,6 @@
 import '@sveltejs/site-kit/polyfills';
 import flexsearch, { type Index as FlexSearchIndex } from 'flexsearch';
+import { terms } from './arabic';
 import type { Block, BlockGroup } from './types';
 
 // @ts-expect-error
@@ -23,8 +24,10 @@ export function init(blocks: Block[]) {
 	// we have multiple indexes, so we can rank sections (migration guide comes last)
 	const max_rank = Math.max(...blocks.map((block) => block.rank ?? 0));
 
-	// @ts-expect-error
-	indexes = Array.from({ length: max_rank + 1 }, () => new Index({ tokenize: 'forward' }));
+	const create = () =>
+		// @ts-expect-error
+		new Index({ tokenize: 'forward', encode: terms });
+	indexes = Array.from({ length: max_rank + 1 }, create);
 
 	for (const block of blocks) {
 		const title = block.breadcrumbs.at(-1);
@@ -62,10 +65,12 @@ interface Entry {
  * Search for a given query in the existing index
  */
 export function search(query: string, path: string): BlockGroup[] {
-	const escaped = query.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-	const exact_match = new RegExp(`^${escaped}$`, 'i');
-	const word_match = new RegExp(`(^|\\b)${escaped}($|\\b)`, 'i');
-	const near_match = new RegExp(`(^|\\b)${escaped}`, 'i');
+	// compared as the index stores them, so that Arabic words match with and without the article
+	const wanted = ` ${terms(query).join(' ')}`;
+	const normal = (text: string) => ` ${terms(text).join(' ')} `;
+	const exact_match = { test: (text: string) => normal(text) === `${wanted} ` };
+	const word_match = { test: (text: string) => normal(text).includes(`${wanted} `) };
+	const near_match = { test: (text: string) => normal(text).includes(wanted) };
 
 	const parts = path.split('/');
 
@@ -83,7 +88,6 @@ export function search(query: string, path: string): BlockGroup[] {
 				(matching_parts === -1 ? block_parts.length : matching_parts) * CURRENT_SECTION_BOOST;
 
 			if (block.breadcrumbs.some((text) => exact_match.test(text))) {
-				console.log('EXACT MATCH', block.breadcrumbs);
 				score += EXACT_MATCH_BOOST;
 			} else if (block.breadcrumbs.some((text) => word_match.test(text))) {
 				score += WORD_MATCH_BOOST;

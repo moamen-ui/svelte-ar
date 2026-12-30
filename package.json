@@ -1,7 +1,7 @@
 {
-	"name": "svelte-dev-monorepo",
+	"name": "svelte-ar",
 	"version": "0.0.1",
-	"description": "monorepo for svelte.dev",
+	"description": "Arabic translation of the Svelte docs (svelte.dev)",
 	"private": true,
 	"type": "module",
 	"license": "MIT",
@@ -19,13 +19,14 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sveltejs/svelte.dev.git"
+		"url": "git+https://github.com/moamen-ui/svelte-ar.git"
 	},
 	"scripts": {
-		"check": "pnpm -r check",
-		"lint": "pnpm -r lint",
-		"format": "pnpm -r format",
+		"dev": "pnpm prepare-packages && pnpm --dir apps/svelte.dev dev",
+		"build": "pnpm prepare-packages && pnpm --dir apps/svelte.dev build",
+		"preview": "pnpm --dir apps/svelte.dev preview",
+		"check-site": "python3 tools/check-site.py apps/svelte.dev/build",
 		"test": "pnpm -r test",
-		"build": "cd ./packages/site-kit && pnpm package && cd ../repl && pnpm package && cd ../../apps/svelte.dev && pnpm build"
+		"prepare-packages": "pnpm --dir packages/site-kit package && pnpm --dir packages/repl package"
 	}
 }

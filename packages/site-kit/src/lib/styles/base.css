@@ -92,12 +92,18 @@ h3 {
 }
 
 strong {
-	font-weight: 400;
+	font-weight: 700;
+}
+
+/* Arabic letters have no italics */
+em {
+	font-style: normal;
+	font-weight: 500;
 }
 
 code,
 kbd {
-	font-size: 0.666em;
+	font-size: 0.85em;
 	position: relative;
 	border-radius: var(--sk-border-radius);
 	white-space: nowrap;
@@ -173,6 +179,12 @@ a {
 	color: var(--sk-fg-accent);
 }
 
+/* the text comes from the source code: English, left to right */
+pre {
+	direction: ltr;
+	text-align: left;
+}
+
 /*  tables --------------------------------- */
 table {
 	width: 100%;
@@ -181,9 +193,10 @@ table {
 
 td,
 th {
-	text-align: left;
+	text-align: start;
 	border-bottom: 1px solid #eee;
-	padding: 0.4rem 0.8rem 0.4rem 0;
+	padding-block: 0.4rem;
+	padding-inline: 0 0.8rem;
 }
 
 table :where(code, span) {

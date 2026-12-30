@@ -1,8 +1,3 @@
-@font-face {
-	font-family: 'Schlop';
-	src: url('./fonts/shlop.woff2') format('woff2');
-}
-
 body {
 	display: flex;
 	flex-direction: column;

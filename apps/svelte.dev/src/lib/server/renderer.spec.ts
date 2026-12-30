@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { base } from '@sveltejs/site-kit/site';
 import { render_content } from './renderer.ts';
 
 describe('render_content', () => {
@@ -9,7 +10,7 @@ describe('render_content', () => {
 			{ check: false }
 		);
 
-		expect(html).toContain('href="/docs/kit"');
+		expect(html).toContain(`href="${base}/docs/kit"`);
 		expect(html).toContain('href="https://example.com/docs"');
 	});
 });

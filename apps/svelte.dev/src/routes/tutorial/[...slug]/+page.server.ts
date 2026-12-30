@@ -1,38 +1,23 @@
 import { redirect } from '@sveltejs/kit';
-import { load_exercise } from './content.server';
+import { link, local } from '@sveltejs/site-kit/site';
+import { load_exercise, parts } from './content.server';
 import { get_related_links } from '#lib/server/content.ts';
 
-const aliases: Record<string, string> = {
-	'kit/env-static-private': 'kit/env-private',
-	'kit/env-dynamic-private': 'kit/env-private',
-	'kit/env-static-public': 'kit/env-public',
-	'kit/env-dynamic-public': 'kit/env-public',
-	'kit/invalidate-all': 'kit/refresh-all',
-	'kit/customizing-use-enhance': 'kit/customizing-enhance'
-};
+const first = parts[0].chapters[0].exercises[0].slug;
 
 export async function load({ url, params }) {
-	if (!params.slug || params.slug === 'svelte') redirect(307, '/tutorial/svelte/welcome-to-svelte');
-	if (params.slug === 'kit') redirect(307, '/tutorial/kit/introducing-sveltekit');
-	if (!params.slug.includes('/')) redirect(307, `/tutorial/svelte/${params.slug}`);
-
-	const alias = aliases[params.slug];
-	if (alias) redirect(308, `/tutorial/${alias}`);
+	if (!params.slug || params.slug === 'svelte') redirect(307, link(`/tutorial/${first}`));
 
 	return {
 		exercise: await load_exercise(params.slug),
-		related: get_related_links(url.pathname)
+		related: get_related_links(local(url.pathname))
 	};
 }
 
 export function entries() {
-	// These are not findable by the router, but we need to know about them for redirects
 	return [
-		// So that redirects from these URLs to /tutorial/<svelte/kit>/... work
-		{ slug: 'svelte' },
-		{ slug: 'kit' },
-		// So that /tutorial/ redirects to /tutorial
+		// So that /tutorial and /tutorial/svelte redirect to the first exercise
 		{ slug: '' },
-		...Object.keys(aliases).map((slug) => ({ slug }))
+		{ slug: 'svelte' }
 	];
 }

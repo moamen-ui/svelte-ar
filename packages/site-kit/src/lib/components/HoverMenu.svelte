@@ -24,7 +24,7 @@
 				text-decoration: none;
 				line-height: 1;
 				width: 100%;
-				text-align: left;
+				text-align: start;
 				border-radius: var(--sk-border-radius-inner);
 
 				&:not(:disabled):hover {

@@ -36,7 +36,7 @@
 		height: 100%;
 		width: 100%;
 		top: 0;
-		left: 0;
+		inset-inline-start: 0;
 		border-radius: 9999px;
 		background: var(--sk-bg-4);
 		box-sizing: border-box;
@@ -53,7 +53,7 @@
 		height: var(--thumb-size);
 		aspect-ratio: 1;
 		top: var(--track-padding);
-		left: var(--track-padding);
+		inset-inline-start: var(--track-padding);
 		border-radius: 1em;
 		background: var(--sk-bg-1);
 		box-shadow:
@@ -65,7 +65,7 @@
 	}
 
 	input[type='checkbox']:checked::after {
-		left: calc(100% - var(--thumb-size) - var(--track-padding));
+		inset-inline-start: calc(100% - var(--thumb-size) - var(--track-padding));
 	}
 
 	input[type='checkbox']:disabled {

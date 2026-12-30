@@ -1,34 +1,23 @@
 <script lang="ts">
+	import { link } from '@sveltejs/site-kit/site';
 	import Byline from './Byline.svelte';
 
 	let { data } = $props();
-
-	// svelte-ignore state_referenced_locally
-	const whats_new = data.posts.filter((post) => post.metadata.title.startsWith('What’s new'));
 
 	// svelte-ignore state_referenced_locally
 	const top = data.posts[0];
 </script>
 
 <svelte:head>
-	<title>Blog • Svelte</title>
-	<link
-		rel="alternate"
-		type="application/rss+xml"
-		title="Svelte blog"
-		href="https://svelte.dev/blog/rss.xml"
-	/>
-
-	<meta name="twitter:title" content="Svelte blog" />
-	<meta name="twitter:description" content="Articles about Svelte and UI development" />
-	<meta name="description" content="Articles about Svelte and UI development" />
+	<title>المدونة • Svelte بالعربية</title>
+	<meta name="description" content="مقالات عن Svelte وتطوير واجهات المستخدم" />
 </svelte:head>
 
-<h1 class="visually-hidden">Blog</h1>
+<h1 class="visually-hidden">المدونة</h1>
 
 <div class="container">
 	<article class="top" data-pubdate={top.date}>
-		<a href="/{top.slug}" title="Read the article »">
+		<a href={link(`/${top.slug}`)} title="اقرأ المقال">
 			<h2>{top.metadata.title}</h2>
 			<p>{@html top.metadata.description}</p>
 		</a>
@@ -36,33 +25,26 @@
 		<Byline post={top} />
 	</article>
 
-	<div class="grid">
-		<div class="featured posts">
-			{#each data.posts.slice(1) as post}
-				<article
-					class:feature={!post.metadata.title.startsWith('What’s new')}
-					data-pubdate={post.date}
-				>
-					<a href="/{post.slug}" title="Read the article »">
-						<h2>{post.metadata.title}</h2>
-						<p>{@html post.metadata.description}</p>
-					</a>
+	<div class="featured posts">
+		{#each data.posts.slice(1) as post}
+			<article data-pubdate={post.date}>
+				<a href={link(`/${post.slug}`)} title="اقرأ المقال">
+					<h2>{post.metadata.title}</h2>
+					<p>{@html post.metadata.description}</p>
+				</a>
 
-					<Byline {post} />
-				</article>
-			{/each}
-		</div>
-
-		<ul class="feed">
-			{#each whats_new as post}
-				<li>
-					<a href="/{post.slug}" title="Read the article »">
-						{post.metadata.title.replace('What’s new in Svelte: ', '')}
-					</a>
-				</li>
-			{/each}
-		</ul>
+				<Byline {post} />
+			</article>
+		{/each}
 	</div>
+
+	<p>
+		ترجمنا إعلانات الإصدارات الكبرى وأهم المقالات. بقية المقالات في <a
+			href="https://svelte.dev/blog"
+		>
+			مدونة Svelte
+		</a> بالإنجليزية.
+	</p>
 </div>
 
 <style>
@@ -110,19 +92,8 @@
 		}
 	}
 
-	.feed {
-		display: none;
-	}
-
 	@media (min-width: 50em) {
-		.grid {
-			display: grid;
-			grid-template-columns: 3fr 1fr;
-			gap: 3em;
-		}
-
-		.featured,
-		.feed {
+		.featured {
 			padding: 4rem 0;
 			position: relative;
 
@@ -139,37 +110,12 @@
 			display: block;
 
 			&::before {
-				content: 'Featured posts';
+				content: 'مقالات مختارة';
 			}
 
 			article {
-				&:not(.feature) {
-					display: none;
-				}
-
 				h2 {
 					font: var(--sk-font-h2);
-				}
-			}
-		}
-
-		.feed {
-			display: block;
-			margin: 0;
-			list-style: none;
-
-			&::before {
-				content: 'Monthly updates';
-			}
-
-			a {
-				display: block;
-				font: var(--sk-font-body);
-				color: inherit;
-				text-decoration: none;
-
-				&:hover {
-					text-decoration: underline;
 				}
 			}
 		}

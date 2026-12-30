@@ -1,7 +1,7 @@
 import { lexer, type Token, type Tokens } from 'marked';
-import { index, docs as _docs, examples } from '#lib/server/content.ts';
+import { index, docs as _docs } from '#lib/server/content.ts';
 import { json } from '@sveltejs/kit';
-import { transform, slugify, clean } from '@sveltejs/site-kit/markdown';
+import { transform, slugify, clean, without_id } from '@sveltejs/site-kit/markdown';
 import type { Block } from '@sveltejs/site-kit/search';
 import { get_slug } from '../tutorial/[...slug]/content.server';
 
@@ -93,19 +93,6 @@ async function content() {
 		}
 	}
 
-	for (const section of examples) {
-		if (section.metadata.private) continue;
-		for (const example of section.children) {
-			if (example.metadata.private) continue;
-			blocks.push({
-				breadcrumbs: ['Examples', section.metadata.title, example.metadata.title],
-				href: `/playground/${example.slug.split('/').pop()}`,
-				content: '',
-				rank: 10
-			});
-		}
-	}
-
 	return blocks;
 }
 
@@ -133,7 +120,7 @@ async function plaintext(markdown: string) {
 			},
 			blockquote: block,
 			html: () => '\n',
-			heading: ({ text }) => `${text}\n`,
+			heading: ({ text }) => `${without_id(text)}\n`,
 			hr: () => '',
 			list({ items }) {
 				return items.map(this.listitem!).join('\n');

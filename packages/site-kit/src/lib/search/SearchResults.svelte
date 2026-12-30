@@ -23,7 +23,7 @@ Renders a list of search results
 		{#if children}
 			{@render children()}
 		{:else}
-			No results
+			لا توجد نتائج
 		{/if}
 	</p>
 {/if}
