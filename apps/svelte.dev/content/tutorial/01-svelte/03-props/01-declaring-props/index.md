@@ -1,11 +1,11 @@
 ---
-title: Declaring props
+title: "التصريح عن الـ props"
 tags: rune-props
 ---
 
-So far, we've dealt exclusively with internal state — that is to say, the values are only accessible within a given component.
+حتى الآن تعاملنا حصريًا مع الحالة (state) الداخلية، أي أن القيم لا يمكن الوصول إليها إلا داخل component معيّن.
 
-In any real application, you'll need to pass data from one component down to its children. To do that, we need to declare _properties_, generally shortened to 'props'. In Svelte, we do that with the `$props` rune. Edit the `Nested.svelte` component:
+في أي تطبيق حقيقي ستحتاج إلى تمرير البيانات من component إلى أبنائه (child). ولفعل ذلك علينا أن نصرّح عن _خصائص (property)_ تُختصر عادةً إلى 'props'. ونفعل ذلك في Svelte بالـ rune المسمّى `$props`. عدّل الـ component `Nested.svelte`:
 
 ```svelte
 /// file: Nested.svelte

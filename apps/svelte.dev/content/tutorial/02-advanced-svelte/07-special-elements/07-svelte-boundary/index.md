@@ -2,11 +2,11 @@
 title: <svelte:boundary>
 ---
 
-To prevent errors from leaving your app in a broken state, you can contain them inside an _error boundary_ using the `<svelte:boundary>` element.
+لمنع الأخطاء من ترك تطبيقك في حالة معطوبة، يمكنك احتواؤها داخل _error boundary_ باستخدام العنصر (element) `<svelte:boundary>`.
 
-In this example, `<FlakyComponent>` contains a bug — clicking the button will set `mouse` to `null`, meaning that the `{mouse.x}` and `{mouse.y}` expressions in the template will fail to render.
+في هذا المثال يحتوي `<FlakyComponent>` على خلل: النقر على الزر يجعل قيمة `mouse` تساوي `null`، فيفشل عرض التعبيرين (expression) `{mouse.x}` و`{mouse.y}` في الـ template.
 
-In an ideal world we'd simply fix the bug. But that's not always an option — sometimes the component belongs to someone else, and sometimes you just need to guard against the unexpected. Begin by wrapping `<FlakyComponent />` with `<svelte:boundary>`:
+في عالم مثالي كنا سنصلح الخلل ببساطة. لكن هذا ليس خيارًا متاحًا دائمًا؛ فأحيانًا يكون الـ component ملكًا لشخص آخر، وأحيانًا تحتاج فقط إلى الحماية من غير المتوقع. ابدأ بلفّ `<FlakyComponent />` بالعنصر `<svelte:boundary>`:
 
 ```svelte
 <!--- file: App.svelte --->
@@ -15,7 +15,7 @@ In an ideal world we'd simply fix the bug. But that's not always an option — s
 +++</svelte:boundary>+++
 ```
 
-So far, nothing has changed, because the boundary doesn't specify a handler. Add a `failed` [snippet](snippets-and-render-tags) to provide some UI to show when an error occurs:
+لم يتغير شيء حتى الآن، لأن الـ boundary لم يحدد معالجًا. أضف [snippet](snippets-and-render-tags) باسم `failed` لتوفير واجهة مستخدم تظهر عند حدوث خطأ:
 
 ```svelte
 <!--- file: App.svelte --->
@@ -28,7 +28,7 @@ So far, nothing has changed, because the boundary doesn't specify a handler. Add
 </svelte:boundary>
 ```
 
-Now, when we click the button, the contents of the boundary are replaced with the snippet. We can attempt to reset things by making use of the second argument passed to `failed`:
+الآن، عندما ننقر على الزر، يُستبدل محتوى الـ boundary بالـ snippet. ويمكننا محاولة إعادة الأمور إلى نصابها باستخدام الوسيط (argument) الثاني الذي يُمرَّر إلى `failed`:
 
 ```svelte
 <!--- file: App.svelte --->
@@ -42,7 +42,7 @@ Now, when we click the button, the contents of the boundary are replaced with th
 </svelte:boundary>
 ```
 
-We can also specify an `onerror` handler, which is called with the same arguments passed to the `failed` snippet:
+يمكننا أيضًا تحديد معالج `onerror`، وهو يُستدعى بالوسائط نفسها التي تُمرَّر إلى الـ snippet المسمّى `failed`:
 
 ```svelte
 <!--- file: App.svelte --->
@@ -56,4 +56,4 @@ We can also specify an `onerror` handler, which is called with the same argument
 </svelte:boundary>
 ```
 
-This is useful for sending information about the error to a reporting service, or adding UI outside the error boundary itself.
+ويفيد هذا في إرسال معلومات الخطأ إلى خدمة تقارير، أو في إضافة واجهة مستخدم خارج الـ error boundary نفسه.

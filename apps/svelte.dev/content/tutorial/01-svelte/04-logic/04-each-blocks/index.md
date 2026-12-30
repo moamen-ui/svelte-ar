@@ -1,11 +1,11 @@
 ---
-title: Each blocks
+title: "كتل each"
 tags: template-each
 ---
 
-When building user interfaces you'll often find yourself working with lists of data. In this exercise, we've repeated the `<button>` markup multiple times — changing the colour each time — but there's still more to add.
+عند بناء واجهات المستخدم ستجد نفسك كثيرًا تتعامل مع قوائم من البيانات. في هذا التمرين كررنا markup الزر `<button>` عدة مرات، مع تغيير اللون في كل مرة، لكن لا يزال هناك المزيد لإضافته.
 
-Instead of laboriously copying, pasting and editing, we can get rid of all but the first button, then use an `each` block:
+وبدلًا من النسخ واللصق والتعديل بجهد شاق، يمكننا حذف كل الأزرار عدا الأول، ثم استخدام كتلة (block) `each`:
 
 ```svelte
 /// file: App.svelte
@@ -21,9 +21,9 @@ Instead of laboriously copying, pasting and editing, we can get rid of all but t
 </div>
 ```
 
-> [!NOTE] The expression (`colors`, in this case) can be any iterable or array-like object — in other words, anything that works with [`Array.from`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from).
+> [!NOTE] يمكن أن يكون التعبير (expression) (`colors` في هذه الحالة) أي iterable أو كائن (object) يشبه المصفوفة (array)، أي أي شيء يعمل مع [`Array.from`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from).
 
-Now we need to use the `color` variable in place of `"red"`:
+والآن علينا أن نستخدم المتغير (variable) `color` بدلًا من `"red"`:
 
 ```svelte
 /// file: App.svelte
@@ -39,7 +39,7 @@ Now we need to use the `color` variable in place of `"red"`:
 </div>
 ```
 
-You can get the current _index_ as a second argument, like so:
+يمكنك الحصول على _الفهرس_ الحالي بوصفه وسيطًا (argument) ثانيًا، هكذا:
 
 ```svelte
 /// file: App.svelte

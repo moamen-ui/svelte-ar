@@ -1,8 +1,8 @@
 ---
-title: Select bindings
+title: "الـ bindings مع select"
 ---
 
-We can also use `bind:value` with `<select>` elements:
+يمكننا أيضًا استخدام `bind:value` مع العناصر (element) `<select>`:
 
 ```svelte
 /// file: App.svelte
@@ -12,6 +12,6 @@ We can also use `bind:value` with `<select>` elements:
 >
 ```
 
-Note that the `<option>` values are objects rather than strings. Svelte doesn't mind.
+لاحظ أن قيم `<option>` هنا كائنات (object) وليست سلاسل نصية (string). ولا يمانع Svelte في ذلك.
 
-> [!NOTE] Because we haven't set an initial value of `selected`, the binding will set it to the default value (the first in the list) automatically. Be careful though — until the binding is initialised, `selected` remains undefined, so we can't blindly reference e.g. `selected.id` in the template.
+> [!NOTE] لأننا لم نضبط قيمة أولية للمتغير `selected`، سيسند الـ binding إليه القيمة الافتراضية (أول عنصر في القائمة) تلقائيًا. لكن احذر: إلى أن تتم تهيئة الـ binding يبقى `selected` غير معرَّف (undefined)، فلا يصحّ أن نشير دون تحقق إلى `selected.id` مثلًا في الـ template.

@@ -1,10 +1,10 @@
 ---
-title: Capturing
+title: "الـ capturing"
 ---
 
-Normally, event handlers run during the [_bubbling_](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling) phase. Notice what happens if you type something into the `<input>` in this example — the inner handler runs first, as the event 'bubbles' from the target up to the document, followed by the outer handler.
+عادةً تعمل معالجات الأحداث (event handler) أثناء مرحلة الـ [_bubbling_](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling). لاحظ ما يحدث إذا كتبت شيئًا في `<input>` في هذا المثال: يعمل المعالج الداخلي أولًا، إذ يصعد الحدث ('bubbles') من الهدف إلى الـ document، ثم يعمل المعالج الخارجي.
 
-Sometimes, you want handlers to run during the _capture_ phase instead. Add `capture` to the end of the event name:
+أحيانًا تريد أن تعمل المعالجات أثناء مرحلة الـ _capture_ بدلًا من ذلك. أضف `capture` إلى نهاية اسم الحدث:
 
 ```svelte
 /// file: App.svelte
@@ -13,4 +13,4 @@ Sometimes, you want handlers to run during the _capture_ phase instead. Add `cap
 </div>
 ```
 
-Now, the relative order is reversed. If both capturing and non-capturing handlers exist for a given event, the capturing handlers will run first.
+والآن انعكس الترتيب بينهما. وإذا وُجد لحدث معيّن معالجات capturing وأخرى غير capturing، فستعمل معالجات الـ capturing أولًا.

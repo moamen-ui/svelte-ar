@@ -1,10 +1,10 @@
 ---
-title: Spread props
+title: "الـ spread props"
 ---
 
-In this exercise, in `App.svelte` we've forgotten to pass the `name` prop expected by `PackageInfo.svelte`, meaning the `<code>` element is empty and the npm link is broken.
+في هذا التمرين نسينا في `App.svelte` أن نمرّر الـ prop المسمّى `name` الذي يتوقعه `PackageInfo.svelte`، ما يعني أن العنصر (element) `<code>` فارغ وأن رابط npm معطّل.
 
-We _could_ fix it by adding the prop...
+كان بإمكاننا إصلاح ذلك بإضافة الـ prop...
 
 ```svelte
 /// file: App.svelte
@@ -16,26 +16,26 @@ We _could_ fix it by adding the prop...
 />
 ```
 
-...but since the properties of `pkg` correspond to the component's expected props, we can 'spread' them onto the component instead:
+...لكن بما أن خصائص (property) `pkg` تطابق الـ props التي يتوقعها الـ component، فيمكننا بدلًا من ذلك أن نعمل لها spread على الـ component:
 
 ```svelte
 /// file: App.svelte
 <PackageInfo +++{...pkg}+++ />
 ```
 
-> [!NOTE] Conversely, in `PackageInfo.svelte` you can get an object containing all the props that were passed into a component using a rest property...
+> [!NOTE] وعلى العكس، يمكنك في `PackageInfo.svelte` الحصول على كائن (object) يحتوي على كل الـ props التي مُرّرت إلى الـ component باستخدام الـ rest property...
 >
 > ```js
 > let { name, ...stuff } = $props();
 > ```
 >
-> ...or by skipping [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) altogether:
+> ...أو بالاستغناء كليًا عن [التفكيك (destructuring)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment):
 >
 > ```js
 > let stuff = $props();
 > ```
 >
-> ...in which case you can access the properties by their object paths:
+> ...وفي هذه الحالة يمكنك الوصول إلى الخصائص عبر مسارات الكائن:
 >
 > ```js
 > console.log(stuff.name, stuff.version, stuff.description, stuff.website);

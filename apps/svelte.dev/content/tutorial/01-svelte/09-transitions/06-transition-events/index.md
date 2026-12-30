@@ -1,8 +1,8 @@
 ---
-title: Transition events
+title: "أحداث الـ transition"
 ---
 
-It can be useful to know when transitions are beginning and ending. Svelte dispatches events that you can listen to like any other DOM event:
+قد يفيد أن تعرف متى تبدأ الـ transitions ومتى تنتهي. يعمل Svelte dispatch لأحداث (event) يمكنك الاستماع إليها مثل أي حدث DOM آخر:
 
 ```svelte
 /// file: App.svelte

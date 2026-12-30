@@ -1,9 +1,9 @@
 ---
-title: The class attribute
+title: "السمة class"
 tags: template-class
 ---
 
-Like any other attribute, you can specify classes with a JavaScript attribute. Here, we could add a `flipped` class to the card:
+مثل أي سمة (attribute) أخرى، يمكنك تحديد الأصناف (class) بتعبير JavaScript. وهنا يمكننا إضافة الصنف `flipped` إلى البطاقة:
 
 ```svelte
 /// file: App.svelte
@@ -13,9 +13,9 @@ Like any other attribute, you can specify classes with a JavaScript attribute. H
 >
 ```
 
-This works as expected — if you click on the card now, it'll flip.
+وهذا يعمل كما هو متوقع: إن ضغطت على البطاقة الآن فستنقلب.
 
-We can make it nicer though. Adding or removing a class based on some condition is such a common pattern in UI development that Svelte allows you to pass an object or array that is converted to a string by [clsx](https://github.com/lukeed/clsx).
+لكن يمكننا تحسينه. فإضافة صنف أو إزالته بناءً على شرط ما نمط (pattern) شائع جدًا في تطوير واجهات المستخدم، ولذلك يتيح لك Svelte تمرير كائن (object) أو مصفوفة (array) تحوّلها [clsx](https://github.com/lukeed/clsx) إلى سلسلة نصية (string).
 
 ```svelte
 /// file: App.svelte
@@ -25,6 +25,6 @@ We can make it nicer though. Adding or removing a class based on some condition 
 >
 ```
 
-This means 'always add the `card` class, and add the `flipped` class whenever `flipped` is truthy'.
+ومعنى ذلك: «أضف الصنف `card` دائمًا، وأضف الصنف `flipped` كلما كانت قيمة `flipped` truthy».
 
-For more examples of how to combine conditional classes, [consult the `class` documentation](/docs/svelte/class).
+لمزيد من الأمثلة على الجمع بين الأصناف الشرطية، [انظر توثيق `class`](/docs/svelte/class).

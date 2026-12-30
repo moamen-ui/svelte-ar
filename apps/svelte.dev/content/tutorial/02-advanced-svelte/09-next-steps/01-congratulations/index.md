@@ -1,15 +1,15 @@
 ---
-title: Congratulations!
+title: "تهانينا!"
 ---
 
-You've now finished the Svelte tutorial and are ready to start building.
+لقد أنهيت الآن الدليل التفاعلي لـ Svelte، وأصبحت مستعدًا لبدء البناء.
 
-The next two parts of the tutorial will focus on SvelteKit, a full-fledged framework for creating apps of all shapes and sizes.
+سيركّز الجزآن التاليان من الدليل على SvelteKit، وهو إطار عمل (framework) متكامل لإنشاء تطبيقات من جميع الأشكال والأحجام.
 
-If you're suffering from information overload and aren't ready to go through the SvelteKit tutorial yet, don't worry! You can use your existing Svelte knowledge without learning all of SvelteKit. Just run this in your terminal and follow the prompts...
+إذا كنت تشعر بتخمة المعلومات ولست مستعدًا بعد لخوض دليل SvelteKit، فلا تقلق! يمكنك الاستفادة من معرفتك الحالية بـ Svelte دون تعلّم SvelteKit كله. فقط نفّذ هذا الأمر في الطرفية واتبع الأسئلة التي تظهر لك...
 
 ```bash
 npx sv create
 ```
 
-...and start editing `src/routes/+page.svelte`. When you're ready, click the link below to continue your journey.
+...وابدأ بتعديل `src/routes/+page.svelte`. وعندما تكون مستعدًا، اضغط الرابط أدناه لمواصلة رحلتك.

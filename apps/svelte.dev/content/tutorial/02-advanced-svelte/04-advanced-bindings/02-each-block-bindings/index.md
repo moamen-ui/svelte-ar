@@ -1,8 +1,8 @@
 ---
-title: Each block bindings
+title: "الـ bindings في كتل each"
 ---
 
-You can bind to properties inside an `each` block.
+يمكنك عمل bind لخصائص (property) داخل كتلة (block) `each`.
 
 ```svelte
 /// file: App.svelte

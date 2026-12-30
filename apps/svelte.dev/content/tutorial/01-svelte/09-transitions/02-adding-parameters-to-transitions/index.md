@@ -1,8 +1,8 @@
 ---
-title: Adding parameters
+title: "إضافة معاملات"
 ---
 
-Transition functions can accept parameters. Replace the `fade` transition with `fly`...
+يمكن لدوال (function) الـ transition أن تقبل معاملات (parameter). استبدل الـ transition المسمّى `fade` بـ `fly`...
 
 ```svelte
 /// file: App.svelte
@@ -13,7 +13,7 @@ Transition functions can accept parameters. Replace the `fade` transition with `
 </script>
 ```
 
-...and apply it to the `<p>` along with some options:
+...وطبّقه على `<p>` مع بعض الخيارات:
 
 ```svelte
 /// file: App.svelte
@@ -22,4 +22,4 @@ Transition functions can accept parameters. Replace the `fade` transition with `
 </p>
 ```
 
-Note that the transition is _reversible_ — if you toggle the checkbox while the transition is ongoing, it transitions from the current point, rather than the beginning or the end.
+لاحظ أن الـ transition _قابل للعكس_: إن بدّلت مربع الاختيار أثناء سريان الـ transition فسينتقل من النقطة الحالية، لا من البداية ولا من النهاية.

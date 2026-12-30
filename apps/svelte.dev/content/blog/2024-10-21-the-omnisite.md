@@ -1,59 +1,59 @@
 ---
-title: The Omnisite
-description: Your one-stop-shop for everything Svelte
+title: "الموقع الشامل"
+description: "وجهتك الواحدة لكل ما يخص Svelte"
 author: Rich Harris
 authorURL: https://bsky.app/profile/rich-harris.dev
 ---
 
-Launching [Svelte 5](svelte-5-is-alive) and [the brand new `sv` CLI](https://www.youtube.com/watch?v=fAPFsRP-mbc#t=3h15m40s) wasn't enough: we've also released a brand new website. You're looking at it.
+لم يكن إطلاق [Svelte 5](svelte-5-is-alive) و[الـ CLI الجديد كليًا `sv`](https://www.youtube.com/watch?v=fAPFsRP-mbc#t=3h15m40s) كافيًا: فقد أطلقنا أيضًا موقعًا جديدًا كليًا. وهو الموقع الذي تتصفحه الآن.
 
-Up until now, we've maintained multiple different sites under the `svelte.dev` domain — the main site, for Svelte itself, along with `kit.svelte.dev` and `learn.svelte.dev`. This had some minor benefits, but was mostly a nuisance:
+كنا حتى الآن نُبقي عدة مواقع مختلفة تحت النطاق `svelte.dev`: الموقع الرئيسي لـ Svelte نفسه، إلى جانب `kit.svelte.dev` و`learn.svelte.dev`. وكان لهذا بعض الفوائد الصغيرة، لكنه كان في معظمه مصدر إزعاج:
 
-- inability to search across sites
-- subtly different navigation
-- potential for broken links (at build time, SvelteKit automatically validates that every internal link is correct, but links to other sites are a different matter)
-- preferences such as dark mode are not shared between sites
-- navigating between (for example) documentation and the tutorial involves a full page reload
+- لا يمكن البحث عبر المواقع
+- تنقّل مختلف بفروق دقيقة من موقع إلى آخر
+- احتمال وجود روابط مكسورة (يتحقق SvelteKit تلقائيًا وقت البناء من صحة كل رابط داخلي، أما الروابط إلى المواقع الأخرى فمسألة مختلفة)
+- التفضيلات مثل الوضع الداكن لا تُشارك بين المواقع
+- الانتقال بين التوثيق والدليل التفاعلي مثلًا يستلزم إعادة تحميل كاملة للصفحة
 
-From an implementation perspective, keeping multiple sites in sync proved to be a headache.
+ومن ناحية التنفيذ، تبيّن أن إبقاء عدة مواقع متزامنة مصدر صداع.
 
-Having everything under a single roof means you'll have an easier time finding the information you need. Right now, the site includes documentation for [Svelte](/docs/svelte) and [SvelteKit](/docs/kit); soon, it will also cover the CLI and additional packages like `vite-plugin-svelte`.
+وجود كل شيء تحت سقف واحد يعني أن العثور على المعلومات التي تحتاج إليها صار أسهل. يضم الموقع الآن توثيق [Svelte](/docs/svelte) و[SvelteKit](/docs/kit)، وسيغطي قريبًا الـ CLI وpackages إضافية مثل `vite-plugin-svelte`.
 
-## New look
+## مظهر جديد [#New-look]
 
-We've also given the site a facelift. Our logo and hero artwork ('the machine'), designed by the brilliant Achim Vedam, are unchanged — these, and the Svelte orangey-red colour, are still the cornerstones of our visual identity.
+أعدنا كذلك تصميم الموقع. أما شعارنا والصورة الرئيسية («الآلة») من إبداع Achim Vedam فلم يتغيرا، وهما مع لون Svelte البرتقالي المائل إلى الأحمر لا يزالان ركائز هويتنا البصرية.
 
-But many other aspects of the site have been cleaned up, starting with the five Bs — boxes, backgrounds, borders, box-shadows, bold text — which are tempting to overuse when organising information on a page. By getting rid of most of these and simplifying our colour palette, the site is calmer, more cohesive and less cramped.
+لكننا نظّفنا جوانب أخرى كثيرة، بدءًا من الباءات الخمس في الإنجليزية — الصناديق والخلفيات والحدود والظلال والخط العريض — التي يغري الإفراط في استخدامها عند تنظيم المعلومات في الصفحة. وبالتخلص من معظمها وتبسيط لوحة الألوان صار الموقع أهدأ وأكثر تماسكًا وأقل ازدحامًا.
 
-We've also updated our button styles so that they actually look like buttons (a radical concept in modern UI design, unfortunately).
+وحدّثنا كذلك أنماط الأزرار لتبدو فعلًا مثل الأزرار (وهي فكرة جذرية في تصميم واجهات المستخدم الحديثة، للأسف).
 
-## What the font?
+## ما شأن الخط؟ [#What-the-font]
 
-Of course, the most salient difference is the typography. Previously, we used [Overpass](https://overpassfont.org/) for everything except code — logo, headers, UI elements and body copy. It's surprisingly versatile given its origins as an adaptation of [Highway Gothic](https://en.wikipedia.org/wiki/Highway_Gothic) (the typeface used on road signs in the US since 1948, aside from a [brief flirtation with Clearview](https://www.bloomberg.com/news/articles/2016-01-27/the-official-u-s-highway-sign-font-is-changing-from-clearview-to-highway-gothic)), but it's really not meant to be used for everything. We found ourselves making all sorts of ad hoc adjustments (tweaking colours, casing, line heights, spacing, weights and so on) and breaking other design rules (misaligning copy, adding unnecessary borders) to create hierarchy and reduce monotony. We needed a change.
+الفارق الأبرز بالطبع هو الخطوط. كنا نستخدم سابقًا الخط [Overpass](https://overpassfont.org/) لكل شيء ما عدا الشيفرة: الشعار والعناوين وأجزاء واجهة المستخدم ونص المحتوى. وهو متعدد الاستخدامات بصورة مدهشة بالنظر إلى أصله، إذ هو تطويع للخط [Highway Gothic](https://en.wikipedia.org/wiki/Highway_Gothic) (الخط المستخدم في لافتات الطرق في الولايات المتحدة منذ عام 1948، باستثناء [نزوة قصيرة مع Clearview](https://www.bloomberg.com/news/articles/2016-01-27/the-official-u-s-highway-sign-font-is-changing-from-clearview-to-highway-gothic))، لكنه لم يُصمَّم حقًا لأن يُستخدم في كل شيء. وجدنا أنفسنا نجري تعديلات ارتجالية من كل نوع (على الألوان وحالة الأحرف وارتفاع الأسطر والتباعد والسماكة وغيرها)، ونخالف قواعد تصميم أخرى (كعدم محاذاة النص وإضافة حدود لا حاجة إليها)، لنصنع تسلسلًا هرميًا ونكسر الرتابة. كنا بحاجة إلى تغيير.
 
-At the same time, we couldn't bring ourselves to look the same as every other documentation site. Modern web design is stiflingly anodyne: everything is boxes, purple glowy nonsense, and the same handful of sans serif typefaces.
+وفي الوقت نفسه، لم نطق أن نبدو مثل كل موقع توثيق آخر. فتصميم الويب الحديث مفرط في الخلو من الشخصية حتى الاختناق: كل شيء صناديق، وهراء أرجواني متوهج، والمجموعة القليلة نفسها من الخطوط غير المذيّلة (sans serif).
 
-We should find that last part strange. Open any book or magazine and it's overwhelmingly likely that it will have been set in a serif typeface. There's a reason for that: serifs make individual letters more distinct, aiding readability, and help to define the type's personality.
+وينبغي أن نستغرب هذا الأمر الأخير. افتح أي كتاب أو مجلة وسترجح كفة الاحتمال بشدة أنها صُفّت بخط مذيّل (serif). وللأمر سبب: فالزوائد تجعل الحروف المفردة أوضح فتساعد على القراءة، وتسهم في تحديد شخصية الخط.
 
-On screens, serif type is less common. That's partly for historical and technological reasons: on the lower resolution screens of yore, particularly on Windows with its inferior font rendering, serifs lack definition and make readability _worse_. But most users today have much sharper screens, making this less of an issue. Indeed, most newspaper and magazine websites, and many blogs, use serifs for their body copy.
+وعلى الشاشات، الخطوط المذيّلة أقل شيوعًا. ويعود هذا جزئيًا إلى أسباب تاريخية وتقنية: ففي الشاشات القديمة منخفضة الدقة، خصوصًا على Windows برسمه الأضعف للخطوط، تفتقر الزوائد إلى الوضوح وتجعل القراءة _أسوأ_. لكن أغلب المستخدمين اليوم لديهم شاشات أحد بكثير، فصارت المسألة أقل حدة. بل إن معظم مواقع الصحف والمجلات والكثير من المدونات تستخدم الخطوط المذيّلة لنص المحتوى.
 
-I suspect the real reason is mostly cultural: because we've come to associate serif type with the printed word, it is viewed as less _modern_. Conversely, sans serif type is associated with digital products.
+أظن أن السبب الحقيقي ثقافي في الغالب: فلأننا ربطنا الخط المذيّل بالكلمة المطبوعة، يُنظر إليه على أنه أقل _حداثة_. وبالمقابل، يرتبط الخط غير المذيّل بالمنتجات الرقمية.
 
-I don't know about you, but I've come to associate digital products with unreliability: with bugs, cookie banners, exploitative business models, a disregard for privacy, planned obsolescence, and the many other sins of the technology industry.
+لا أعلم عنك، لكنني ربطت المنتجات الرقمية بعدم الموثوقية: بالأخطاء البرمجية، ولافتات ملفات تعريف الارتباط، وأساليب الربح الاستغلالية، والتهاون في الخصوصية، والتقادم المخطَّط له، وسائر خطايا صناعة التقنية.
 
-I want the things I use to have analog sensibilities. I like things that feel _weighty_, that have an almost physical presence. (Svelte's HTML-first design, and ‘the machine', are, in a way, manifestations of this, even though we are inescapably a digital product.)
+أريد أن يكون للأشياء التي أستخدمها حس تناظري (analog). أحب الأشياء التي تبدو _ثقيلة الوزن_ وكأن لها حضورًا ماديًا يكاد يُلمس. (وتصميم Svelte القائم على HTML أولًا، و«الآلة»، هما بمعنى ما تجسيد لهذا، مع أننا، لا محالة، منتج رقمي.)
 
-Above all, I want a web that isn't so damn homogeneous.
+وفوق ذلك كله، أريد ويبًا لا يكون متشابهًا إلى هذا الحد المقيت.
 
-So our new site uses a selection of typefaces:
+لذا يستخدم موقعنا الجديد مجموعة من الخطوط:
 
-- DM Serif Display for headings
-- EB Garamond for body copy, falling back to Georgia on low-resolution screens
-- Fira Sans for UI elements
-- Fira Mono for code
+- للعناوين: DM Serif Display
+- لنص المحتوى: EB Garamond، مع الرجوع إلى Georgia على الشاشات منخفضة الدقة
+- لأجزاء واجهة المستخدم: Fira Sans
+- للشيفرة: Fira Mono
 
-We know this is a controversial choice! Many people today engage with the written word almost exclusively through screens, and so the sight of serif typefaces might seem offensively strange. It may take some getting used to. We also recognise that there may be some legitimate readability concerns for some people with some combinations of operating system/screen/dark mode preference, and so we beg your understanding while we get everything just so.
+نعلم أن هذا اختيار مثير للجدل! فكثيرون اليوم لا يتعاملون مع الكلمة المكتوبة إلا عبر الشاشات، وقد يبدو لهم منظر الخطوط المذيّلة غريبًا إلى حد الإزعاج. وقد يلزمك بعض الوقت لتعتاد عليه. كما ندرك أن هناك مخاوف مشروعة بشأن سهولة القراءة لدى بعض الأشخاص مع بعض تركيبات نظام التشغيل والشاشة وتفضيل الوضع الداكن، ولذلك نلتمس تفهّمك ريثما نضبط كل شيء كما ينبغي.
 
-## Contributing
+## المساهمة [#Contributing]
 
-As with any big update, there are a few details that still need polish, some of which may have escaped our notice until now. [The codebase is now open source](https://github.com/sveltejs/svelte.dev), and we welcome your contributions.
+كما في أي تحديث كبير، ثمة بعض التفاصيل التي لا تزال تحتاج إلى صقل، وقد يكون بعضها قد فاتنا حتى الآن. [أصبحت شيفرة الموقع الآن مفتوحة المصدر](https://github.com/sveltejs/svelte.dev)، ونرحب بمساهماتك.

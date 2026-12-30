@@ -1,17 +1,17 @@
 ---
-title: Text inputs
+title: "حقول النص"
 tags: template-bind
 ---
 
-As a general rule, data flow in Svelte is _top down_ — a parent component can set props on a child component, and a component can set attributes on an element, but not the other way around.
+القاعدة العامة أن تدفّق البيانات في Svelte _من الأعلى إلى الأسفل_: يستطيع الـ component الأب تعيين props على الـ component الابن، ويستطيع الـ component تعيين سمات (attribute) على العنصر (element)، أما العكس فلا.
 
-Sometimes it's useful to break that rule. Take the case of the `<input>` element in this component — we _could_ add an `oninput` event handler that sets the value of `name` to `event.target.value`, but it's a bit... boilerplatey. It gets even worse with other form elements, as we'll see.
+لكن من المفيد أحيانًا كسر هذه القاعدة. خذ العنصر `<input>` في هذا الـ component: يمكننا _فعلًا_ إضافة معالج حدث (event handler) `oninput` يسند إلى `name` القيمة `event.target.value`، لكن ذلك فيه قدر من الشيفرة المتكررة (boilerplate). ويزداد الأمر سوءًا مع عناصر النماذج (form) الأخرى كما سنرى.
 
-Instead, we can use the `bind:value` directive:
+بدلًا من ذلك، يمكننا استخدام التوجيه (directive) `bind:value`:
 
 ```svelte
 /// file: App.svelte
 <input +++bind:+++value={name}>
 ```
 
-This means that as well as changes to `name` updating the `<input>`, changes to the `<input>` will update `name`.
+ومعنى ذلك أن تغيّر `name` يحدّث الـ `<input>`، وأن تغيّر الـ `<input>` يحدّث `name` أيضًا.

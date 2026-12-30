@@ -1,8 +1,8 @@
 ---
-title: Else blocks
+title: "كتل else"
 ---
 
-Just like in JavaScript, an `if` block can have an `else` block:
+كما في JavaScript، يمكن أن تكون لكتلة (block) `if` كتلة `else`:
 
 ```svelte
 /// file: App.svelte
@@ -13,4 +13,4 @@ Just like in JavaScript, an `if` block can have an `else` block:
 {/if}
 ```
 
-`{#...}` opens a block. `{/...}` closes a block. `{:...}` _continues_ a block. Congratulations — you've already learned almost all the syntax Svelte adds to HTML.
+تفتح `{#...}` كتلة، وتغلق `{/...}` كتلة، وتُكمل `{:...}` كتلة. تهانينا، فقد تعلمت بالفعل تقريبًا كل الصياغة (syntax) التي يضيفها Svelte إلى HTML.

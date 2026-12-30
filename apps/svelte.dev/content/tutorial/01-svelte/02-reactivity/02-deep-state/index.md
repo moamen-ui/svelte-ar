@@ -1,17 +1,17 @@
 ---
-title: Deep state
+title: "الـ deep state"
 ---
 
-As we saw in the previous exercise, state reacts to _reassignments_. But it also reacts to _mutations_ — we call this _deep reactivity_.
+كما رأينا في التمرين السابق، تتفاعل الحالة (state) مع _إعادة الإسناد (reassignment)_. لكنها تتفاعل أيضًا مع _التعديلات (mutation)_، ونسمّي هذا الـ _deep reactivity_.
 
-Make `numbers` a reactive array:
+اجعل `numbers` مصفوفة (array) تفاعلية (reactive):
 
 ```js
 /// file: App.svelte
 let numbers = +++$state([1, 2, 3, 4])+++;
 ```
 
-Now, when we change the array...
+والآن، حين نغيّر المصفوفة...
 
 ```js
 /// file: App.svelte
@@ -20,7 +20,7 @@ function addNumber() {
 }
 ```
 
-...the component updates. Or better still, we can `push` to the array instead:
+...يتحدّث الـ component. أو الأفضل من ذلك أن نستدعي `push` على المصفوفة بدلًا من ذلك:
 
 ```js
 /// file: App.svelte
@@ -29,4 +29,4 @@ function addNumber() {
 }
 ```
 
-> [!NOTE] Deep reactivity is implemented using [proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy), and mutations to the proxy do not affect the original object.
+> [!NOTE] يُنفَّذ الـ deep reactivity باستخدام [الـ proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)، ولا تؤثر التعديلات على الـ proxy في الكائن (object) الأصلي.

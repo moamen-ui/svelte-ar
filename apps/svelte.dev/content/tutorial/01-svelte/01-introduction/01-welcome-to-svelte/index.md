@@ -1,30 +1,30 @@
 ---
-title: Welcome to Svelte
+title: "مرحبًا بك في Svelte"
 ---
 
-Welcome to the Svelte tutorial! This will teach you everything you need to know to easily build web applications of all sizes, with high performance and a small footprint.
+مرحبًا بك في الدليل التفاعلي لـ Svelte! سيعلّمك كل ما تحتاج إليه لبناء تطبيقات ويب من أي حجم بسهولة، بأداء عالٍ وحجم صغير.
 
-You can also consult the [API docs](/docs) and visit the [playground](/playground), or — if you're impatient to start hacking on your machine locally — create a project with `npx sv create`.
+يمكنك أيضًا الرجوع إلى [توثيق الـ API](/docs) وزيارة الـ [playground](/playground)، أو، إن كنت متلهفًا للبدء بالتجربة على جهازك، فأنشئ مشروعًا بالأمر `npx sv create`.
 
-## What is Svelte?
+## ما Svelte؟ [#What-is-Svelte]
 
-Svelte is a tool for building web applications. Like other user interface frameworks, it allows you to build your app _declaratively_ out of components that combine markup, styles and behaviours.
+يُعدّ Svelte أداة لبناء تطبيقات الويب. وهو، مثل أطر العمل (framework) الأخرى لواجهات المستخدم، يتيح لك بناء تطبيقك بأسلوب _تصريحي (declarative)_ من components تجمع الـ markup والأنماط والسلوك.
 
-These components are _compiled_ into small, efficient JavaScript modules that eliminate overhead traditionally associated with UI frameworks.
+تُصرَّف هذه الـ components إلى modules صغيرة وفعّالة بلغة JavaScript، تزيل العبء الإضافي (overhead) الذي ارتبط تقليديًا بأطر عمل واجهات المستخدم.
 
-You can build your entire app with Svelte (for example, using an application framework like [SvelteKit](/docs/kit), which this tutorial will cover), or you can add it incrementally to an existing codebase. You can also ship components as standalone packages that work anywhere.
+يمكنك بناء تطبيقك كاملًا بـ Svelte (مثلًا باستخدام إطار عمل للتطبيقات مثل [SvelteKit](/docs/kit)، وسيغطيه هذا الدليل)، أو إضافته تدريجيًا إلى مشروع قائم. ويمكنك كذلك نشر الـ components في صورة packages مستقلة تعمل في أي مكان.
 
-## How to use this tutorial
+## كيف تستخدم هذا الدليل [#How-to-use-this-tutorial]
 
-> [!NOTE] You'll need to have basic familiarity with HTML, CSS and JavaScript to understand Svelte.
+> [!NOTE] ستحتاج إلى إلمام أساسي بـ HTML وCSS وJavaScript لتفهم Svelte.
 
-This tutorial is split into four main parts:
+ينقسم هذا الدليل إلى أربعة أجزاء رئيسية:
 
-- [Basic Svelte](/tutorial/svelte/welcome-to-svelte) (you are here)
-- [Advanced Svelte](/tutorial/svelte/raw-state)
-- [Basic SvelteKit](/tutorial/kit/introducing-sveltekit)
-- [Advanced SvelteKit](/tutorial/kit/handle)
+- [أساسيات Svelte](/tutorial/svelte/welcome-to-svelte) (أنت هنا)
+- [Svelte المتقدم](/tutorial/svelte/raw-state)
+- [SvelteKit الأساسي](/tutorial/kit/introducing-sveltekit)
+- [SvelteKit المتقدم](/tutorial/kit/handle)
 
-Each section will present an exercise designed to illustrate a feature. Later exercises build on the knowledge gained in earlier ones, so it's recommended that you go from start to finish. If necessary, you can navigate via the menu above.
+يقدّم كل قسم تمرينًا صُمّم لتوضيح ميزة معينة. وتبني التمارين اللاحقة على المعرفة التي اكتسبتها في السابقة، لذا يُنصح بأن تسير من البداية إلى النهاية. وإن لزم الأمر، يمكنك التنقّل عبر القائمة في الأعلى.
 
-If you get stuck, you can click the `solve` button in the top right of the screen. (The `solve` button is disabled on sections like this one that don't include an exercise.) Try not to rely on it too much; you will learn faster by figuring out where to put each suggested code block and manually typing it in to the editor.
+إذا تعثّرت، فيمكنك الضغط على الزر «الحل» (`solve`) في أعلى يمين الشاشة. (يكون الزر «الحل» معطّلًا في الأقسام التي لا تتضمن تمرينًا، مثل هذا القسم.) حاول ألا تعتمد عليه كثيرًا، فستتعلم أسرع إذا اكتشفت بنفسك مكان كل مقطع شيفرة مقترح وكتبته يدويًا في المحرر.

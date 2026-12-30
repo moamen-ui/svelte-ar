@@ -1,11 +1,11 @@
 ---
-title: The transition directive
+title: "التوجيه transition"
 tags: transitions
 ---
 
-We can make more appealing user interfaces by gracefully transitioning elements into and out of the DOM. Svelte makes this very easy with the `transition` directive.
+يمكننا بناء واجهات مستخدم أجمل بإدخال العناصر (element) إلى الـ DOM وإخراجها منه بانتقال سلس. ويجعل Svelte ذلك سهلًا جدًا بالتوجيه (directive) `transition`.
 
-First, import the `fade` function from `svelte/transition`...
+أولًا، استورد الدالة (function) `fade` من `svelte/transition`...
 
 ```svelte
 /// file: App.svelte
@@ -16,7 +16,7 @@ First, import the `fade` function from `svelte/transition`...
 </script>
 ```
 
-...then add it to the `<p>` element:
+...ثم أضفها إلى العنصر `<p>`:
 
 ```svelte
 /// file: App.svelte

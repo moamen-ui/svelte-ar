@@ -1,23 +1,23 @@
 ---
-title: Raw state
+title: "الـ raw state"
 ---
 
-In previous exercises, we learned that state is [deeply reactive](deep-state) — if you (for example) change a property of an object, or push to an array, it will cause the UI to update. This works by creating a [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) that intercepts reads and writes.
+تعلّمنا في التمارين السابقة أن الحالة (state) [تفاعلية بعمق (deeply reactive)](deep-state): فإن غيّرت (مثلًا) خاصية (property) في كائن (object)، أو أضفت عنصرًا إلى مصفوفة (array) بـ push، تحدّثت واجهة المستخدم. ويعمل ذلك بإنشاء [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) يعترض القراءات والكتابات.
 
-Occasionally, that's not what you want. If you're not changing individual properties, or if it's important to maintain referential equality, then you can use _raw state_ instead.
+لكن هذا ليس ما تريده أحيانًا. فإن كنت لا تغيّر الخصائص منفردةً، أو كان الحفاظ على التساوي بالمرجع (referential equality) مهمًا، فيمكنك استخدام _raw state_ بدلًا من ذلك.
 
-In this example, we have a chart of Svelte's steadily increasing stock price. We want the chart to update when new data comes in, which we could achieve by turning `data` into state...
+في هذا المثال لدينا مخطط لسعر سهم Svelte المتصاعد باطّراد. نريد أن يتحدّث المخطط عند وصول بيانات جديدة، ويمكننا تحقيق ذلك بتحويل `data` إلى حالة...
 
 ```js
 /// file: App.svelte
 let data = +++$state(poll())+++;
 ```
 
-...but there's no need to make it deeply reactive when it will be discarded a few milliseconds later. Instead, use `$state.raw`:
+...لكن لا داعي لجعلها تفاعلية بعمق وهي ستُهمَل بعد بضعة مللي ثوانٍ. بدلًا من ذلك استخدم `$state.raw`:
 
 ```js
 /// file: App.svelte
 let data = +++$state.raw(poll())+++;
 ```
 
-> [!NOTE] Mutating raw state will have no direct effect. In general, mutating non-reactive state is strongly discouraged.
+> [!NOTE] تعديل الـ raw state لن يكون له أي أثر مباشر. وبوجه عام يُنصح بشدة بعدم تعديل حالة غير تفاعلية.

@@ -1,10 +1,10 @@
 ---
-title: Select multiple
+title: "الاختيار المتعدد"
 ---
 
-A `<select>` element can have a `multiple` attribute, in which case it will populate an array rather than selecting a single value.
+يمكن أن تكون للعنصر (element) `<select>` السمة `multiple`، وعندها يملأ مصفوفة (array) بدلًا من اختيار قيمة واحدة.
 
-Replace the checkboxes with a `<select multiple>`:
+استبدل مربعات الاختيار بـ `<select multiple>`:
 
 ```svelte
 /// file: App.svelte
@@ -17,6 +17,6 @@ Replace the checkboxes with a `<select multiple>`:
 +++</select>+++
 ```
 
-Note that we're able to omit the `value` attribute on the `<option>`, since the value is identical to the element's contents.
+لاحظ أننا نستطيع حذف السمة `value` من `<option>`، لأن القيمة مطابقة لمحتوى العنصر.
 
-> [!NOTE] Press and hold the `control` key (or the `command` key on MacOS) to select multiple options.
+> [!NOTE] اضغط مع الاستمرار على المفتاح `control` (أو `command` في macOS) لتحديد عدة خيارات.

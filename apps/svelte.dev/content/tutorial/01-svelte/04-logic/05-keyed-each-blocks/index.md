@@ -1,21 +1,21 @@
 ---
-title: Keyed each blocks
+title: "كتل each ذات المفتاح"
 ---
 
-By default, when the list that an `each` block iterates over is updated, Svelte adds or removes DOM nodes at the _end_ of the block if the length changes, and updates the remaining DOM nodes in-place. That might not be what you want.
+افتراضيًا، عندما تتحدّث القائمة التي تتكرر عليها كتلة (block) `each`، يضيف Svelte عقد (node) DOM أو يحذفها في _نهاية_ الكتلة إذا تغيّر الطول، ويحدّث عقد DOM المتبقية في مكانها مباشرةً. وقد لا يكون هذا ما تريده.
 
-It's easier to show why than to explain. Inside `Thing.svelte`, `name` is a dynamic prop but `emoji` is a constant.
+من الأسهل أن نُري السبب من أن نشرحه. داخل `Thing.svelte` يكون `name` prop ديناميكيًا (dynamic) بينما `emoji` ثابت (constant).
 
-Click the 'Remove first thing' button a few times, and notice what happens:
+اضغط الزر 'Remove first thing' بضع مرات ولاحظ ما يحدث:
 
-1. It removes the last component.
-2. It then updates the `name` value in the remaining DOM nodes (the text node containing 'doughnut' now contains 'egg', and so on), but not the emoji.
+1. يحذف الـ component الأخير.
+2. ثم يحدّث قيمة `name` في عقد DOM المتبقية (فعقدة النص التي كانت تحتوي على 'doughnut' تحتوي الآن على 'egg'، وهكذا)، لكنه لا يحدّث الـ emoji.
 
-> [!NOTE] If you're coming from React, this might seem strange, because you're used to the entire component re-rendering when state changes. Svelte works differently: the component 'runs' once, and subsequent updates are 'fine-grained'. This makes things faster and gives you more control.
+> [!NOTE] إذا كنت قادمًا من React فقد يبدو هذا غريبًا، لأنك معتاد على أن يعيد React عرض الـ component كله عندما تتغير الحالة (state). يعمل Svelte بطريقة مختلفة: فالـ component 'يعمل' مرة واحدة، وتكون التحديثات اللاحقة 'دقيقة النطاق' (fine-grained). وهذا يجعل الأمور أسرع ويمنحك تحكمًا أكبر.
 
-One way to fix it would be to make `emoji` a [`$derived`](derived-state) value. But it makes more sense to remove the first `<Thing>` component altogether rather than remove the _last_ one and update all the others.
+من طرق الإصلاح أن نجعل `emoji` قيمة [`$derived`](derived-state). لكن من الأنسب حذف الـ component الأول `<Thing>` بالكامل بدلًا من حذف _الأخير_ وتحديث كل الباقي.
 
-To do that, we specify a unique _key_ for each iteration of the `each` block:
+ولفعل ذلك نحدد _مفتاحًا (key)_ فريدًا لكل دورة من دورات كتلة `each`:
 
 ```svelte
 /// file: App.svelte
@@ -24,4 +24,4 @@ To do that, we specify a unique _key_ for each iteration of the `each` block:
 {/each}
 ```
 
-> [!NOTE] You can use any object as the key, as Svelte uses a `Map` internally — in other words you could do `(thing)` instead of `(thing.id)`. Using a string or number is generally safer, however, since it means identity persists without referential equality, for example when updating with fresh data from an API server.
+> [!NOTE] يمكنك استخدام أي كائن (object) مفتاحًا، لأن Svelte يستخدم `Map` داخليًا، أي أنه بإمكانك كتابة `(thing)` بدلًا من `(thing.id)`. لكن استخدام سلسلة نصية (string) أو رقم أكثر أمانًا في العموم، لأن الهوية (identity) تبقى حينئذٍ ثابتة دون الحاجة إلى تساوي المراجع (referential equality)، مثلًا عند التحديث ببيانات جديدة من خادم API.

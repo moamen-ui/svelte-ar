@@ -1,12 +1,12 @@
 ---
-title: Animations
+title: "الـ animations"
 ---
 
-In the [previous chapter](/tutorial/svelte/deferred-transitions), we used deferred transitions to create the illusion of motion as elements move from one todo list to the other.
+في [الفصل السابق](/tutorial/svelte/deferred-transitions)، استخدمنا الـ transitions المؤجلة لخلق وهم الحركة أثناء انتقال العناصر (element) من قائمة المهام إلى الأخرى.
 
-To complete the illusion, we also need to apply motion to the elements that _aren't_ transitioning. For this, we use the `animate` directive.
+ولإتمام الوهم، نحتاج أيضًا إلى تطبيق الحركة على العناصر التي _لا_ تخضع لـ transition. ولهذا نستخدم التوجيه (directive) المسمّى `animate`.
 
-First, import the `flip` function — flip stands for ['First, Last, Invert, Play'](https://aerotwist.com/blog/flip-your-animations/) — from `svelte/animate` into `TodoList.svelte`:
+استورد أولًا الدالة (function) المسمّاة `flip` إلى `TodoList.svelte` من `svelte/animate`، وهي اختصار لعبارة ['First, Last, Invert, Play'](https://aerotwist.com/blog/flip-your-animations/):
 
 ```svelte
 /// file: TodoList.svelte
@@ -18,7 +18,7 @@ First, import the `flip` function — flip stands for ['First, Last, Invert, Pla
 </script>
 ```
 
-Then add it to the `<li>` elements:
+ثم أضفها إلى عناصر `<li>`:
 
 ```svelte
 /// file: TodoList.svelte
@@ -30,7 +30,7 @@ Then add it to the `<li>` elements:
 >
 ```
 
-The movement is a little slow in this case, so we can add a `duration` parameter:
+الحركة بطيئة قليلًا هنا، لذا يمكننا إضافة المعامل (parameter) المسمّى `duration`:
 
 ```svelte
 /// file: TodoList.svelte
@@ -42,6 +42,6 @@ The movement is a little slow in this case, so we can add a `duration` parameter
 >
 ```
 
-> [!NOTE] `duration` can also be a `d => milliseconds` function, where `d` is the number of pixels the element has to travel
+> [!NOTE] يمكن أيضًا أن تكون `duration` دالة على الشكل `d => milliseconds`، حيث `d` هو عدد البكسلات التي على العنصر أن يقطعها
 
-Note that all the transitions and animations are being applied with CSS, rather than JavaScript, meaning they won't block (or be blocked by) the main thread.
+لاحظ أن جميع الـ transitions والـ animations تُطبَّق بالـ CSS لا بـ JavaScript، أي أنها لا تعطّل الخيط الرئيسي (main thread) ولا يعطّلها.

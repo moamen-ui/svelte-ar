@@ -1,12 +1,12 @@
 ---
-title: Binding to component instances
+title: "الـ binding مع نسخة الـ component"
 ---
 
-Just as you can bind to DOM elements, you can bind to component instances themselves with `bind:this`.
+كما يمكنك عمل bind لعناصر (element) الـ DOM، يمكنك عمل bind لنسخ (instance) الـ components نفسها باستخدام `bind:this`.
 
-This is useful in the rare cases that you need to interact with a component programmatically (rather than by providing it with updated props). Revisiting our canvas app from [a few exercises ago](attach), it would be nice to add a button to clear the screen.
+يفيد هذا في الحالات النادرة التي تحتاج فيها إلى التعامل مع الـ component برمجيًا (بدلًا من تزويده بـ props محدَّثة). فإذا عدنا إلى تطبيق الـ canvas الذي صنعناه [قبل بضعة تمارين](attach)، فسيكون من الجيد إضافة زر لمسح الشاشة.
 
-First, let's export a function from `Canvas.svelte`:
+لنصدّر أولًا دالة (function) من `Canvas.svelte`:
 
 ```svelte
 /// file: Canvas.svelte
@@ -19,7 +19,7 @@ let coords = $state();
 }+++
 ```
 
-Then, create a reference to the component instance:
+ثم أنشئ مرجعًا إلى نسخة الـ component:
 
 ```js
 /// file: App.svelte
@@ -35,7 +35,7 @@ let showMenu = $state(true);
 <Canvas +++bind:this={canvas}+++ color={selected} size={size} />
 ```
 
-Finally, add a button that calls the `clear` function:
+وأخيرًا، أضف زرًا يستدعي الدالة `clear`:
 
 ```svelte
 /// file: App.svelte

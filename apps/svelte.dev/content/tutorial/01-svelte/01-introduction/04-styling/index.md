@@ -1,9 +1,9 @@
 ---
-title: Styling
+title: "التنسيق"
 tags: styles-scoped
 ---
 
-Just like in HTML, you can add a `<style>` tag to your component. Let's add some styles to the `<p>` element:
+كما في HTML، يمكنك إضافة وسم `<style>` إلى الـ component. فلنضف بعض الأنماط إلى العنصر (element) `<p>`:
 
 ```svelte
 /// file: App.svelte
@@ -18,4 +18,4 @@ Just like in HTML, you can add a `<style>` tag to your component. Let's add some
 </style>
 ```
 
-Importantly, these rules are _scoped to the component_. You won't accidentally change the style of `<p>` elements elsewhere in your app, as we'll see in the next step.
+والمهم أن هذه القواعد _محصورة النطاق في الـ component_. فلن تغيّر عن طريق الخطأ نمط عناصر `<p>` في أماكن أخرى من تطبيقك، كما سنرى في الخطوة التالية.

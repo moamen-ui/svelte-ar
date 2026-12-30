@@ -1,13 +1,13 @@
 ---
-title: Inspecting state
+title: "فحص الحالة"
 tags: rune-inspect
 ---
 
-It's often useful to be able to track the value of a piece of state as it changes over time.
+كثيرًا ما يفيد أن تتتبّع قيمة جزء من الحالة (state) وهي تتغير بمرور الوقت.
 
-Inside the `addNumber` function, we've added a `console.log` statement. But if you click the button and open the console drawer (using the button to the right of the URL bar), you'll see a warning, and a message saying the message could not be cloned.
+داخل الدالة (function) `addNumber` أضفنا عبارة (statement) `console.log`. لكن إذا ضغطت الزر وفتحت درج الـ console (بالزر الموجود على يمين شريط الـ URL)، فسترى تحذيرًا ورسالة تفيد بأنه تعذّر نسخ الرسالة.
 
-That's because `numbers` is a reactive [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). There are a couple of things we can do. Firstly, we can create a non-reactive _snapshot_ of the state with `$state.snapshot(...)`:
+ذلك لأن `numbers` هو [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) تفاعلي (reactive). وهناك أمران يمكننا فعلهما. أولًا، يمكننا إنشاء _snapshot_ غير تفاعلي للحالة بـ `$state.snapshot(...)`:
 
 ```js
 /// file: App.svelte
@@ -17,7 +17,7 @@ function addNumber() {
 }
 ```
 
-Alternatively, we can use the `$inspect` rune to automatically log a snapshot of the state whenever it changes. This code will automatically be stripped out of your production build:
+أو يمكننا استخدام الـ rune المسمّى `$inspect` ليسجّل تلقائيًا snapshot للحالة كلما تغيّرت. وتُحذف هذه الشيفرة تلقائيًا من البناء الخاص بالإنتاج:
 
 ```js
 /// file: App.svelte
@@ -29,7 +29,7 @@ function addNumber() {
 +++$inspect(numbers);+++
 ```
 
-You can customise how the information is displayed by using `$inspect(...).with(fn)` — for example, you can use `console.trace` to see where the state change originated from:
+يمكنك تخصيص طريقة عرض المعلومات باستخدام `$inspect(...).with(fn)`، فمثلًا يمكنك استخدام `console.trace` لمعرفة المكان الذي نشأ منه تغيّر الحالة:
 
 ```js
 /// file: App.svelte

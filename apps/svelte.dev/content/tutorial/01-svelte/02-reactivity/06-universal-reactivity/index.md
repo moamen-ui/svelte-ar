@@ -1,10 +1,10 @@
 ---
-title: Universal reactivity
+title: "الـ reactivity في كل مكان"
 ---
 
-In the preceding exercises, we used runes to add reactivity inside components. But we can also use runes _outside_ components, for example to share some global state.
+في التمارين السابقة استخدمنا الـ runes لإضافة الـ reactivity داخل الـ components. لكن يمكننا أيضًا استخدامها _خارج_ الـ components، مثلًا لمشاركة حالة (state) عامة (global).
 
-The `<Counter>` components in this exercise are all importing the `counter` object from `shared.js`. But it's a normal object, and so nothing happens when you click the buttons. Wrap the object in `$state(...)`:
+جميع الـ components من نوع `<Counter>` في هذا التمرين تستورد الكائن (object) `counter` من `shared.js`. لكنه كائن عادي، ولذلك لا يحدث شيء عند الضغط على الأزرار. لُفّ الكائن بـ `$state(...)`:
 
 ```js
 /// file: shared.js
@@ -13,9 +13,9 @@ export const counter = +++$state({+++
 +++})+++;
 ```
 
-This causes an error, because you can't use runes in normal `.js` files, only `.svelte.js` files. Let's fix that — rename the file to `shared.svelte.js`.
+يتسبب هذا في خطأ، لأنه لا يمكنك استخدام الـ runes في ملفات `.js` العادية، بل في ملفات `.svelte.js` فقط. لنصلح ذلك بإعادة تسمية الملف إلى `shared.svelte.js`.
 
-Then, update the import declaration in `Counter.svelte`:
+ثم حدّث تصريح (declaration) الـ import في `Counter.svelte`:
 
 ```svelte
 /// file: Counter.svelte
@@ -24,6 +24,6 @@ Then, update the import declaration in `Counter.svelte`:
 </script>
 ```
 
-Now, when you click any button, all three update simultaneously.
+والآن، عند الضغط على أي زر، تتحدّث الـ components الثلاثة في الوقت نفسه.
 
-> [!NOTE] You cannot export a `$state` declaration from a module if the declaration is reassigned (rather than just mutated), because the importers would have no way to know about it.
+> [!NOTE] لا يمكنك أن تصدّر تصريح `$state` من module إذا كان يُعاد إسناد قيمته (بدلًا من مجرد تعديلها)، لأن الجهات التي تستورده لن تكون لديها وسيلة لمعرفة ذلك.

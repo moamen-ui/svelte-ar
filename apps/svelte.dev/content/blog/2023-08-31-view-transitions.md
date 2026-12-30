@@ -1,17 +1,17 @@
 ---
-title: Unlocking view transitions in SvelteKit 1.24
-description: Streamlined page transitions with onNavigate
+title: "فتح الباب أمام الـ view transitions في SvelteKit 1.24"
+description: "انتقالات سلسة بين الصفحات مع onNavigate"
 author: Geoff Rich
 authorURL: https://geoffrich.net
 ---
 
-The [view transitions API](https://developer.chrome.com/docs/web-platform/view-transitions/) has been sweeping the web development world lately, and for good reason. It streamlines the process of animating between two page states, which is especially useful for page transitions.
+يجتاح [الـ view transitions API](https://developer.chrome.com/docs/web-platform/view-transitions/) عالم تطوير الويب مؤخرًا، وعن حق. فهو يبسّط عملية تحريك الانتقال بين حالتين للصفحة، وهذا مفيد خصوصًا في الانتقال بين الصفحات.
 
-However, until now, you couldn’t easily use this API in a SvelteKit app, since it was difficult to slot into the right place in the navigation lifecycle. SvelteKit 1.24 brought a new [`onNavigate`](/docs/kit/$app-navigation#onNavigate) lifecycle hook to make view transitions integration much easier – let’s dive in.
+غير أنه لم يكن من السهل حتى الآن استخدام هذا الـ API في تطبيق SvelteKit، إذ كان من الصعب إيجاد المكان المناسب له في الـ lifecycle الخاص بالتنقّل (navigation). وقد أضاف SvelteKit 1.24 الـ lifecycle hook الجديد [`onNavigate`](/docs/kit/$app-navigation#onNavigate) ليجعل دمج الـ view transitions أسهل بكثير — فلنبدأ.
 
-## How view transitions work
+## كيف تعمل الـ view transitions [#How-view-transitions-work]
 
-You can trigger a view transition by calling `document.startViewTransition` and passing a callback that updates the DOM somehow. For our purposes today, SvelteKit will update the DOM as the user navigates. Once the callback finishes, the browser will transition to the new page state — by default, it does a crossfade between the old and the new states.
+يمكنك بدء view transition باستدعاء `document.startViewTransition` وتمرير الـ callback الذي يحدّث الـ DOM بطريقة ما. وفي مثالنا اليوم، سيحدّث SvelteKit الـ DOM أثناء تنقّل المستخدم. وبعد أن ينتهي الـ callback، ينتقل المتصفح إلى الحالة (state) الجديدة للصفحة — وافتراضيًا يُجري تلاشيًا متقاطعًا (crossfade) بين الحالة القديمة والجديدة.
 
 ```js
 // @errors: 2339 2304
@@ -22,19 +22,19 @@ document.startViewTransition(async () => {
 });
 ```
 
-Behind the scenes, the browser does something really clever. When the transition starts, it captures the current state of the page and takes a screenshot. It then holds that screenshot in place while the DOM is updating. Once the DOM has finished updating, it captures the new state, and animates between the two states.
+يفعل المتصفح خلف الكواليس شيئًا بارعًا حقًا. فعند بدء الـ transition يلتقط الحالة الحالية للصفحة على هيئة لقطة شاشة، ثم يثبّت هذه اللقطة في مكانها بينما يتحدّث الـ DOM. وحين ينتهي التحديث يلتقط الحالة الجديدة ويحرّك الانتقال بين الحالتين.
 
-While it’s only implemented in Chrome (and other Chromium-based browsers) for now, [WebKit is also in favor](https://github.com/WebKit/standards-positions/issues/48#issuecomment-1679760489) of it. Even if you’re on an unsupported browser, it’s a perfect candidate for progressive enhancement since we can always fall back to a non-animated navigation.
+هذه الميزة مطبّقة حاليًا في Chrome (والمتصفحات الأخرى المبنية على Chromium) فقط، لكن [WebKit يؤيدها أيضًا](https://github.com/WebKit/standards-positions/issues/48#issuecomment-1679760489). وحتى إن كان متصفحك لا يدعمها، فهي مرشحة مثالية لـ progressive enhancement، لأن بإمكاننا دائمًا الرجوع إلى تنقّل بلا حركة.
 
-It’s important to note that view transitions is a browser API, not a SvelteKit one. `onNavigate` is the only SvelteKit-specific API we’ll use today. Everything else can be used wherever you write for the web! For more on the view transitions API, I highly recommend the [Chrome explainer](https://developer.chrome.com/docs/web-platform/view-transitions/) by Jake Archibald.
+من المهم أن نلاحظ أن الـ view transitions هي API خاص بالمتصفح وليست جزءًا من SvelteKit. و`onNavigate` هو الـ API الوحيد الخاص بـ SvelteKit الذي سنستخدمه اليوم. أما كل ما عداه فيمكنك استخدامه في أي مكان تكتب فيه للويب! وللمزيد عن الـ view transitions API أنصحك بشدة بقراءة [شرح Chrome](https://developer.chrome.com/docs/web-platform/view-transitions/) من كتابة Jake Archibald.
 
-## How `onNavigate` works
+## كيف يعمل `onNavigate` [#How-onNavigate-works]
 
-Before learning how to write view transitions, let's highlight the function that makes it all possible: [`onNavigate`](/docs/kit/$app-navigation#onNavigate).
+قبل أن نتعلم كتابة الـ view transitions، لنسلّط الضوء على الدالة (function) التي تجعل ذلك كله ممكنًا: [`onNavigate`](/docs/kit/$app-navigation#onNavigate).
 
-Until recently, SvelteKit had two navigation lifecycle functions: [`beforeNavigate`](/docs/kit/$app-navigation#beforeNavigate), which fires before a navigation starts, and [`afterNavigate`](/docs/kit/$app-navigation#afterNavigate), which fires after the page has been updated following a navigation. SvelteKit 1.24 introduces a third: `onNavigate`, which will fire on every navigation, immediately before the new page is rendered. Importantly, it will run _after_ any data loading for the page has completed – since starting a view transition prevents any interaction with the page, we want to start it as late as possible.
+كان في SvelteKit حتى وقت قريب دالتان من نوع lifecycle للتنقّل (navigation): [`beforeNavigate`](/docs/kit/$app-navigation#beforeNavigate) التي تُستدعى قبل بدء التنقّل، و[`afterNavigate`](/docs/kit/$app-navigation#afterNavigate) التي تُستدعى بعد تحديث الصفحة عقب التنقّل. ويقدّم SvelteKit 1.24 دالة ثالثة هي `onNavigate`، وتُستدعى عند كل تنقّل، قبل عرض الصفحة الجديدة مباشرةً. والأهم أنها تعمل _بعد_ اكتمال تحميل أي بيانات تحتاجها الصفحة — فبدء الـ view transition يمنع أي تفاعل مع الصفحة، ولهذا نريد أن نبدأه متأخرًا قدر الإمكان.
 
-You can also return a promise from `onNavigate`, which will suspend the navigation until it resolves. This will let us wait to complete the navigation until the view transition has started.
+ويمكنك أيضًا أن تُرجع promise من `onNavigate`، فيعلّق التنقّل إلى أن يكتمل هذا الـ promise. وهذا يتيح لنا تأجيل إتمام التنقّل إلى أن يبدأ الـ view transition.
 
 ```js
 // @errors: 2304 7006
@@ -50,11 +50,11 @@ onNavigate(async (navigation) => {
 });
 ```
 
-With that out of the way, let's see how you can use view transitions in your SvelteKit app.
+وبعد أن فرغنا من هذا، لنرَ كيف تستخدم الـ view transitions في تطبيق SvelteKit الخاص بك.
 
-## Getting started with view transitions
+## البدء مع الـ view transitions [#Getting-started-with-view-transitions]
 
-The best way to see view transitions in action is to try it yourself. You can spin up the SvelteKit demo app by running `npm create svelte@latest` in your local terminal, or in your browser on [StackBlitz](https://sveltekit.new). Make sure to use a browser that supports the view transitions API. Once you have the app running, add the following to the script block in `src/routes/+layout.svelte`.
+أفضل طريقة لرؤية الـ view transitions أثناء العمل هي أن تجرّبها بنفسك. يمكنك تشغيل التطبيق التجريبي الخاص بـ SvelteKit بتنفيذ `npm create svelte@latest` في الطرفية على جهازك، أو في المتصفح عبر [StackBlitz](https://sveltekit.new). احرص على استخدام متصفح يدعم الـ view transitions API. وبعد أن يعمل التطبيق، أضف الشيفرة التالية إلى قسم الـ script في الملف `src/routes/+layout.svelte`.
 
 ```js
 // @errors: 2305 7006 2339 2810
@@ -72,16 +72,16 @@ onNavigate((navigation) => {
 });
 ```
 
-With that, every navigation that occurs will trigger a view transition. You can already see this in action – by default, the browser will crossfade between the old and new pages.
+وبهذا يؤدي كل تنقّل إلى view transition. يمكنك أن ترى ذلك فورًا — فافتراضيًا يُجري المتصفح تلاشيًا متقاطعًا بين الصفحة القديمة والجديدة.
 
 <video src="https://sveltejs.github.io/assets/video/vt-demo-1.mp4" controls muted playsinline></video>
 
-> [!DETAILS] How the code works
-> This code may look a bit intimidating – if you're curious, I can break it down line-by-line, but for now it’s enough to know that adding it will allow you to interact with the view transitions API during navigation.
+> [!DETAILS] كيف تعمل الشيفرة
+> قد تبدو هذه الشيفرة مخيفة بعض الشيء — وإن كنت فضوليًا فيمكنني شرحها سطرًا سطرًا، لكن يكفي الآن أن تعرف أن إضافتها تتيح لك التعامل مع الـ view transitions API أثناء التنقّل.
 >
-> As mentioned above, the `onNavigate` callback will run immediately before the new page is rendered after a navigation. Inside the callback, we check if `document.startViewTransition` exists. If it doesn’t (i.e. the browser doesn’t support it), we exit early.
+> كما ذكرنا أعلاه، يعمل الـ callback الخاص بـ `onNavigate` قبل عرض الصفحة الجديدة مباشرةً عقب التنقّل. وداخل الـ callback نتحقق من وجود `document.startViewTransition`. فإن لم تكن موجودة (أي أن المتصفح لا يدعمها) فنخرج مبكرًا.
 >
-> We then return a promise to delay completing the navigation until the view transition has started. We use a [promise constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise) so that we can control when the promise resolves.
+> ثم نُرجع promise لتأخير إتمام التنقّل إلى أن يبدأ الـ view transition. ونستخدم [الـ promise constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise) لنتحكم في وقت اكتمال الـ promise.
 >
 > ```js
 > // @errors: 1108
@@ -93,15 +93,15 @@ With that, every navigation that occurs will trigger a view transition. You can 
 > });
 > ```
 >
-> Inside the promise constructor, we start the view transition. Inside the view transition callback we resolve the promise we just returned, which indicates to SvelteKit that it should finish the navigation. It’s important that the navigation waits to finish until > _after_ we start the view transition – the browser needs to snapshot the old state so it can transition to the new state.
+> داخل الـ promise constructor نبدأ الـ view transition. وداخل الـ callback الخاص بالـ view transition نُكمل الـ promise الذي أرجعناه للتو، وهذا يخبر SvelteKit بأن عليه إنهاء التنقّل. ومن المهم أن ينتظر التنقّل ولا ينتهي إلا _بعد_ أن نبدأ الـ view transition — فالمتصفح يحتاج إلى عمل snapshot للحالة القديمة كي ينتقل منها إلى الحالة (state) الجديدة.
 >
-> Finally, inside the view transition callback we wait for SvelteKit to finish the navigation by awaiting `navigation.complete`. Once `navigation.complete` resolves, the new page has been loaded into the DOM and the browser can animate between the two states.
+> وأخيرًا، داخل الـ callback الخاص بالـ view transition ننتظر أن ينهي SvelteKit التنقّل عبر await على `navigation.complete`. وحين يكتمل `navigation.complete` تكون الصفحة الجديدة قد حُمّلت في الـ DOM، ويستطيع المتصفح تحريك الانتقال بين الحالتين.
 >
-> It’s a bit of a mouthful, but by not abstracting it we allow you to interact with the view transition directly and make any customizations you require.
+> قد يبدو الأمر طويلًا بعض الشيء، لكننا حين لا نخفيه خلف abstraction نتيح لك التعامل مباشرةً مع الـ view transition وإجراء أي تخصيصات تحتاج إليها.
 
-## Customizing the transition with CSS
+## تخصيص الـ transition بالـ CSS [#Customizing-the-transition-with-CSS]
 
-We can also customize this page transition using CSS animation. In the style block of your `+layout.svelte`, add the following CSS rules.
+يمكننا أيضًا تخصيص هذا الانتقال بين الصفحات باستخدام animation في الـ CSS. أضف قواعد الـ CSS التالية إلى قسم الـ style في الملف `+layout.svelte`.
 
 ```css
 @keyframes fade-in {
@@ -141,11 +141,11 @@ We can also customize this page transition using CSS animation. In the style blo
 }
 ```
 
-Now when you navigate between pages, the old page will fade out and slide to the left, and the new page will fade in and slide from the right. These particular animation styles come from Jake Archibald’s excellent [Chrome Developers article on view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/), which is well worth a read if you want to understand everything you can do with this API.
+الآن، عند التنقّل بين الصفحات، تتلاشى الصفحة القديمة وتنزلق إلى اليسار، وتظهر الصفحة الجديدة تدريجيًا منزلقةً من اليمين. وهذه الأنماط مأخوذة من [مقالة Chrome Developers الممتازة عن الـ view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/) من كتابة Jake Archibald، وهي تستحق القراءة إن أردت أن تفهم كل ما يمكنك فعله بهذا الـ API.
 
-Note that we have to add `:root` before the `::view-transition` pseudoelements – these elements are only on the root of the document, so we don’t want Svelte to [scope them](/docs/svelte-components#style) to the component.
+لاحظ أن علينا إضافة `:root` قبل العناصر (element) الوهمية `::view-transition`، فهذه العناصر لا توجد إلا في جذر المستند، ولا نريد أن يحصرها Svelte [في نطاق](/docs/svelte-components#style) الـ component.
 
-You might have noticed that the entire page slides in and out, even though the header is the same on both the old and new page. To make for a smoother transition, we can give the header a unique `view-transition-name` so that it is animated separately from the rest of the page. In `src/routes/Header.svelte`, find the `header` CSS selector in the style block and add a view transition name.
+ربما لاحظت أن الصفحة كلها تنزلق دخولًا وخروجًا، مع أن الترويسة متطابقة في الصفحتين القديمة والجديدة. ولجعل الانتقال أكثر سلاسة، يمكننا أن نمنح الترويسة `view-transition-name` فريدًا، فتتحرك بمعزل عن بقية الصفحة. في الملف `src/routes/Header.svelte` ابحث عن المحدِّد (selector) `header` في قسم الـ style وأضف اسمًا للـ view transition.
 
 ```css
 header {
@@ -155,12 +155,12 @@ header {
 }
 ```
 
-Now, the header will not transition in and out on navigation, but the rest of the page will.
+الآن لن تتحرك الترويسة دخولًا وخروجًا عند التنقّل، بينما تتحرك بقية الصفحة.
 
 <video src="https://sveltejs.github.io/assets/video/vt-demo-2.mp4" controls muted playsinline></video>
 
-> [!DETAILS] Fixing the types
-> Since `startViewTransition` is not supported by all browsers, your IDE may not know that it exists. To make the errors go away and get the correct typings, add the following to your `app.d.ts`:
+> [!DETAILS] تصحيح الأنواع
+> بما أن `startViewTransition` ليست مدعومة في كل المتصفحات، فقد لا تعرف بيئة التطوير (IDE) الخاصة بك أنها موجودة. ولإزالة الأخطاء والحصول على تعريفات الأنواع (type definitions) الصحيحة، أضف ما يلي إلى الملف `app.d.ts`:
 >
 > ```dts
 > declare global {
@@ -188,13 +188,13 @@ Now, the header will not transition in and out on navigation, but the rest of th
 > export {};
 > ```
 
-## Transitioning individual elements
+## تحريك عناصر منفردة [#Transitioning-individual-elements]
 
-We just saw how giving an element a `view-transition-name` separates it out from the rest of the page's animation. Setting a `view-transition-name` also instructs the browser to smoothly animate it to its new position after the transition completes. The `view-transition-name` acts as a unique identifier so the browser can identify matching elements from the old and new states.
+رأينا للتو أن منح عنصر (element) `view-transition-name` يفصله عن حركة بقية الصفحة. كما أن تعيين `view-transition-name` يوجّه المتصفح إلى تحريك العنصر بسلاسة نحو موضعه الجديد بعد اكتمال الانتقال. فالـ `view-transition-name` يعمل كمعرّف فريد يتيح للمتصفح مطابقة العناصر بين الحالتين القديمة والجديدة.
 
-Let’s see what that looks like – our demo app’s navigation has a small triangle indicating the active page. Right now, it abruptly appears in the new position after we navigate. Let’s give it a `view-transition-name` so the browser animates it to its new position instead.
+لنرَ كيف يبدو ذلك — في شريط التنقّل بالتطبيق التجريبي مثلث صغير يدل على الصفحة النشطة. وهو الآن يظهر فجأةً في موضعه الجديد بعد التنقّل. لنمنحه `view-transition-name` كي يحرّكه المتصفح إلى موضعه الجديد بدلًا من ذلك.
 
-Inside `src/routes/Header.svelte`, find the CSS rule creating the active page indicator and give it a `view-transition-name`:
+في الملف `src/routes/Header.svelte` ابحث عن قاعدة الـ CSS التي تنشئ مؤشر الصفحة النشطة وأضف إليها `view-transition-name`:
 
 ```css
 li[aria-current='page']::before {
@@ -203,15 +203,15 @@ li[aria-current='page']::before {
 }
 ```
 
-By adding that single line, the indicator will now smoothly slide to its new position instead of jumping.
+بإضافة هذا السطر الواحد، سينزلق المؤشر بسلاسة إلى موضعه الجديد بدلًا من أن يقفز.
 
 <video src="https://sveltejs.github.io/assets/video/vt-demo-3.mp4" controls muted playsinline></video>
 
-(It might be easy to miss the difference – look at the small moving triangle indicator at the top of the screen!)
+(قد يسهل أن يفوتك الفرق — انظر إلى المثلث الصغير المتحرك في أعلى الشاشة!)
 
-## Reduced motion
+## تقليل الحركة [#Reduced-motion]
 
-It’s important to respect our users’ [motion preferences](https://web.dev/prefers-reduced-motion/) while implementing animation on the web. Just because you can implement an extreme page transition doesn’t mean you should. To disable all page transitions for users who prefer reduced motion, you can add the following to the global `styles.css`:
+من المهم أن نحترم [تفضيلات الحركة](https://web.dev/prefers-reduced-motion/) لدى مستخدمينا عند تنفيذ الـ animation على الويب. فمجرد قدرتك على تنفيذ انتقال صفحات مبالَغ فيه لا يعني أنه ينبغي لك ذلك. ولتعطيل كل انتقالات الصفحات للمستخدمين الذين يفضّلون تقليل الحركة، أضف ما يلي إلى الملف العام `styles.css`:
 
 ```css
 @media (prefers-reduced-motion) {
@@ -223,7 +223,7 @@ It’s important to respect our users’ [motion preferences](https://web.dev/pr
 }
 ```
 
-While this may be the safest option, reduced motion does not necessarily mean no animation. Instead, you could consider your view transitions on a case-by-case basis. For instance, maybe we disable the sliding animation, but leave the default crossfade (which doesn’t involve motion). You can do so by wrapping the `::view-transition` rules you want to disable in a `prefers-reduced-motion: no-preference` media-query:
+قد يكون هذا أكثر الخيارات أمانًا، لكن تقليل الحركة لا يعني بالضرورة انعدام الـ animation. بل يمكنك النظر في كل view transition على حدة. فمثلًا، قد نعطّل حركة الانزلاق ونترك التلاشي المتقاطع الافتراضي (الذي لا ينطوي على حركة). ويمكنك فعل ذلك بلفّ قواعد `::view-transition` التي تريد تعطيلها داخل media query من نوع `prefers-reduced-motion: no-preference`:
 
 ```css
 @media (prefers-reduced-motion: no-preference) {
@@ -241,17 +241,17 @@ While this may be the safest option, reduced motion does not necessarily mean no
 }
 ```
 
-## What’s next?
+## ما التالي؟ [#What's-next]
 
-As you can see, SvelteKit doesn’t abstract a whole lot about _how_ view transitions work – you’re interacting directly with the browser’s built-in `document.startViewTransition` and `::view-transition` APIs, rather than framework abstractions like those found in Nuxt and Astro. We’re eager to see how people end up using view transitions in SvelteKit apps, and whether it makes sense to add higher level abstractions of our own in future.
+كما ترى، لا يخفي SvelteKit الكثير عن _كيفية_ عمل الـ view transitions — فأنت تتعامل مباشرةً مع `document.startViewTransition` و`::view-transition` المدمجتين في المتصفح، لا مع abstractions يوفّرها إطار العمل (framework) كتلك الموجودة في Nuxt وAstro. ونحن متحمسون لرؤية كيف سيستخدم الناس الـ view transitions في تطبيقات SvelteKit، ولمعرفة ما إذا كان من المنطقي أن نضيف في المستقبل abstractions أعلى مستوى من عندنا.
 
-## Resources
+## الموارد [#Resources]
 
-You can find the demo code from this post [on GitHub](https://github.com/geoffrich/sveltekit-onnavigate-demo) and the live version [deployed to Vercel](https://sveltekit-onnavigate-demo.vercel.app/). Here are some other view transitions resources you may find helpful:
+يمكنك العثور على شيفرة المثال المرافق لهذه المقالة [على GitHub](https://github.com/geoffrich/sveltekit-onnavigate-demo) والنسخة الحية [المنشورة على Vercel](https://sveltekit-onnavigate-demo.vercel.app/). وهذه موارد أخرى عن الـ view transitions قد تجدها مفيدة:
 
-- [MDN view transitions docs](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API)
-- [Chrome view transitions API explainer](https://developer.chrome.com/docs/web-platform/view-transitions/)
-- [Rich Harris demoing view transitions with onNavigate](https://www.youtube.com/shorts/weOCWOD2UIo)
-- [My Svelte Summit video showing how to use view transitions for FLIP animations](https://youtu.be/K95TQ-Yh7Cw)
-- [Fruit list demo](https://sveltekit-shared-element-transitions-codelab.vercel.app/fruits) ([source](https://github.com/geoffrich/sveltekit-view-transitions))
-- [Svelte Summit video list demo](https://http-203-svelte.vercel.app/) (based on a [Jake Archibald demo](https://http203-playlist.netlify.app/)) ([source](https://github.com/geoffrich/http-203-svelte))
+- [توثيق MDN للـ view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API)
+- [شرح Chrome للـ view transitions API](https://developer.chrome.com/docs/web-platform/view-transitions/)
+- [Rich Harris يعرض الـ view transitions مع onNavigate](https://www.youtube.com/shorts/weOCWOD2UIo)
+- [فيديو Svelte Summit الخاص بي الذي يوضح كيف تستخدم الـ view transitions لـ FLIP animations](https://youtu.be/K95TQ-Yh7Cw)
+- [مثال قائمة الفواكه](https://sveltekit-shared-element-transitions-codelab.vercel.app/fruits) ([المصدر](https://github.com/geoffrich/sveltekit-view-transitions))
+- [مثال قائمة فيديوهات Svelte Summit](https://http-203-svelte.vercel.app/) (مبني على [مثال لـ Jake Archibald](https://http203-playlist.netlify.app/)) ([المصدر](https://github.com/geoffrich/http-203-svelte))

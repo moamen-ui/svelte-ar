@@ -1,10 +1,10 @@
 ---
-title: Numeric inputs
+title: "حقول الأرقام"
 ---
 
-In the DOM, every input value is a string. That's unhelpful when you're dealing with numeric inputs — `type="number"` and `type="range"` — as it means you have to remember to coerce `input.value` before using it.
+في الـ DOM تكون قيمة كل حقل إدخال سلسلة نصية (string). وهذا غير مفيد حين تتعامل مع حقول الأرقام — `type="number"` و`type="range"` — إذ عليك أن تتذكر تحويل `input.value` قبل استخدامها.
 
-With `bind:value`, Svelte takes care of it for you:
+أما مع `bind:value` فيتولى Svelte ذلك عنك:
 
 ```svelte
 /// file: App.svelte

@@ -2,9 +2,9 @@
 title: <svelte:head>
 ---
 
-The `<svelte:head>` element allows you to insert elements inside the `<head>` of your document. This is useful for things like `<title>` and `<meta>` tags, which are critical for good SEO.
+يتيح لك العنصر (element) `<svelte:head>` إدراج عناصر داخل `<head>` في مستندك. ويفيد هذا مع الوسمين (tag) `<title>` و`<meta>` مثلًا، وهما أساسيان لتحسين الظهور في محركات البحث (SEO).
 
-Since those are quite hard to show in the context of this tutorial, we'll use it for a different purpose — loading stylesheets.
+ولأن عرض هذين الوسمين صعب في سياق هذا الدليل، سنستخدمه لغرض آخر، وهو تحميل ملفات الأنماط (stylesheet).
 
 ```svelte
 /// file: App.svelte
@@ -20,4 +20,4 @@ Since those are quite hard to show in the context of this tutorial, we'll use it
 <h1>Welcome to my site!</h1>
 ```
 
-> [!NOTE] In server-side rendering (SSR) mode, contents of `<svelte:head>` are returned separately from the rest of your HTML.
+> [!NOTE] في وضع الـ SSR، يُرجَع محتوى `<svelte:head>` منفصلًا عن بقية الـ HTML.

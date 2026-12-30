@@ -1,11 +1,11 @@
 ---
-title: Key blocks
+title: "كتل key"
 tags: template-key
 ---
 
-Key blocks destroy and recreate their contents when the value of an expression changes. This is useful if you want an element to play its transition whenever a value changes instead of only when the element enters or leaves the DOM.
+تدمّر كتل key محتواها وتعيد إنشاءه عندما تتغير قيمة تعبير (expression). وهذا مفيد إذا أردت أن يشغّل العنصر (element) الـ transition الخاص به كلما تغيّرت قيمة، لا عند دخوله إلى الـ DOM أو خروجه منه فقط.
 
-Here, for example, we'd like to play the `typewriter` transition from `transition.js` whenever the loading message, i.e. `i` changes. Wrap the `<p>` element in a key block:
+نريد هنا، مثلًا، تشغيل الـ transition المسمّى `typewriter` من `transition.js` كلما تغيّرت رسالة التحميل، أي `i`. لفّ العنصر `<p>` بكتلة key:
 
 ```svelte
 /// file: App.svelte

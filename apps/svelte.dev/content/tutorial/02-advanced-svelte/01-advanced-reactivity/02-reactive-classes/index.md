@@ -1,10 +1,10 @@
 ---
-title: Reactive classes
+title: "الأصناف التفاعلية"
 ---
 
-It's not just variables that can be made reactive — in Svelte, we can also make properties of classes reactive.
+المتغيرات (variable) ليست وحدها التي يمكن جعلها تفاعلية (reactive): ففي Svelte يمكننا أيضًا جعل خصائص (property) الأصناف (class) تفاعلية.
 
-Let's make the `width` and `height` properties of our `Box` class reactive:
+فلنجعل الخاصيتين `width` و`height` في الصنف `Box` تفاعليتين:
 
 ```js
 /// file: App.svelte
@@ -17,9 +17,9 @@ class Box {
 }
 ```
 
-Now, when we interact with the range inputs or click the 'embiggen' button, the box reacts.
+الآن، حين نتفاعل مع حقول range أو نضغط الزر «embiggen»، يستجيب الصندوق.
 
-We can also use `$derived`, so that `box.area` updates reactively:
+ويمكننا استخدام `$derived` أيضًا، ليتحدّث `box.area` تفاعليًا:
 
 ```js
 /// file: App.svelte
@@ -32,4 +32,4 @@ class Box {
 }
 ```
 
-> [!NOTE] In addition to `$state` and `$derived`, you can use `$state.raw` and `$derived.by` to define reactive fields.
+> [!NOTE] إضافةً إلى `$state` و`$derived`، يمكنك استخدام `$state.raw` و`$derived.by` لتعريف حقول (field) تفاعلية.

@@ -1,14 +1,14 @@
 ---
-title: Stores
+title: "الـ stores"
 ---
 
-Prior to the introduction of runes in Svelte 5, stores were the idiomatic way to handle reactive state outside components. That's no longer the case, but you'll still encounter stores in existing codebases and libraries, so it's worth knowing how to use them.
+قبل ظهور الـ runes في Svelte 5، كانت الـ stores الطريقة المعتادة للتعامل مع الحالة (state) التفاعلية خارج الـ components. لم يعد الأمر كذلك الآن، لكنك ستظل تصادف الـ stores في قواعد الشيفرة والمكتبات القائمة، فمن المفيد أن تعرف كيف تستخدمها.
 
-> [!NOTE] We won't cover how to create your own custom stores — for that, [consult the documentation](/docs/svelte/stores).
+> [!NOTE] لن نتناول كيفية إنشاء stores مخصصة بنفسك — وللاطلاع على ذلك [راجع التوثيق](/docs/svelte/stores).
 
-Let's revisit the example from the [universal reactivity](universal-reactivity) exercise, but this time implement the shared state using a store.
+لنعد إلى المثال من تمرين [الـ reactivity في كل مكان](universal-reactivity)، لكن سننفّذ الحالة المشتركة هذه المرة باستخدام store.
 
-In `shared.js` we're currently exporting `count`, which is a number. Turn it into a writable store:
+في `shared.js` نصدّر حاليًا `count`، وهو رقم. حوّله إلى writable store:
 
 ```js
 /// file: shared.js
@@ -17,7 +17,7 @@ In `shared.js` we're currently exporting `count`, which is a number. Turn it int
 export const count = +++writable(0)+++;
 ```
 
-To reference the value of the store, we prefix it with a `$` symbol. In `Counter.svelte`, update the text inside the `<button>` so that it no longer says `[object Object]`:
+للإشارة إلى قيمة الـ store نضع قبله الرمز `$`. في `Counter.svelte`، حدّث النص داخل `<button>` بحيث لا يظهر فيه `[object Object]` بعد الآن:
 
 ```svelte
 /// file: Counter.svelte
@@ -26,13 +26,13 @@ To reference the value of the store, we prefix it with a `$` symbol. In `Counter
 </button>
 ```
 
-Finally, add the event handler. Because this is a writable store, we can update the value programmatically using its `set` or `update` method...
+وأخيرًا، أضف معالج الحدث (event handler). ولأن هذا writable store، يمكننا تحديث قيمته برمجيًا باستخدام الدالة `set` أو `update`...
 
 ```js
 count.update((n) => n + 1);
 ```
 
-...but since we're in a component we can continue using the `$` prefix:
+...لكن بما أننا داخل component فيمكننا مواصلة استخدام البادئة `$`:
 
 ```svelte
 /// file: Counter.svelte

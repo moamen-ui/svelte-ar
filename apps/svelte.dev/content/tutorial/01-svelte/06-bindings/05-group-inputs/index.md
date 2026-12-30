@@ -1,10 +1,10 @@
 ---
-title: Group inputs
+title: "الحقول المجمّعة"
 ---
 
-If you have multiple `type="radio"` or `type="checkbox"` inputs relating to the same value, you can use `bind:group` along with the `value` attribute. Radio inputs in the same group are mutually exclusive; checkbox inputs in the same group form an array of selected values.
+إذا كانت لديك عدة حقول `type="radio"` أو `type="checkbox"` تتعلق بالقيمة نفسها، فيمكنك استخدام `bind:group` مع السمة (attribute) `value`. وحقول radio في المجموعة الواحدة يستبعد بعضها بعضًا، أما حقول checkbox في المجموعة الواحدة فتكوّن مصفوفة (array) من القيم المحددة.
 
-Add `bind:group={scoops}` to the radio inputs...
+أضف `bind:group={scoops}` إلى حقول radio...
 
 ```svelte
 /// file: App.svelte
@@ -16,7 +16,7 @@ Add `bind:group={scoops}` to the radio inputs...
 />
 ```
 
-...and `bind:group={flavours}` to the checkbox inputs:
+...وأضف `bind:group={flavours}` إلى حقول checkbox:
 
 ```svelte
 /// file: App.svelte

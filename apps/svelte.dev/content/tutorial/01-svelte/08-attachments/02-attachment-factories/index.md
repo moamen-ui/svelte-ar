@@ -1,12 +1,12 @@
 ---
-title: Attachment factories
+title: "مصانع الـ attachments"
 ---
 
-Often, you need an attachment to depend on some parameters or component state. In this scenario, you can use an [attachment factory](/docs/svelte/@attach#Attachment-factories) — a function that _returns_ an attachment.
+كثيرًا ما تحتاج إلى أن يعتمد الـ attachment على بعض المعاملات (parameter) أو على حالة (state) الـ component. في هذه الحالة يمكنك استخدام [attachment factory](/docs/svelte/@attach#Attachment-factories) — وهي دالة (function) _تُرجع_ attachment.
 
-In this exercise, we want to add a tooltip to the `<button>` using the [`Tippy.js`](https://atomiks.github.io/tippyjs/) library. The attachment is already wired up with `{@attach tooltip}`, but if you hover over the button (or focus it with the keyboard) the tooltip contains no content.
+في هذا التمرين نريد إضافة tooltip إلى الزر `<button>` باستخدام مكتبة [`Tippy.js`](https://atomiks.github.io/tippyjs/). الـ attachment موصول بالفعل بالوسم `{@attach tooltip}`، لكن إن مرّرت المؤشر فوق الزر (أو ركّزت عليه بلوحة المفاتيح) فلن تجد في الـ tooltip أي محتوى.
 
-First, we need to convert our simple attachment into a _factory_ function that returns an attachment.
+أولًا، نحتاج إلى تحويل الـ attachment البسيط إلى دالة _factory_ تُرجع attachment.
 
 ```js
 /// file: App.svelte
@@ -18,7 +18,7 @@ function tooltip(---node---) {
 }
 ```
 
-Next, the factory needs to accept the options we want to pass to Tippy (in this case just `content`):
+بعد ذلك، يجب أن تقبل الـ factory الخيارات التي نريد تمريرها إلى Tippy (في حالتنا `content` فقط):
 
 ```js
 /// file: App.svelte
@@ -30,9 +30,9 @@ function tooltip(+++content+++) {
 }
 ```
 
-> [!NOTE] The `tooltip(content)` expression runs inside an effect, so the attachment is destroyed and recreated whenever content changes.
+> [!NOTE] يعمل التعبير (expression) `tooltip(content)` داخل effect، ولذلك يُدمَّر الـ attachment ويُعاد إنشاؤه كلما تغيّرت قيمة `content`.
 
-Finally, we need to call the attachment factory and pass the `content` argument in our `{@attach}` tag:
+وأخيرًا، نحتاج إلى استدعاء الـ attachment factory وتمرير الوسيط (argument) `content` في الوسم `{@attach}`:
 
 ```svelte
 /// file: App.svelte

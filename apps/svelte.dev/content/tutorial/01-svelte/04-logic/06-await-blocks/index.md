@@ -1,9 +1,9 @@
 ---
-title: Await blocks
+title: "كتل await"
 tags: template-await
 ---
 
-Most web applications have to deal with asynchronous data at some point. Svelte makes it easy to _await_ the value of [promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) directly in your markup:
+تضطر معظم تطبيقات الويب إلى التعامل مع بيانات غير متزامنة (asynchronous) في مرحلة ما. ويسهّل Svelte عليك _انتظار (await)_ قيمة الـ [promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) مباشرةً في الـ markup:
 
 ```svelte
 /// file: App.svelte
@@ -16,9 +16,9 @@ Most web applications have to deal with asynchronous data at some point. Svelte 
 {/await}+++
 ```
 
-> [!NOTE] Only the most recent `promise` is considered, meaning you don't need to worry about race conditions.
+> [!NOTE] لا يُعتدّ إلا بآخر `promise`، أي أنه لا داعي للقلق من حالات التسابق (race condition).
 
-If you know that your promise can't reject, you can omit the `catch` block. You can also omit the first block if you don't want to show anything until the promise resolves:
+إذا كنت تعلم أن الـ promise لن يفشل، فيمكنك حذف كتلة (block) `catch`. ويمكنك أيضًا حذف الكتلة الأولى إذا لم ترد عرض أي شيء حتى يكتمل الـ promise:
 
 ```svelte
 {#await promise then number}

@@ -1,10 +1,10 @@
 ---
-title: This
+title: "this"
 ---
 
-You can use the special `bind:this` directive to get a readonly binding to an element in your component.
+يمكنك استخدام التوجيه (directive) الخاص `bind:this` للحصول على binding للقراءة فقط إلى عنصر (element) في الـ component.
 
-The `$effect` in this exercise attempts to create a canvas context, but `canvas` is `undefined`. Begin by declaring it at the top level of the component...
+يحاول الـ `$effect` في هذا التمرين إنشاء canvas context، لكن `canvas` قيمته `undefined`. ابدأ بالتصريح عنه (declare) في المستوى الأعلى من الـ component...
 
 ```svelte
 /// file: App.svelte
@@ -19,11 +19,11 @@ The `$effect` in this exercise attempts to create a canvas context, but `canvas`
 </script>
 ```
 
-...then add the directive to the `<canvas>` element:
+...ثم أضف التوجيه إلى العنصر `<canvas>`:
 
 ```svelte
 /// file: App.svelte
 <canvas +++bind:this={canvas}+++></canvas>
 ```
 
-Note that the value of `canvas` will remain `undefined` until the component has mounted — in other words you can't access it until the `$effect` runs.
+لاحظ أن قيمة `canvas` ستبقى `undefined` إلى أن يكتمل الـ mount للـ component، أي أنه لا يمكنك الوصول إليه قبل أن يعمل الـ `$effect`.

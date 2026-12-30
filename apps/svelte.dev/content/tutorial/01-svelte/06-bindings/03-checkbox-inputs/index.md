@@ -1,8 +1,8 @@
 ---
-title: Checkbox inputs
+title: "مربعات الاختيار"
 ---
 
-Checkboxes are used for toggling between states. Instead of binding to `input.value`, we bind to `input.checked`:
+تُستخدم مربعات الاختيار للتبديل بين حالتين. وبدلًا من عمل bind لـ `input.value` نعمل bind لـ `input.checked`:
 
 ```svelte
 /// file: App.svelte

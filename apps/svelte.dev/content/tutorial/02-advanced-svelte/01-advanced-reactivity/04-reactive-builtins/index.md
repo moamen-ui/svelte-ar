@@ -1,10 +1,10 @@
 ---
-title: Reactive built-ins
+title: "الكائنات المدمجة التفاعلية"
 ---
 
-Svelte ships with several reactive classes that you can use in place of JavaScript built-in objects — namely `Map`, `Set`, `Date`, `URL` and `URLSearchParams`.
+يأتي Svelte مع عدة أصناف تفاعلية (reactive) يمكنك استخدامها بدلًا من كائنات (object) JavaScript المدمجة، وهي `Map` و`Set` و`Date` و`URL` و`URLSearchParams`.
 
-In this exercise, we _could_ declare `date` using `$state(new Date())` and reassign it inside the `setInterval`. But a nicer alternative is to use `SvelteDate` from [`svelte/reactivity`](/docs/svelte/svelte-reactivity):
+في هذا التمرين، كان بإمكاننا التصريح عن `date` بـ `$state(new Date())` وإعادة إسناده داخل `setInterval`. لكن البديل الأجمل هو استخدام `SvelteDate` من [`svelte/reactivity`](/docs/svelte/svelte-reactivity):
 
 ```svelte
 /// file: App.svelte

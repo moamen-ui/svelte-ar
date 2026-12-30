@@ -1,14 +1,14 @@
 ---
-title: Your first component
+title: "أول component لك"
 ---
 
-In Svelte, an application is composed from one or more _components_. A component is a reusable self-contained block of code that encapsulates HTML, CSS and JavaScript that belong together, written into a `.svelte` file. The `App.svelte` file, open in the code editor to the right, is a simple component.
+في Svelte، يتكوّن التطبيق من component واحد أو أكثر. والـ component مقطع شيفرة قابل لإعادة الاستخدام ومكتفية بذاتها، تحتوي على HTML وCSS وJavaScript التي تنتمي إلى بعضها، وتُكتب في ملف `.svelte`. والملف `App.svelte` المفتوح في محرر الشيفرة على اليمين هو component بسيط.
 
-## Adding data
+## إضافة البيانات [#Adding-data]
 
-A component that just renders some static markup isn't very interesting. Let's add some data.
+الـ component الذي يعرض markup ثابتًا فقط ليس مثيرًا للاهتمام. فلنضف بعض البيانات.
 
-First, add a script tag to your component and declare a `name` variable:
+أضف أولًا وسم script إلى الـ component وصرّح عن متغير (variable) اسمه `name`:
 
 ```svelte
 /// file: App.svelte
@@ -19,14 +19,14 @@ First, add a script tag to your component and declare a `name` variable:
 <h1>Hello world!</h1>
 ```
 
-Then, we can refer to `name` in the markup:
+ثم يمكننا الإشارة إلى `name` في الـ markup:
 
 ```svelte
 /// file: App.svelte
 <h1>Hello +++{name}+++!</h1>
 ```
 
-Inside the curly braces, we can put any JavaScript we want. Try changing `name` to `name.toUpperCase()` for a shoutier greeting.
+يمكننا أن نضع داخل الأقواس المعقوفة أي شيفرة JavaScript نريدها. جرّب تغيير `name` إلى `name.toUpperCase()` للحصول على تحية أعلى صوتًا.
 
 ```svelte
 /// file: App.svelte

@@ -1,12 +1,12 @@
 ---
-title: Global transitions
+title: "الـ transitions العامة"
 ---
 
-Ordinarily, transitions will only play on elements when their direct containing block is added or destroyed. In the example here, toggling the visibility of the entire list does not apply transitions to individual list elements.
+في العادة، لا تعمل الـ transitions على العناصر (element) إلا عند إضافة الكتلة (block) التي تحتويها مباشرةً أو تدميرها. ففي المثال هنا، لا يؤدي إظهار القائمة كلها أو إخفاؤها إلى تطبيق الـ transitions على عناصر القائمة الفردية.
 
-Instead, we'd like transitions to not only play when individual items are added and removed with the slider but also when we toggle the checkbox.
+بدلًا من ذلك، نريد أن تعمل الـ transitions لا عند إضافة العناصر الفردية وإزالتها بالمنزلق فقط، بل عند تبديل مربع الاختيار أيضًا.
 
-We can achieve this with a _global_ transition, which plays when _any_ block containing the transitions is added or removed:
+ويمكننا تحقيق ذلك بـ transition _عام_ (global)، يعمل عند إضافة _أي_ كتلة تحتوي على الـ transitions أو إزالتها:
 
 ```svelte
 /// file: App.svelte
@@ -15,4 +15,4 @@ We can achieve this with a _global_ transition, which plays when _any_ block con
 </div>
 ```
 
-> [!NOTE] In Svelte 3, transitions were global by default and you had to use the `|local` modifier to make them local.
+> [!NOTE] في Svelte 3 كانت الـ transitions عامة افتراضيًا، وكان عليك استخدام المعدِّل `|local` لجعلها محلية.

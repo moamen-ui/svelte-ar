@@ -1,44 +1,44 @@
 ---
-title: SvelteKit 3 is here
-description: Get it while it's hot
+title: وصل SvelteKit 3
+description: احصل عليه وهو ساخن
 author: The Svelte team
 authorURL: https://svelte.dev/
 ---
 
-Version 3.0 of SvelteKit, the official application framework for Svelte, is now available.
+أصبح الإصدار 3.0 من SvelteKit، إطار العمل (framework) الرسمي لتطبيقات Svelte، متاحًا الآن.
 
-If you've used earlier versions of SvelteKit, everything will feel very familiar — it's the same framework with a little more polish, a little more type safety, and a little less junk. We've made migration as seamless as we can with the [`sv migrate`](/docs/cli/sv-migrate) command...
+إن سبق أن استخدمت إصدارات SvelteKit السابقة فسيبدو لك كل شيء مألوفًا — فهو إطار العمل نفسه، لكن بمزيد من الصقل، وقدر أكبر من أمان الأنواع (type safety)، وشوائب أقل. وقد جعلنا الـ migration سلسًا قدر الإمكان بأمر [`sv migrate`](/docs/cli/sv-migrate)...
 
 ```bash
 npx sv migrate sveltekit-3 --tasks all --confirm
 ```
 
-...which will automatically migrate as much of your codebase as possible, and generate a TODO list for everything else. (If you're agentically inclined, your robot friends will make short work of it.)
+...الذي ينقل تلقائيًا أكبر قدر ممكن من شيفرة مشروعك، ويولّد قائمة مهام (TODO) بكل ما تبقّى. (وإن كنت من محبّي العمل مع الـ agents، فأصدقاؤك الروبوتات سيُنجزون ذلك في وقت قصير.)
 
-To create a _new_ app, run [`sv create`](/docs/cli/sv-create):
+لإنشاء تطبيق _جديد_، شغّل [`sv create`](/docs/cli/sv-create):
 
 ```bash
 npx sv create my-new-app
 ```
 
-As with any major version bump there are a handful of breaking changes to be aware of, which are covered in the [migration guide](/docs/kit/migrating-to-sveltekit-3) (or, more briefly, in the recent [release candidate announcement](sveltekit-3-release-candidate)).
+وكما في أي ارتقاء إلى إصدار major جديد، هناك عدد من التغييرات الكاسرة (breaking change) التي ينبغي الانتباه إليها، وهي مشروحة في [دليل الـ migration](/docs/kit/migrating-to-sveltekit-3) (أو بإيجاز أكبر في [إعلان الإصدار المرشح](sveltekit-3-release-candidate) الذي صدر مؤخرًا).
 
-Quick highlights:
+أبرز النقاط:
 
-- configuration now lives in `vite.config.ts` instead of `svelte.config.js`
-- the `$lib` alias is now `#lib`, making use of standard [subpath imports](https://nodejs.org/api/packages.html#subpath-imports)
-- [environment variables](/docs/kit/environment-variables) are more powerful and easier to use
-- [service workers](/docs/kit/service-workers) are less boilerplatey
-- error handling is improved across the board
+- أصبحت الإعدادات في `vite.config.ts` بدلًا من `svelte.config.js`
+- أصبح الـ alias المسمّى `$lib` هو `#lib`، اعتمادًا على [subpath imports](https://nodejs.org/api/packages.html#subpath-imports) القياسية
+- [متغيرات البيئة](/docs/kit/environment-variables) أصبحت أقوى وأسهل استخدامًا
+- [الـ service workers](/docs/kit/service-workers) تتطلب شيفرة متكررة أقل
+- تحسّنت معالجة الأخطاء في كل جانب
 
-## Are remote functions ready yet?
+## هل الـ remote functions جاهزة بعد؟ [#Are-remote-functions-ready-yet]
 
-Not quite. But it's our top priority!
+ليس تمامًا. لكنها على رأس أولوياتنا!
 
-[Remote functions](/docs/kit/remote-functions) are a set of utilities for secure, efficient, type-safe client-server communication. You've likely seen some version of this idea in other frameworks, but we think you're going to prefer this one.
+[الـ remote functions](/docs/kit/remote-functions) مجموعة أدوات تتيح تواصلًا آمنًا وفعّالًا بين العميل (client) والخادم (server) مع أمان الأنواع (type safety). ربما رأيت صيغة ما من هذه الفكرة في أطر عمل (framework) أخرى، لكننا نظن أنك ستفضّل هذه.
 
-Using them requires [Async Svelte](/docs/svelte/await-expressions), which for now requires an `experimental` flag. Bear with us.
+يتطلب استخدامها [Async Svelte](/docs/svelte/await-expressions)، الذي يحتاج حاليًا إلى تفعيل الخيار `experimental`. نرجو صبرك.
 
-## Join us in Ljubljana next month
+## انضم إلينا في ليوبليانا الشهر القادم [#Join-us-in-Ljubljana-next-month]
 
-This is as good a place as any to remind everyone that the next in-person [Svelte Summit](https://sveltesummit.com/) is taking place on November 19-20 in the lovely town of Ljubljana, Slovenia. Among other things it will be a celebration of Svelte's 10th birthday, and we'd love to share some cake with you.
+لا يوجد مكان أنسب من هذا لتذكير الجميع بأن لقاء [Svelte Summit](https://sveltesummit.com/) الحضوري القادم سيقام يومي 19 و20 نوفمبر في مدينة ليوبليانا الجميلة في سلوفينيا. وسيكون، من بين أمور أخرى، احتفالًا بعيد ميلاد Svelte العاشر، ويسعدنا أن نتقاسم معك قطعة من الكعكة.

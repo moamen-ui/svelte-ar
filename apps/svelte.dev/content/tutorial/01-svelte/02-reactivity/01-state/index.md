@@ -1,20 +1,20 @@
 ---
-title: State
+title: "الحالة"
 tags: rune-state
 ---
 
-At the heart of Svelte is a powerful system of _reactivity_ for keeping the DOM in sync with your application state — for example, in response to an event.
+في قلب Svelte نظام قوي من الـ _reactivity_ يُبقي الـ DOM متزامنًا مع حالة (state) تطبيقك، مثلًا استجابةً لحدث (event).
 
-Make the `count` declaration reactive by wrapping the value with `$state(...)`:
+اجعل التصريح `count` تفاعليًا (reactive) بلفّ القيمة بـ `$state(...)`:
 
 ```js
 /// file: App.svelte
 let count = +++$state(0)+++;
 ```
 
-This is called a _rune_, and it's how you tell Svelte that `count` isn't an ordinary variable. Runes look like functions, but they're not — when you use Svelte, they're part of the language itself.
+يُسمّى هذا _rune_، وهو الطريقة التي تخبر بها Svelte أن `count` ليس متغيرًا (variable) عاديًا. تبدو الـ runes مثل الدوال (function) لكنها ليست كذلك، فهي جزء من اللغة نفسها عند استخدام Svelte.
 
-All that's left is to implement `increment`:
+لم يبقَ إلا تنفيذ `increment`:
 
 ```js
 /// file: App.svelte

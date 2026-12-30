@@ -1,8 +1,8 @@
 ---
-title: Spreading events
+title: "الـ spread للأحداث"
 ---
 
-We can also [spread](spread-props) event handlers directly onto elements. Here, we've defined an `onclick` handler in `App.svelte` — all we need to do is pass the props to the `<button>` in `BigRedButton.svelte`:
+يمكننا أيضًا أن نعمل [spread](spread-props) لمعالجات الأحداث (event handler) مباشرةً على العناصر (element). هنا عرّفنا معالج `onclick` في `App.svelte`، وكل ما علينا فعله هو تمرير الـ props إلى `<button>` في `BigRedButton.svelte`:
 
 ```svelte
 /// file: BigRedButton.svelte

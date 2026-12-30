@@ -1,10 +1,10 @@
 ---
-title: Tweened values
+title: "القيم المتدرجة (tween)"
 ---
 
-Often, a good way to communicate that a value is changing is to use _motion_. Svelte ships classes for adding motion to your user interfaces.
+غالبًا ما تكون _الحركة_ وسيلة جيدة للإشارة إلى أن قيمة ما تتغير. ويأتي Svelte بأصناف (class) لإضافة الحركة إلى واجهات المستخدم.
 
-Import the `Tween` class from `svelte/motion`:
+استورد الصنف `Tween` من `svelte/motion`:
 
 ```svelte
 /// file: App.svelte
@@ -15,7 +15,7 @@ Import the `Tween` class from `svelte/motion`:
 </script>
 ```
 
-Turn `progress` into an instance of `Tween`:
+حوّل `progress` إلى نسخة (instance) من `Tween`:
 
 ```svelte
 /// file: App.svelte
@@ -26,13 +26,13 @@ Turn `progress` into an instance of `Tween`:
 </script>
 ```
 
-The `Tween` class has a writable `target` property and a readonly `current` property — update the `<progress>` element...
+للصنف `Tween` خاصية (property) `target` قابلة للكتابة وخاصية `current` للقراءة فقط — فحدّث العنصر (element) `<progress>`...
 
 ```svelte
 <progress value={progress.+++current+++}></progress>
 ```
 
-...and each of the event handlers:
+...وكل معالج من معالجات الأحداث (event):
 
 ```svelte
 <button onclick={() => (progress.+++target+++ = 0)}>
@@ -40,7 +40,7 @@ The `Tween` class has a writable `target` property and a readonly `current` prop
 </button>
 ```
 
-Clicking the buttons causes the progress bar to animate to its new value. It's a bit robotic and unsatisfying though. We need to add an easing function:
+الضغط على الأزرار يجعل شريط التقدم يتحرك إلى قيمته الجديدة. لكنه آلي بعض الشيء وغير مُرضٍ. نحتاج إلى إضافة دالة (function) easing:
 
 ```svelte
 /// file: App.svelte
@@ -55,13 +55,13 @@ Clicking the buttons causes the progress bar to animate to its new value. It's a
 </script>
 ```
 
-> [!NOTE] The `svelte/easing` module contains the [Penner easing equations](https://web.archive.org/web/20190805215728/http://robertpenner.com/easing/), or you can supply your own `p => t` function where `p` and `t` are both values between 0 and 1.
+> [!NOTE] يحتوي الـ module المسمّى `svelte/easing` على [معادلات Penner للـ easing](https://web.archive.org/web/20190805215728/http://robertpenner.com/easing/)، أو يمكنك تقديم دالتك الخاصة `p => t` حيث `p` و`t` قيمتان بين 0 و1.
 
-The full set of options available to `Tween`:
+المجموعة الكاملة من الخيارات المتاحة لـ `Tween`:
 
-- `delay` — milliseconds before the tween starts
-- `duration` — either the duration of the tween in milliseconds, or a `(from, to) => milliseconds` function allowing you to (e.g.) specify longer tweens for larger changes in value
-- `easing` — a `p => t` function
-- `interpolate` — a custom `(from, to) => t => value` function for interpolating between arbitrary values. By default, Svelte will interpolate between numbers, dates, and identically-shaped arrays and objects (as long as they only contain numbers and dates or other valid arrays and objects). If you want to interpolate (for example) colour strings or transformation matrices, supply a custom interpolator
+- `delay` — عدد المللي ثانية قبل أن يبدأ الـ tween
+- `duration` — إما مدة الـ tween بالمللي ثانية، أو دالة `(from, to) => milliseconds` تتيح لك (مثلًا) تحديد tweens أطول للتغيّرات الأكبر في القيمة
+- `easing` — دالة `p => t`
+- `interpolate` — دالة مخصصة `(from, to) => t => value` للاستيفاء (interpolation) بين قيم اعتباطية. افتراضيًا يستوفي Svelte بين الأرقام والتواريخ والمصفوفات (array) والكائنات (object) المتطابقة الشكل (ما دامت لا تحتوي إلا على أرقام وتواريخ أو مصفوفات وكائنات صالحة أخرى). وإن أردت استيفاء (مثلًا) سلاسل الألوان أو مصفوفات التحويل (transformation matrix)، فقدّم interpolator مخصصًا
 
-You can also call `progress.set(value, options)` instead of assigning directly to `progress.target`, in which case `options` will override the defaults. The `set` method returns a promise that resolves when the tween completes.
+ويمكنك أيضًا استدعاء `progress.set(value, options)` بدلًا من الإسناد مباشرةً إلى `progress.target`، وعندها تتغلب `options` على القيم الافتراضية. وتُرجع الدالة `set` promise يكتمل عند انتهاء الـ tween.

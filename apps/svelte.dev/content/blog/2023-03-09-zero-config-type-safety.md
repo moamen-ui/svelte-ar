@@ -1,25 +1,25 @@
 ---
-title: Zero-effort type safety
-description: More convenience and correctness, less boilerplate
+title: أمان الأنواع دون أي جهد
+description: راحة وصحة أكبر، وشيفرة متكررة أقل
 author: Simon Holthausen
 authorURL: https://bsky.app/profile/dummdidumm.bsky.social
 ---
 
-By sprinkling type annotations into your SvelteKit apps, you can get full type safety across the network — the `data` in your page has a type that's inferred from the return values of the `load` functions that generated that data, without you having to explicitly declare anything. It's one of those things that you come to wonder how you ever lived without.
+بإضافة توضيحات الأنواع (type annotation) هنا وهناك في تطبيقات SvelteKit، تحصل على أمان الأنواع (type safety) الكامل عبر الشبكة: فالخاصية `data` في صفحتك لها نوع (type) يُستنتج من القيم التي تُرجعها الـ `load` functions التي أنتجت تلك البيانات، دون أن تصرّح بشيء صراحةً. إنه من الأشياء التي تتساءل بعد تجربتها كيف عشت بدونها.
 
-But what if we didn't even need the annotations? Since `load` and `data` are part of the framework, can't the framework type them for us? This is, after all, what computers are for — doing the boring bits so we can focus on the creative stuff.
+لكن ماذا لو لم نحتج حتى إلى هذه التعليقات؟ فما دام `load` و`data` جزأين من إطار العمل (framework)، ألا يستطيع إطار العمل أن يكتب أنواعهما بدلًا عنا؟ هذا في النهاية ما وُجدت الحواسيب من أجله: أن تتولى الأجزاء المملة لنتفرغ نحن للجانب الإبداعي.
 
-As of today, yes: it can.
+واعتبارًا من اليوم، نعم، يستطيع.
 
 <video src="https://sveltejs.github.io/assets/video/zero-config-types.mp4" controls muted playsinline></video>
 
-If you're using VSCode, just upgrade the Svelte extension to the latest version, and you'll never have to annotate your `load` functions or `data` props again. Extensions for other editors can also use this feature, as long as they support the Language Server Protocol and TypeScript plugins. It even works with the latest version of our CLI diagnostics tool `svelte-check`!
+إذا كنت تستخدم VSCode، فكل ما عليك هو ترقية إضافة Svelte إلى أحدث إصدار، ولن تضطر بعد ذلك إلى كتابة أنواع الـ `load` functions أو الـ props المسمّاة `data` بنفسك. كما يمكن لإضافات المحررات الأخرى الاستفادة من هذه الميزة، ما دامت تدعم Language Server Protocol والـ plugins الخاصة بـ TypeScript. وهي تعمل أيضًا مع أحدث إصدار من أداة التشخيص عبر سطر الأوامر `svelte-check`!
 
-Before we dive in, let's recap how type safety works in SvelteKit.
+قبل أن نتعمق، لنراجع أولًا كيف يعمل أمان الأنواع في SvelteKit.
 
-## Generated types
+## الأنواع المولَّدة [#Generated-types]
 
-In SvelteKit, you get the data for a page in a `load` function. You _could_ type the event by using `ServerLoadEvent` from `@sveltejs/kit`:
+في SvelteKit، تحصل على بيانات الصفحة داخل الـ `load` function. ويمكنك أن تحدد نوع الحدث (event) باستخدام `ServerLoadEvent` من `@sveltejs/kit`:
 
 ```ts
 const database = {
@@ -38,9 +38,9 @@ export async function load(event: ServerLoadEvent) {
 }
 ```
 
-This works, but we can do better. Notice that we accidentally wrote `event.params.post`, even though the parameter is called `slug` (because of the `[slug]` in the filename) rather than `post`. You could type `params` yourself by adding a generic argument to `ServerLoadEvent`, but that's brittle.
+يعمل هذا، لكن يمكننا أن نفعل ما هو أفضل. لاحظ أننا كتبنا `event.params.post` عن غير قصد، مع أن اسم الـ param هو `slug` (بسبب `[slug]` في اسم الملف) وليس `post`. يمكنك تحديد نوع `params` بنفسك بإضافة وسيط نوع عام (generic) إلى `ServerLoadEvent`، لكن هذا الحل هش.
 
-This is where our automatic type generation comes in. Every route directory has a hidden `$types.d.ts` file with route-specific types:
+وهنا يأتي دور التوليد التلقائي للأنواع. فكل مجلد route يحتوي على ملف مخفي اسمه `$types.d.ts` فيه أنواع خاصة بذلك الـ route:
 
 ```js
 /// file: src/routes/blog/[slug]/+page.server.ts
@@ -61,9 +61,9 @@ export async function load(event: PageServerLoadEvent) {
 }
 ```
 
-This reveals our typo, as it now errors on the `params.post` property access. Besides narrowing the parameter types, it also narrows the types for `await event.parent()` and the `data` passed from a server `load` function to a universal `load` function. Notice that we’re now using `PageServerLoadEvent`, to distinguish it from `LayoutServerLoadEvent`.
+الآن ينكشف الخطأ المطبعي، إذ يظهر خطأ عند الوصول إلى الخاصية (property) `params.post`. وإلى جانب تضييق أنواع الـ params، يضيّق هذا الملف أيضًا أنواع `await event.parent()` والـ `data` التي تُمرَّر من الـ server load function إلى الـ universal load function. لاحظ أننا نستخدم الآن `PageServerLoadEvent` لتمييزه عن `LayoutServerLoadEvent`.
 
-After we have loaded our data, we want to display it in our `+page.svelte`. The same type generation mechanism ensures that the type of `data` is correct:
+وبعد أن نحمّل بياناتنا، نريد عرضها في `+page.svelte`. وتضمن آلية توليد الأنواع نفسها أن يكون نوع `data` صحيحًا:
 
 ```svelte
 /// file: src/routes/blog/[slug]/+page.svelte
@@ -78,9 +78,9 @@ After we have loaded our data, we want to display it in our `+page.svelte`. The 
 <div>{@html data.post.content}</div>
 ```
 
-## Virtual files
+## الملفات الافتراضية [#Virtual-files]
 
-When running the dev server or the build, types are auto-generated. Thanks to the file-system based routing, SvelteKit is able to infer things like the correct parameters or parent data by traversing the route tree. The result is outputted into one `$types.d.ts` file for each route, which looks roughly like this:
+عند تشغيل الـ dev server أو البناء، تُولَّد الأنواع تلقائيًا. وبفضل الـ routing القائم على نظام الملفات، يستطيع SvelteKit أن يستنتج أمورًا مثل الـ params الصحيحة أو بيانات الأب (parent) بالمرور على شجرة الـ routes. ويُكتب الناتج في ملف `$types.d.ts` واحد لكل route، ويبدو تقريبًا هكذا:
 
 ```ts
 // @errors: 2344 2694 2307
@@ -104,7 +104,7 @@ export type PageData = Kit.ReturnType<
 >;
 ```
 
-We don't actually write `$types.d.ts` into your `src` directory — that would be messy, and no one likes messy code. Instead, we use a TypeScript feature called [`rootDirs`](https://www.typescriptlang.org/tsconfig#rootDirs), which lets us map ‘virtual’ directories to real ones. By setting `rootDirs` to the project root (the default) and additionally to `.svelte-kit/types` (the output folder of all the generated types) and then mirroring the route structure inside it we get the desired behavior:
+نحن في الحقيقة لا نكتب `$types.d.ts` داخل مجلد `src` في مشروعك، فهذا يسبب فوضى، ولا أحد يحب الشيفرة الفوضوية. بدلًا من ذلك نستخدم ميزة في TypeScript اسمها [`rootDirs`](https://www.typescriptlang.org/tsconfig#rootDirs)، تتيح لنا ربط مجلدات «افتراضية» بمجلدات حقيقية. فإذا ضبطنا `rootDirs` على جذر المشروع (وهو الافتراضي)، وأضفنا إليه `.svelte-kit/types` (المجلد الذي تُكتب فيه كل الأنواع المولَّدة)، ثم عكسنا بنية الـ routes داخله، حصلنا على السلوك المطلوب:
 
 ```tree
 // on disk:
@@ -134,9 +134,9 @@ src/
 │ │ │ └ +page.svelte
 ```
 
-## Type safety without types
+## أمان الأنواع دون كتابة الأنواع [#Type-safety-without-types]
 
-Thanks to the automatic type generation we get advanced type safety. Wouldn't it be great though if we could just omit writing the types at all? As of today you can do exactly that:
+بفضل التوليد التلقائي للأنواع نحصل على أمان أنواع متقدم. لكن أليس من الرائع أن نستغني عن كتابة الأنواع تمامًا؟ اعتبارًا من اليوم يمكنك ذلك:
 
 ```js
 // @errors: 7006
@@ -165,20 +165,20 @@ export async function load(event---: PageServerLoadEvent---) {
 </script>
 ```
 
-While this is super convenient, this isn't just about that. It's also about _correctness_: When copying and pasting code it's easy to accidentally get `PageServerLoadEvent` mixed up with `LayoutServerLoadEvent` or `PageLoadEvent`, for example — similar types with subtle differences. Svelte's major insight was that by writing code in a declarative way we can get the machine to do the bulk of the work for us, correctly and efficiently. This is no different — by leveraging strong framework conventions like `+page` files, we can make it easier to do the right thing than to do the wrong thing.
+ورغم أن هذا مريح للغاية، فالأمر ليس مجرد راحة، بل هو أيضًا مسألة _صحة_: عند نسخ الشيفرة ولصقها يسهل أن تخلط عن غير قصد بين `PageServerLoadEvent` و`LayoutServerLoadEvent` أو `PageLoadEvent`، وهي أنواع متشابهة بينها اختلافات دقيقة. وكانت الفكرة الجوهرية في Svelte أنه بكتابة الشيفرة بأسلوب تصريحي (declarative) يمكننا أن نجعل الآلة تؤدي معظم العمل بدلًا عنا، بشكل صحيح وفعّال. والأمر هنا لا يختلف، فباستثمار أعراف قوية في إطار العمل (framework) مثل ملفات `+page`، نجعل فعل الصواب أسهل من فعل الخطأ.
 
-This works for all exports from SvelteKit files (`+page`, `+layout`, `+server`, `hooks`, `params` and so on) and for `data`, `form` and `snapshot` properties in `+page/layout.svelte` files.
+وتعمل هذه الميزة مع كل ما يُصدَّر من ملفات SvelteKit (`+page` و`+layout` و`+server` و`hooks` و`params` وغيرها)، ومع الخصائص `data` و`form` و`snapshot` في ملفات `+page/layout.svelte`.
 
-To use this feature with VS Code install the latest version of the Svelte for VS Code extension. For other IDEs, use the latest versions of the Svelte language server and the Svelte TypeScript plugin. Beyond the editor, our command line tool `svelte-check` also knows how to add these annotations since version 3.1.1.
+لاستخدام هذه الميزة مع VS Code، ثبّت أحدث إصدار من إضافة Svelte for VS Code. أما في بقية الـ IDEs، فاستخدم أحدث إصدارات الـ Svelte language server والـ Svelte TypeScript plugin. وخارج المحرر، تعرف أداة سطر الأوامر `svelte-check` أيضًا كيف تضيف هذه التعليقات منذ الإصدار 3.1.1.
 
-## How does it work?
+## كيف تعمل؟ [#How-does-it-work]
 
-Getting this to work required changes to both the language server (which powers the IntelliSense in Svelte files) and the TypeScript plugin (which makes TypeScript understand Svelte files from within `.ts/js` files). In both we auto-insert the correct types at the correct positions and tell TypeScript to use our virtual augmented file instead of the original untyped file. That in combination with mapping the generated and original positions back and forth gives the desired result. Since `svelte-check` reuses parts of the language server under the hood, it gets that feature for free without further adjustments.
+تطلّب تنفيذ ذلك تعديلات في الـ language server (الذي يشغّل الـ IntelliSense في ملفات Svelte) وفي الـ TypeScript plugin (الذي يجعل TypeScript يفهم ملفات Svelte من داخل ملفات `.ts/js`). وفي كليهما نُدرج الأنواع الصحيحة تلقائيًا في المواضع الصحيحة، ونطلب من TypeScript أن يستخدم ملفنا الافتراضي المعزَّز بدلًا من الملف الأصلي الخالي من الأنواع. وهذا، مع ربط المواضع المولَّدة بالأصلية في الاتجاهين، يعطي النتيجة المطلوبة. ولأن `svelte-check` يعيد استخدام أجزاء من الـ language server داخليًا، فهو يحصل على هذه الميزة مجانًا دون أي تعديل إضافي.
 
-We'd like to thank the Next.js team for [inspiring](https://twitter.com/shuding_/status/1625263297573400578) this feature.
+نود أن نشكر فريق Next.js على [إلهامنا](https://twitter.com/shuding_/status/1625263297573400578) هذه الميزة.
 
-## What's next
+## ما التالي [#What's-next]
 
-For the future we want to look into making even more areas of SvelteKit type-safe — links for example, be it in your HTML or through programmatically calling `goto`.
+نريد مستقبلًا أن ندرس جعل مجالات أخرى في SvelteKit آمنة الأنواع، مثل الروابط، سواء في HTML أو عبر استدعاء `goto` برمجيًا.
 
-TypeScript is eating the JavaScript world — and we're here for it! We care deeply about first class type safety in SvelteKit, and we provide you the tools to make the experience as smooth as possible — one that also scales beautifully to larger Svelte code bases — regardless of whether you use TypeScript or typed JavaScript through JSDoc.
+يلتهم TypeScript عالم JavaScript، ونحن معه في ذلك! نهتم كثيرًا بأمان الأنواع من الدرجة الأولى في SvelteKit، ونوفّر لك الأدوات التي تجعل التجربة سلسة قدر الإمكان، تجربة تتسع أيضًا بشكل رائع لقواعد شيفرة Svelte الأكبر، سواء استخدمت TypeScript أو JavaScript المزوَّدة بأنواع عبر JSDoc.

@@ -1,23 +1,23 @@
 ---
-title: Component bindings
+title: "الـ bindings مع الـ component"
 ---
 
-Just as you can bind to properties of DOM elements, you can bind to component props. For example, we can bind to the `value` prop of this `<Keypad>` component as though it were a form element.
+كما يمكنك عمل bind لخصائص (property) عناصر (element) الـ DOM، يمكنك عمل bind للـ props الخاصة بالـ component. فمثلًا، يمكننا عمل bind للـ prop المسمّى `value` في الـ component المسمّى `<Keypad>` كأنه عنصر نموذج (form).
 
-First, we need to mark the prop as _bindable_. Inside `Keypad.svelte`, update the `$props()` declaration to use the `$bindable` rune:
+علينا أولًا أن نجعل الـ prop _bindable_. داخل `Keypad.svelte`، عدّل تصريح `$props()` ليستخدم الـ rune المسمّى `$bindable`:
 
 ```js
 /// file: Keypad.svelte
 let { value +++= $bindable('')+++, onsubmit } = $props();
 ```
 
-Then, in `App.svelte`, add a `bind:` directive:
+ثم أضف في `App.svelte` التوجيه (directive) `bind:`:
 
 ```svelte
 /// file: App.svelte
 <Keypad +++bind:value={pin}+++ {onsubmit} />
 ```
 
-Now, when the user interacts with the keypad, the value of `pin` in the parent component is immediately updated.
+الآن، عندما يتفاعل المستخدم مع لوحة الأرقام، تتحدّث قيمة `pin` في الـ component الأب (parent) فورًا.
 
-> [!NOTE] Use component bindings sparingly. It can be difficult to track the flow of data around your application if you have too many of them, especially if there is no 'single source of truth'.
+> [!NOTE] استخدم الـ component bindings باعتدال. فقد يصعب تتبّع تدفق البيانات في تطبيقك إذا كثرت، خاصة إذا لم يكن هناك «مصدر وحيد للحقيقة».

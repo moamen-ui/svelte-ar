@@ -1,15 +1,15 @@
 ---
-title: Announcing SvelteKit 1.0
-description: Web development, streamlined
+title: الإعلان عن SvelteKit 1.0
+description: تطوير الويب بشكل أبسط
 author: The Svelte team
 authorURL: https://svelte.dev/
 ---
 
-After two years in development, [SvelteKit](https://kit.svelte.dev) has finally reached 1.0. As of today, it’s the recommended way to build Svelte apps of all shapes and sizes.
+بعد عامين من التطوير، وصل [SvelteKit](https://kit.svelte.dev) أخيرًا إلى الإصدار 1.0. وهو اعتبارًا من اليوم الطريقة الموصى بها لبناء تطبيقات Svelte بمختلف أشكالها وأحجامها.
 
-We’re so excited to share this release with you. It’s the culmination of thousands of hours of work, both from the Svelte core team and the wider community, and we think it’s the most enjoyable way to build production-grade websites, whether you’re a solo developer working on a small project or part of a large team.
+يسعدنا كثيرًا أن نشارككم هذا الإصدار. فهو ثمرة آلاف الساعات من العمل، من الفريق الأساسي لـ Svelte ومن المجتمع الأوسع على السواء، ونعتقد أنه أمتع طريقة لبناء مواقع بمستوى الإنتاج، سواء كنت مطورًا فرديًا يعمل على مشروع صغير أو جزءًا من فريق كبير.
 
-To get started, run `npm create svelte@latest`, and visit the [docs](/docs/kit) and (experimental!) [interactive tutorial](https://learn.svelte.dev).
+للبدء، شغّل الأمر `npm create svelte@latest`، وزر [التوثيق](/docs/kit) و[الدليل التفاعلي](https://learn.svelte.dev) (وهو تجريبي!).
 
 <div class="max">
 <figure style="max-width: 960px; margin: 0 auto">
@@ -17,89 +17,89 @@ To get started, run `npm create svelte@latest`, and visit the [docs](/docs/kit) 
 	<iframe style="position: absolute; width: 100%; height: 100%; left: 0; top: 0; margin: 0;" src="https://www.youtube-nocookie.com/embed/N4BRVkQVoMc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-<figcaption>Svelte Radio Live: the Christmas special</figcaption>
+<figcaption>Svelte Radio Live: حلقة عيد الميلاد الخاصة</figcaption>
 </figure>
 </div>
 
-## What is SvelteKit?
+## ما هو SvelteKit؟ [#What-is-SvelteKit]
 
-SvelteKit is a framework for building web applications on top of [Svelte](https://svelte.dev), a UI component framework [that](https://insights.stackoverflow.com/survey/2021#section-most-loved-dreaded-and-wanted-web-frameworks) [developers](https://2021.stateofjs.com/en-US/libraries/front-end-frameworks/) [love](https://twitter.com/Rich_Harris/status/1589675637195042817) for its performance and ease of use.
+يُعدّ SvelteKit إطار عمل (framework) لبناء تطبيقات الويب فوق [Svelte](https://svelte.dev)، وهو إطار عمل لواجهات المستخدم قائم على الـ components، [يحبّه](https://insights.stackoverflow.com/survey/2021#section-most-loved-dreaded-and-wanted-web-frameworks) [المطورون](https://2021.stateofjs.com/en-US/libraries/front-end-frameworks/) [ويشيدون](https://twitter.com/Rich_Harris/status/1589675637195042817) بأدائه وسهولة استخدامه.
 
-If you’ve used component frameworks like Svelte, you’ll know that they make it much easier to build user interfaces than working with the DOM directly. But they leave a lot of questions unanswered:
+إذا جرّبت أطر العمل القائمة على الـ components مثل Svelte، فأنت تعرف أنها تجعل بناء واجهات المستخدم أسهل بكثير من التعامل مع الـ DOM مباشرةً. لكنها تترك أسئلة كثيرة دون إجابة:
 
-- How do I structure my source code?
-- How do I add server-side rendering?
-- How do I add routing that works on the server and in the browser?
-- How do I make client-side routing accessible?
-- How do I fetch data?
-- How do I mutate data?
-- How do I handle errors?
-- How do I optimise my production build?
-- How do I handle environment variables sensibly and securely?
-- How do I add CSP headers and CSRF protection?
-- How do I add a service worker that knows what to cache?
-- How do I prepare my application for deployment?
+- كيف أنظّم شيفرتي المصدرية؟
+- كيف أضيف server-side rendering؟
+- كيف أضيف routing يعمل على الخادم وفي المتصفح؟
+- كيف أجعل client-side routing متاحًا لجميع المستخدمين (accessible)؟
+- كيف أجلب البيانات؟
+- كيف أعدّل البيانات؟
+- كيف أتعامل مع الأخطاء؟
+- كيف أحسّن البناء الخاص بالإنتاج؟
+- كيف أتعامل مع متغيرات البيئة بطريقة معقولة وآمنة؟
+- كيف أضيف headers خاصة بـ CSP وحماية CSRF؟
+- كيف أضيف service worker يعرف ما الذي يجب أن يخزّنه في الـ cache؟
+- كيف أجهّز تطبيقي للنشر؟
 
-An application framework is designed to answer these questions. SvelteKit does so with a design informed by the real world needs of an army of beta testers (many of whom have been running SvelteKit in production for some time — we salute your courage and thank you for the invaluable feedback) and the best ideas from other application frameworks including [Next.js](https://nextjs.org/) and [Remix](https://remix.run/).
+إطار عمل التطبيقات (application framework) مصمم للإجابة عن هذه الأسئلة. ويفعل SvelteKit ذلك بتصميم استفاد من احتياجات الواقع كما رآها جيش من مختبري النسخ التجريبية (كثير منهم يشغّلون SvelteKit في الإنتاج منذ مدة، ونحيّي شجاعتهم ونشكرهم على ملاحظاتهم التي لا تُقدَّر بثمن)، ومن أفضل أفكار أطر العمل الأخرى للتطبيقات، ومنها [Next.js](https://nextjs.org/) و[Remix](https://remix.run/).
 
-## How is it different?
+## بماذا يختلف؟ [#How-is-it-different]
 
-Web developers today are spoiled for choice. Aside from the aforementioned frameworks, there are options like [Astro](https://astro.build/), battle-tested server frameworks like [Rails](https://rubyonrails.org/) and [Laravel](https://laravel.com/), and a million static site generators. These are all wonderful tools, and you should feel good about choosing them.
+لدى مطوري الويب اليوم خيارات تفوق الحاجة. فإلى جانب أطر العمل (framework) المذكورة أعلاه، هناك أدوات مثل [Astro](https://astro.build/)، وأطر عمل الخادم المجرَّبة ميدانيًا مثل [Rails](https://rubyonrails.org/) و[Laravel](https://laravel.com/)، وملايين من مولّدات المواقع الثابتة. وكلها أدوات رائعة، ويحق لك أن ترتاح لاختيارها.
 
-SvelteKit does things a little differently, however:
+لكن SvelteKit يفعل بعض الأمور بشكل مختلف قليلًا:
 
-**Unlike traditional ‘multi-page app’ or MPA frameworks,** it defaults to client-side navigation after the initial server-rendered page load. This enables faster page transitions, state that persists between pages (such as a sidebar’s scroll position), and less data usage. It also avoids re-running third party scripts like analytics on every single page load.
+**على خلاف أطر عمل «التطبيقات متعددة الصفحات» (MPA) التقليدية،** يعتمد SvelteKit افتراضيًا على client-side navigation بعد التحميل الأول للصفحة المعروضة من الخادم. ويتيح هذا انتقالات أسرع بين الصفحات، وحالة (state) تبقى قائمة بين الصفحات (مثل موضع التمرير في الشريط الجانبي)، واستهلاكًا أقل للبيانات. كما يتجنب إعادة تشغيل سكربتات الأطراف الثالثة، مثل التحليلات، مع كل تحميل لصفحة.
 
-**Unlike traditional server frameworks,** it allows you to use one language, instead of effectively having two tightly-coupled apps (one to generate HTML, one to handle client-side interaction). Because SvelteKit runs wherever JavaScript runs, you can deploy your app as a traditional Node server, or using serverless functions — including at the edge.
+**على خلاف أطر عمل الخادم التقليدية،** يتيح لك SvelteKit استخدام لغة واحدة، بدلًا من وجود تطبيقين متشابكين فعليًا (أحدهما يولّد HTML والآخر يتولى التفاعل في جهة العميل). وبما أن SvelteKit يعمل أينما تعمل JavaScript، يمكنك نشر تطبيقك كخادم Node تقليدي، أو باستخدام serverless functions، بما في ذلك على الـ edge.
 
-**Unlike static site generators,** you can build apps with personalised or dynamic data — without the performance-killing, layout-shifting effects of fetching it from the browser after the page loads.
+**على خلاف مولّدات المواقع الثابتة،** يمكنك بناء تطبيقات ببيانات مخصصة لكل مستخدم أو ديناميكية (dynamic)، دون الأثر القاتل للأداء والمسبّب لاهتزاز التخطيط (layout shift) الناتج عن جلب هذه البيانات من المتصفح بعد تحميل الصفحة.
 
-With SvelteKit, you have flexibility. Many frameworks assume there’s one correct way to build an app, but reality is more nuanced. It’s not true, for example, that prerendering static pages is just a poor man’s `cache-control` — it also lets you do build-time validation or render data from the filesystem that your edge functions can’t access, and acts as a hedge against flaky databases. It’s not true that everything needs server-side rendering — it’s the right default if you want robust, performant apps with good SEO, but there are countless exceptions.
+يمنحك SvelteKit المرونة. فكثير من أطر العمل تفترض أن هناك طريقة صحيحة واحدة لبناء التطبيق، لكن الواقع أكثر تعقيدًا. فليس صحيحًا مثلًا أن الـ prerendering للصفحات الثابتة مجرد بديل متواضع لـ `cache-control`، فهو يتيح أيضًا التحقق وقت البناء (build time)، أو عرض بيانات من نظام الملفات لا تستطيع الـ edge functions الوصول إليها، ويعمل كتحوّط من قواعد البيانات غير المستقرة. وليس صحيحًا أن كل شيء يحتاج إلى server-side rendering، فهو الخيار الافتراضي المناسب إن أردت تطبيقات متينة وسريعة وجيدة في تحسين الظهور في محركات البحث، لكن الاستثناءات لا تُحصى.
 
-In a SvelteKit app, you can make these choices with as much granularity as you need — for example the page you’re looking at is prerendered, but the [REPL](/repl) is rendered with dynamic data. Switching between the two is a single line of code. We call apps built with this approach ‘[transitional apps](https://2021.jamstackconf.com/talk/c17544108e71/transitional-apps/)’.
+في تطبيق SvelteKit يمكنك اتخاذ هذه القرارات بالدقة التي تحتاجها. فالصفحة التي تقرؤها الآن، مثلًا، يعمل لها prerender، أما [الـ REPL](/repl) فيُعرض ببيانات ديناميكية. والتبديل بين الحالتين سطر واحد من الشيفرة. نسمّي التطبيقات المبنية بهذا الأسلوب «[التطبيقات الانتقالية](https://2021.jamstackconf.com/talk/c17544108e71/transitional-apps/)» (transitional apps).
 
-## What can I use with SvelteKit?
+## ماذا يمكنني أن أستخدم مع SvelteKit؟ [#What-can-I-use-with-SvelteKit]
 
-Because SvelteKit uses [Vite](https://vitejs.dev/), the lightning-fast build tool, it has out-of-the-box support for hot module reloading, TypeScript, and many other things that developers rely on. You can install plugins from the vast Vite and Rollup ecosystems to add support for other tools.
+بما أن SvelteKit يستخدم [Vite](https://vitejs.dev/)، أداة البناء فائقة السرعة، فهو يدعم دون إعداد إعادة تحميل الـ modules الفورية (hot module reloading) وTypeScript وأمورًا أخرى كثيرة يعتمد عليها المطورون. ويمكنك تثبيت plugins من منظومتَي Vite وRollup الواسعتين لإضافة دعم أدوات أخرى.
 
-When creating a SvelteKit project you’ll be asked if you want to add [TypeScript](https://www.typescriptlang.org/), [ESLint](https://eslint.org/), [Prettier](https://prettier.io/), [Playwright](https://playwright.dev/) (for end-to-end browser tests) and [Vitest](https://vitest.dev/) (for unit tests). Integration guides already exist for many popular projects — [Tailwind](https://tailwindcss.com/docs/guides/sveltekit) and [Supabase](https://supabase.com/docs/guides/getting-started/tutorials/with-sveltekit), for example. You can use [Storybook](https://github.com/storybookjs/storybook/blob/next/code/frameworks/sveltekit/README.md) and [Histoire](https://histoire.dev/guide/svelte3/getting-started.html) for your component stories. The community-maintained [svelte-add](https://github.com/svelte-add/svelte-add) lets you add a growing list of other integrations with a single command.
+عند إنشاء مشروع SvelteKit ستُسأل إن كنت تريد إضافة [TypeScript](https://www.typescriptlang.org/) و[ESLint](https://eslint.org/) و[Prettier](https://prettier.io/) و[Playwright](https://playwright.dev/) (لاختبارات الـ end-to-end في المتصفح) و[Vitest](https://vitest.dev/) (لإجراء الـ unit tests). وتوجد أدلة تكامل للعديد من المشاريع الشائعة، مثل [Tailwind](https://tailwindcss.com/docs/guides/sveltekit) و[Supabase](https://supabase.com/docs/guides/getting-started/tutorials/with-sveltekit). ويمكنك استخدام [Storybook](https://github.com/storybookjs/storybook/blob/next/code/frameworks/sveltekit/README.md) و[Histoire](https://histoire.dev/guide/svelte3/getting-started.html) لقصص الـ components. أما [svelte-add](https://github.com/svelte-add/svelte-add) الذي يصونه المجتمع فيتيح لك إضافة قائمة متنامية من التكاملات الأخرى بأمر واحد.
 
-And of course you have access to everything [npm](https://npmjs.com/) has to offer. (Note that some packages require Node.js, and so can only be used when deployed to Node-based platforms.)
+وبالطبع لديك كل ما يقدمه [npm](https://npmjs.com/). (لاحظ أن بعض الـ packages تتطلب Node.js، ولذلك لا يمكن استخدامها إلا عند النشر على منصات تعتمد على Node.)
 
-## Where can I deploy my apps?
+## أين يمكنني نشر تطبيقاتي؟ [#Where-can-I-deploy-my-apps]
 
-Anywhere! The SvelteKit CLI needs Node.js installed locally, but the framework itself has no dependencies on any platform. This means you can deploy it wherever JavaScript runs.
+في أي مكان! يحتاج الـ CLI الخاص بـ SvelteKit إلى تثبيت Node.js محليًا، أما إطار العمل (framework) نفسه فلا يعتمد على أي منصة. وهذا يعني أنه يمكنك نشره أينما تعمل JavaScript.
 
-This is made possible by [adapters](/docs/kit/adapters). The default adapter, [adapter-auto](https://github.com/sveltejs/kit/tree/master/packages/adapter-auto), provides zero-config support for Vercel, Netlify, Cloudflare Pages and Azure Static Web Apps, with more platforms coming in the future. Community-provided adapters add support for Deno, Bun, Firebase, App Engine, AWS Lambda and many others.
+وهذا ممكن بفضل [الـ adapters](/docs/kit/adapters). فالـ adapter الافتراضي، [adapter-auto](https://github.com/sveltejs/kit/tree/master/packages/adapter-auto)، يوفّر دعمًا دون إعداد لـ Vercel وNetlify وCloudflare Pages وAzure Static Web Apps، مع منصات أخرى قادمة مستقبلًا. وتضيف الـ adapters التي يقدمها المجتمع دعم Deno وBun وFirebase وApp Engine وAWS Lambda وغيرها كثير.
 
-You can also deploy your app as a Node.js server using [adapter-node](https://github.com/sveltejs/kit/tree/master/packages/adapter-node).
+ويمكنك أيضًا نشر تطبيقك كخادم Node.js باستخدام [adapter-node](https://github.com/sveltejs/kit/tree/master/packages/adapter-node).
 
-If your entire app is suitable for prerendering, or is a single-page app (SPA), you can use [adapter-static](https://github.com/sveltejs/kit/tree/master/packages/adapter-static) — which turns SvelteKit into a static site generator — with any web server including [GitHub Pages](https://pages.github.com/).
+وإذا كان تطبيقك كله صالحًا لـ prerendering، أو كان SPA، فيمكنك استخدام [adapter-static](https://github.com/sveltejs/kit/tree/master/packages/adapter-static) الذي يحوّل SvelteKit إلى مولّد مواقع ثابتة، مع أي خادم ويب، بما في ذلك [GitHub Pages](https://pages.github.com/).
 
-## Acknowledgements
+## شكر وتقدير [#Acknowledgements]
 
-This release was made possible by the hard work of a great many people. First and foremost, we’d like to thank the Svelte community, whose insightful feedback and myriad contributions large and small have shaped this project into something we’re truly proud to share with the wider community of web developers.
+ما كان لهذا الإصدار أن يرى النور لولا الجهد الكبير لعدد هائل من الناس. أولًا وقبل كل شيء، نشكر مجتمع Svelte الذي صاغت ملاحظاته العميقة ومساهماته الكثيرة، كبيرها وصغيرها، هذا المشروع حتى صار شيئًا نفخر حقًا بمشاركته مع مجتمع مطوري الويب الأوسع.
 
-We’re also indebted to [Svelte Society](https://sveltesociety.dev/) and the community ambassadors, who, through initiatives like [Svelte Summit](https://www.sveltesummit.com/) and [Svelte Sirens](https://sveltesirens.dev/), have created a lively and welcoming space for Svelte developers, both online and IRL.
+ونحن مدينون كذلك لـ [Svelte Society](https://sveltesociety.dev/) وسفراء المجتمع، الذين صنعوا، عبر مبادرات مثل [Svelte Summit](https://www.sveltesummit.com/) و[Svelte Sirens](https://sveltesirens.dev/)، مساحة نابضة بالحياة ومرحّبة لمطوري Svelte، على الإنترنت وفي اللقاءات الواقعية.
 
-There are too many content creators to name without leaving people left out, but to everyone who has released courses and produced educational content around SvelteKit: thank you.
+ومنشئو المحتوى أكثر من أن نذكرهم دون أن نغفل أحدًا، لكن لكل من أصدر دورات وأنتج محتوى تعليميًا حول SvelteKit: شكرًا لكم.
 
-Back in early 2021, when we adopted Vite, we were the first major application framework to do so. At the time it was a risky bet, but we’re thrilled with how that bet paid off. Vite has grown to be an unstoppable force in the JavaScript world, and the Vite team have been brilliant and gracious partners.
+في مطلع عام 2021، حين اعتمدنا Vite، كنا أول إطار عمل (framework) رئيسي للتطبيقات يفعل ذلك. كانت مجازفة آنذاك، لكننا مسرورون بما آلت إليه. فقد أصبح Vite قوة لا تُوقف في عالم JavaScript، وكان فريق Vite شريكًا رائعًا وكريمًا.
 
-We’ve had terrific support from teams at [Vercel](https://vercel.com), [Netlify](https://netlify.app/) and [Cloudflare](https://www.cloudflare.com/) to make zero-config deployments for those platforms possible.
+وتلقينا دعمًا هائلًا من فرق [Vercel](https://vercel.com) و[Netlify](https://netlify.app/) و[Cloudflare](https://www.cloudflare.com/) لجعل النشر دون إعداد على هذه المنصات ممكنًا.
 
-Our friends at [StackBlitz](https://stackblitz.com/) worked feverishly to make [learn.svelte.dev](https://learn.svelte.dev), our first-of-its-kind [WebContainer](https://blog.stackblitz.com/posts/introducing-webcontainers/)-powered interactive tutorial, a reality.
+وعمل أصدقاؤنا في [StackBlitz](https://stackblitz.com/) بلا كلل ليحوّلوا [learn.svelte.dev](https://learn.svelte.dev)، دليلنا التفاعلي الأول من نوعه والمبني على [WebContainer](https://blog.stackblitz.com/posts/introducing-webcontainers/)، إلى واقع.
 
-Finally, none of this could have happened without the project’s financial supporters. This includes hundreds of backers on [Open Collective](https://opencollective.com/svelte), and Vercel, which employs two core developers ([Rich](https://bsky.app/profile/rich-harris.dev) and [Simon](https://bsky.app/profile/dummdidumm.bsky.social)) to work on Svelte full time and supports the project in many other ways, such as [Steph’s](https://www.steph-dietz.com/) [Beginner SvelteKit](https://vercel.com/docs/beginner-sveltekit) course.
+وأخيرًا، ما كان لشيء من هذا أن يحدث لولا الداعمون الماليون للمشروع. ومنهم مئات الداعمين على [Open Collective](https://opencollective.com/svelte)، وVercel التي توظّف مطورَين أساسيَّين ([Rich](https://bsky.app/profile/rich-harris.dev) و[Simon](https://bsky.app/profile/dummdidumm.bsky.social)) للعمل على Svelte بدوام كامل، وتدعم المشروع بطرق أخرى كثيرة، مثل دورة [Beginner SvelteKit](https://vercel.com/docs/beginner-sveltekit) من إعداد [Steph](https://www.steph-dietz.com/).
 
-## Migrating
+## الانتقال إلى الإصدار الجديد [#Migrating]
 
-If you have an app built with pre-release versions of SvelteKit, we recommend upgrading to the final pre-release version — `@sveltejs/kit@1.0.0-next.588` — before upgrading to 1.0, as the stable release removes errors and warnings that were used for migrating between pre-release versions. We also recommend consulting [this migration guide](https://github.com/sveltejs/kit/discussions/5774), especially if you’re currently on an older version than 1.0.0-next-406.
+إذا كان لديك تطبيق مبني بإصدارات SvelteKit التجريبية السابقة، فنوصيك بالترقية إلى آخر إصدار تجريبي، وهو `@sveltejs/kit@1.0.0-next.588`، قبل الترقية إلى 1.0، لأن الإصدار المستقر يزيل الأخطاء والتحذيرات التي كانت تُستخدم للانتقال بين الإصدارات التجريبية. كما نوصي بالاطلاع على [دليل الـ migration هذا](https://github.com/sveltejs/kit/discussions/5774)، خاصة إن كنت حاليًا على إصدار أقدم من 1.0.0-next-406.
 
-## What’s next?
+## ما الخطوة التالية؟ [#What's-next]
 
-SvelteKit 1.0 is the beginning, not the end. It’s ready for production use today, but we’re just getting started. Our roadmap includes built-in i18n support, incremental static regeneration, granular control over deployment region and runtime, image optimisation, and many other improvements. Next year we’ll also start work on Svelte 4 — more on that later.
+الإصدار 1.0 من SvelteKit هو البداية لا النهاية. إنه جاهز للاستخدام في الإنتاج اليوم، لكننا ما زلنا في أول الطريق. وتتضمن خارطة طريقنا دعمًا مدمجًا للترجمة والتدويل (i18n)، وincremental static regeneration، وتحكمًا دقيقًا في منطقة النشر وبيئة التشغيل (runtime)، وتحسين الصور، وتحسينات أخرى كثيرة. وفي العام القادم سنبدأ أيضًا العمل على Svelte 4، وسنتحدث عن ذلك لاحقًا.
 
-But don’t let us have the final word. Svelte is a community project, and many of our best ideas aren’t really ours at all — they’re yours. Subscribe to Svelte Society on [BlueSky](https://bsky.app/profile/sveltesociety.dev) and [YouTube](https://youtube.com/sveltesociety) to stay up to date, and join us in our [Discord server](/chat) and on [GitHub](https://github.com/sveltejs) to contribute back.
+لكننا لا نريد أن تكون لنا الكلمة الأخيرة. يُعدّ Svelte مشروعًا مجتمعيًا، وكثير من أفضل أفكارنا ليست لنا في الحقيقة، بل لكم. تابعوا Svelte Society على [BlueSky](https://bsky.app/profile/sveltesociety.dev) و[YouTube](https://youtube.com/sveltesociety) لتبقوا على اطلاع، وانضموا إلينا في [خادم Discord](/chat) وعلى [GitHub](https://github.com/sveltejs) للمساهمة.
 
-We can’t wait to see what you build.
+لا نطيق صبرًا حتى نرى ما ستبنونه.

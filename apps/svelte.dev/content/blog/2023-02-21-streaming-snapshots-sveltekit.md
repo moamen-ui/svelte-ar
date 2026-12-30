@@ -1,21 +1,21 @@
 ---
-title: Streaming, snapshots, and other new features since SvelteKit 1.0
-description: Exciting improvements in the latest version of SvelteKit
+title: "الـ streaming والـ snapshots وميزات جديدة أخرى منذ SvelteKit 1.0"
+description: تحسينات مثيرة في أحدث إصدار من SvelteKit
 author: Geoff Rich, Rich Harris
 authorURL: https://bsky.app/profile/geoffrich.net, https://bsky.app/profile/rich-harris.dev
 ---
 
-The Svelte team has been hard at work since the release of SvelteKit 1.0. Let’s talk about some of the major new features that have shipped since launch: [streaming non-essential data](/docs/kit/load#Streaming-with-promises), [snapshots](/docs/kit/snapshots), and [route-level config](/docs/kit/page-options#config).
+يعمل فريق Svelte بجد منذ إصدار SvelteKit 1.0. دعونا نتحدث عن بعض الميزات الرئيسية الجديدة التي صدرت منذ الإطلاق: [الـ streaming للبيانات غير الأساسية](/docs/kit/load#Streaming-with-promises)، و[الـ snapshots](/docs/kit/snapshots)، و[الإعدادات على مستوى الـ route](/docs/kit/page-options#config).
 
-## Stream non-essential data in load functions
+## الـ streaming للبيانات غير الأساسية في الـ load functions [#Stream-non-essential-data-in-load-functions]
 
-SvelteKit uses [load functions](/docs/kit/load) to retrieve data for a given route. When navigating between pages, it first fetches the data, and then renders the page with the result. This could be a problem if some of the data for the page takes longer to load than others, especially if the data isn’t essential – the user won’t see any part of the new page until all the data is ready.
+يستخدم SvelteKit [الـ load functions](/docs/kit/load) لجلب البيانات الخاصة بـ route معيّن. وعند التنقّل (navigation) بين الصفحات، يجلب البيانات أولًا، ثم يعرض الصفحة بالنتيجة. وقد يكون هذا مشكلة إذا استغرق تحميل بعض بيانات الصفحة وقتًا أطول من غيرها، خاصة إن لم تكن هذه البيانات أساسية، إذ لا يرى المستخدم أي جزء من الصفحة الجديدة قبل أن تصبح كل البيانات جاهزة.
 
-There were ways to work around this. In particular, you could fetch the slow data in the component itself, so it first renders with the data from `load` and then starts fetching the slow data. But this was not ideal: the data is even more delayed since you don’t start fetching until the client renders, and you’re also having to break SvelteKit’s `load` convention.
+كانت هناك طرق للالتفاف على ذلك. فيمكنك مثلًا أن تجلب البيانات البطيئة داخل الـ component نفسه، فيُعرض أولًا بالبيانات القادمة من `load` ثم يبدأ جلب البيانات البطيئة. لكن هذا لم يكن مثاليًا: فالبيانات تتأخر أكثر لأن الجلب لا يبدأ إلا بعد أن يعرض العميل (client) الصفحة، كما تضطر إلى الخروج عن اصطلاح `load` في SvelteKit.
 
-Now, in SvelteKit 1.8, we have a new solution: you can return a nested promise from a server load function, and SvelteKit will start rendering the page before it resolves. Once it completes, the result will be [streamed](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) to the page.
+والآن، في SvelteKit 1.8، لدينا حل جديد: يمكنك أن ترجع promise متداخلًا (nested) من server load function، فيبدأ SvelteKit عرض الصفحة قبل أن يكتمل. وعندما يكتمل، تُرسَل النتيجة إلى الصفحة عبر [الـ streaming](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API).
 
-For example, consider the following `load` function:
+لنأخذ مثلًا الـ `load` function التالي:
 
 ```ts
 // @errors: 2304
@@ -29,7 +29,7 @@ export const load: PageServerLoad = () => {
 };
 ```
 
-SvelteKit will automatically await the `fetchPost` call before it starts rendering the page, since it’s at the top level. However, it won’t wait for the nested `fetchComments` call to complete – the page will render and `data.streamed.comments` will be a promise that will resolve as the request completes. We can show a loading state in the corresponding `+page.svelte` using Svelte’s [await block](/docs/svelte/await):
+سينتظر SvelteKit استدعاء `fetchPost` تلقائيًا قبل أن يبدأ عرض الصفحة، لأنه في المستوى الأعلى. أما استدعاء `fetchComments` المتداخل فلن ينتظر اكتماله: ستُعرض الصفحة، وسيكون `data.streamed.comments` عبارة عن promise يكتمل عند انتهاء الطلب (request). ويمكننا إظهار حالة تحميل في الملف `+page.svelte` المقابل باستخدام [كتلة (block) await](/docs/svelte/await) في Svelte:
 
 ```svelte
 <script lang="ts">
@@ -52,17 +52,17 @@ SvelteKit will automatically await the `fetchPost` call before it starts renderi
 {/await}
 ```
 
-There is nothing unique about the property `streamed` here – all that is needed to trigger the behavior is a promise outside the top level of the returned object.
+لا شيء مميزًا في الخاصية (property) `streamed` هنا، فكل ما يلزم لتفعيل هذا السلوك هو promise خارج المستوى الأعلى للكائن (object) المُرجَع.
 
-SvelteKit will only be able to stream responses if your app’s hosting platform supports it. In general, any platform built around AWS Lambda (e.g. serverless functions) will not support streaming, but any traditional Node.js server or edge-based runtime will. Check your provider’s documentation for confirmation.
+لن يتمكن SvelteKit من عمل streaming للاستجابات (response) إلا إذا كانت منصة استضافة تطبيقك تدعم ذلك. وبوجه عام، لا تدعم الـ streaming أي منصة مبنية حول AWS Lambda (مثل serverless functions)، بينما تدعمه أي خوادم Node.js تقليدية أو بيئات تشغيل (runtime) قائمة على الـ edge. راجع توثيق مزوّد الاستضافة للتأكد.
 
-If your platform does not support streaming, the data will still be available, but the response will be buffered and the page won’t start rendering until all data has been fetched.
+وإذا كانت منصتك لا تدعم الـ streaming، فستبقى البيانات متاحة، لكن الاستجابة ستُخزَّن مؤقتًا بالكامل (buffered) ولن تبدأ الصفحة بالظهور حتى تُجلب كل البيانات.
 
-## How does it work?
+## كيف يعمل؟ [#How-does-it-work]
 
-In order for data from a server `load` function to get to the browser, we have to _serialize_ it. SvelteKit uses a library called [devalue](https://github.com/Rich-Harris/devalue), which is like `JSON.stringify` but better — it can handle values that JSON can't (like dates and regular expressions), it can serialize objects that contain themselves (or that exist multiple times in the data) without breaking identity, and it protects you against [XSS vulnerabilities](https://github.com/rich-harris/devalue#xss-mitigation).
+لكي تصل البيانات من server `load` function إلى المتصفح، علينا عمل _serialization_ لها. ويستخدم SvelteKit مكتبة اسمها [devalue](https://github.com/Rich-Harris/devalue)، وهي تشبه `JSON.stringify` لكنها أفضل: فهي تتعامل مع قيم لا يستطيعها JSON — مثل التواريخ والتعبيرات (expression) النمطية — ويمكنها عمل serialization لكائنات (object) تحتوي على نفسها (أو تظهر عدة مرات في البيانات) دون أن تفقد هويتها، وتحميك من [ثغرات (vulnerability) XSS](https://github.com/rich-harris/devalue#xss-mitigation).
 
-When we server-render a page, we tell devalue to serialize promises as function calls that create a _deferred_. This is a simplified version of the code SvelteKit adds to the page:
+عندما نعرض صفحة على الخادم، نطلب من devalue أن تحوّل الـ promises إلى استدعاءات دوال (function) تنشئ كائنًا _مؤجَّلًا_ (deferred). وهذه نسخة مبسّطة من الشيفرة التي يضيفها SvelteKit إلى الصفحة:
 
 ```js
 // @errors: 2339 7006
@@ -97,7 +97,7 @@ const data = {
 };
 ```
 
-This code, along with the rest of the server-rendered HTML, is sent to the browser immediately, but the connection is kept open. Later, when the promise resolves, SvelteKit pushes an additional chunk of HTML to the browser:
+تُرسَل هذه الشيفرة، مع بقية HTML المعروض من الخادم، إلى المتصفح فورًا، لكن الاتصال يبقى مفتوحًا. وبعد ذلك، عندما يكتمل الـ promise، يدفع SvelteKit جزءًا إضافيًا من HTML إلى المتصفح:
 
 ```html
 <script>
@@ -107,7 +107,7 @@ This code, along with the rest of the server-rendered HTML, is sent to the brows
 </script>
 ```
 
-For client-side navigation, we use a slightly different mechanism. Data from the server is serialized as [newline delimited JSON](https://dataprotocols.org/ndjson/), and SvelteKit reconstructs the values — using a similar deferred mechanism — with `devalue.parse`:
+أما في client-side navigation فنستخدم آلية مختلفة قليلًا. تُحوَّل البيانات القادمة من الخادم إلى [JSON مفصول بأسطر جديدة](https://dataprotocols.org/ndjson/) (newline delimited JSON)، ويعيد SvelteKit بناء القيم، بآلية deferred مشابهة، باستخدام `devalue.parse`:
 
 ```json
 // this is generated immediately — note the ["Promise",1]...
@@ -117,21 +117,21 @@ For client-side navigation, we use a slightly different mechanism. Data from the
 [{"id":1,"data":2},1,[3],{"comment":4},"First!"]
 ```
 
-Because promises are natively supported in this way, you can put them anywhere in the data returned from `load` (except at the top level, since we automatically await those for you), and they can resolve with any type of data that devalue supports — including more promises!
+وبما أن الـ promises مدعومة أصلًا بهذه الطريقة، يمكنك وضعها في أي مكان من البيانات التي ترجعها `load` (عدا المستوى الأعلى، لأننا ننتظرها تلقائيًا نيابةً عنك)، ويمكنها أن تكتمل بأي نوع من البيانات تدعمه devalue، بما في ذلك promises أخرى!
 
-One caveat: this feature needs JavaScript. Because of this, we recommend that you only stream in non-essential data so that the core of the experience is available to all users.
+وهناك تنبيه واحد: تحتاج هذه الميزة إلى JavaScript. ولذلك نوصي بأن تعمل stream للبيانات غير الأساسية فقط، حتى يبقى جوهر التجربة متاحًا لجميع المستخدمين.
 
-For more on this feature, see [the documentation](/docs/kit/load#Streaming-with-promises). You can see a demo at [sveltekit-on-the-edge.vercel.app](https://sveltekit-on-the-edge.vercel.app/edge) (the location data is artificially delayed and streamed in) or [deploy your own on Vercel](https://vercel.com/templates/svelte/sveltekit-edge-functions), where streaming is supported in both Edge Functions and Serverless Functions.
+لمزيد من التفاصيل عن هذه الميزة، انظر [التوثيق](/docs/kit/load#Streaming-with-promises). ويمكنك مشاهدة مثال على [sveltekit-on-the-edge.vercel.app](https://sveltekit-on-the-edge.vercel.app/edge) (بيانات الموقع الجغرافي مؤخَّرة عمدًا وتصل عبر stream)، أو [انشر نسختك الخاصة على Vercel](https://vercel.com/templates/svelte/sveltekit-edge-functions) حيث يعمل الـ streaming في كل من Edge Functions وServerless Functions.
 
-We're grateful for the inspiration from prior implementations of this idea including Qwik, Remix, Solid, Marko, React and many others.
+نحن ممتنون للإلهام الذي استمددناه من تطبيقات سابقة لهذه الفكرة، ومنها Qwik وRemix وSolid وMarko وReact وغيرها كثير.
 
-## Snapshots
+## الـ snapshots [#Snapshots]
 
-Previously in a SvelteKit app, if you navigated away after starting to fill out a form, going back wouldn’t restore your form state – the form would be recreated with its default values. Depending on the context, this can be frustrating for users. Since SvelteKit 1.5, we have a built-in way to address this: snapshots.
+في السابق، في تطبيق SvelteKit، إذا انتقلت بعيدًا بعد أن بدأت تعبئة نموذج (form)، فإن العودة لم تكن تستعيد حالة (state) النموذج، بل كان يُعاد إنشاؤه بقيمه الافتراضية. وبحسب السياق، قد يكون هذا مزعجًا للمستخدمين. ومنذ SvelteKit 1.5 صار لدينا حل مدمج لهذا: الـ snapshots.
 
-Now, you can export a `snapshot` object from a `+page.svelte` or `+layout.svelte`. This object has two methods: `capture` and `restore`. The `capture` function defines what state you want to store when the user leaves the page. SvelteKit will then associate that state with the current history entry. If the user navigates back to the page, the `restore` function will be called with the state you previously had set.
+يمكنك الآن أن تصدّر كائنًا (object) اسمه `snapshot` من `+page.svelte` أو `+layout.svelte`. وله دالتان (function): `capture` و`restore`. تحدد الدالة `capture` الحالة التي تريد حفظها عندما يغادر المستخدم الصفحة. ثم يربط SvelteKit هذه الحالة بعنصر السجل (history entry) الحالي. وإذا عاد المستخدم إلى الصفحة، تُستدعى الدالة `restore` بالحالة التي كنت قد حفظتها سابقًا.
 
-For example, here is how you would capture and restore the value of a textarea:
+وهذا مثال على كيفية حفظ قيمة textarea واستعادتها:
 
 ```svelte
 <script lang="ts">
@@ -152,15 +152,15 @@ For example, here is how you would capture and restore the value of a textarea:
 </form>
 ```
 
-While things like form input values and scroll positions are common examples, you can store any JSON-serializable data you like in a snapshot. The snapshot data is stored in [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage), so it will persist even when the page is reloaded, or if the user navigates to a different site entirely. Because it’s in `sessionStorage`, you won’t be able to access it during server-side rendering.
+وقيم حقول الإدخال (input) وموضع التمرير أمثلة شائعة، لكن يمكنك أن تحفظ في الـ snapshot أي بيانات قابلة للتحويل إلى JSON تريدها. وتُخزَّن بيانات الـ snapshot في [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)، فتبقى حتى عند إعادة تحميل الصفحة، أو إذا انتقل المستخدم إلى موقع آخر تمامًا. ولأنها في `sessionStorage`، لن تتمكن من الوصول إليها أثناء server-side rendering.
 
-For more, see [the documentation](/docs/kit/snapshots).
+لمزيد من التفاصيل، انظر [التوثيق](/docs/kit/snapshots).
 
-## Route-level deployment configuration
+## الإعدادات على مستوى الـ route للنشر [#Route-level-deployment-configuration]
 
-SvelteKit uses platform-specific [adapters](/docs/kit/adapters) to transform your app code for deployment to production. Until now, you had to configure your deployment on an app-wide level. For instance, you could either deploy your app as an edge function or a serverless function, but not both. This made it impossible to take advantage of the edge for parts of your app – if any route needed Node APIs, then you couldn’t deploy any of it to the edge. The same is true for other aspects of deployment configuration, such as regions and allocated memory: you had to choose one value that applied to every route in your entire app.
+يستخدم SvelteKit [adapters](/docs/kit/adapters) خاصة بكل منصة لتحويل شيفرة تطبيقك استعدادًا لنشره في الإنتاج. وحتى الآن كان عليك ضبط إعدادات النشر على مستوى التطبيق كله. فكان بإمكانك مثلًا نشر تطبيقك كـ edge function أو كـ serverless function، لكن ليس كليهما. وهذا جعل الاستفادة من الـ edge في أجزاء من تطبيقك مستحيلة: فإذا احتاج أي route إلى Node APIs، لم تستطع نشر أي جزء من التطبيق على الـ edge. والأمر نفسه ينطبق على جوانب أخرى من إعدادات النشر، مثل المناطق والذاكرة المخصصة: كان عليك اختيار قيمة واحدة تسري على كل الـ routes في تطبيقك.
 
-Now, you can export a `config` object in your `+server.js`, `+page(.server).js` and `+layout(.server).js` files to control how those routes are deployed. Doing so in a `+layout.js` will apply the configuration to all child pages. The type of `config` is unique to each adapter, since it depends on the environment you’re deploying to.
+والآن يمكنك أن تصدّر كائن `config` في ملفاتك `+server.js` و`+page(.server).js` و`+layout(.server).js` للتحكم في كيفية نشر هذه الـ routes. وإذا فعلت ذلك في `+layout.js` فستُطبَّق الإعدادات على كل الصفحات الفرعية. ونوع (type) `config` خاص بكل adapter، لأنه يعتمد على البيئة التي تنشر عليها.
 
 ```ts
 // @errors: 2307
@@ -171,22 +171,22 @@ export const config: Config = {
 };
 ```
 
-Configs are merged at the top level, so you can override values set in a layout for pages further down the tree. For more details, see [the documentation](/docs/kit/page-options#config).
+تُدمج الإعدادات على المستوى الأعلى، فيمكنك تجاوز القيم المحددة في layout للصفحات الأدنى في الشجرة. وللمزيد من التفاصيل، انظر [التوثيق](/docs/kit/page-options#config).
 
-If you deploy to Vercel, you can take advantage of this feature by installing the latest versions of SvelteKit and your adapter. This will require a major upgrade to your adapter version, since adapters supporting route-level config require SvelteKit 1.5 or later.
+إذا كنت تنشر على Vercel، فيمكنك الاستفادة من هذه الميزة بتثبيت أحدث إصدارات SvelteKit والـ adapter. وهذا يتطلب ترقية الـ adapter إلى إصدار major جديد، لأن الـ adapters التي تدعم الإعدادات على مستوى الـ route تتطلب SvelteKit 1.5 أو أحدث.
 
 ```bash
 npm i @sveltejs/kit@latest
 npm i @sveltejs/adapter-auto@latest # or @sveltejs/adapter-vercel@latest
 ```
 
-For now, only the [Vercel adapter](/docs/kit/adapter-vercel#Deployment-configuration) implements route-specific config, but the building blocks are there to implement this for other platforms. If you’re an adapter author, see the changes in [the PR](https://github.com/sveltejs/kit/pull/8740) to see what is required.
+حاليًا، [الـ adapter الخاص بـ Vercel](/docs/kit/adapter-vercel#Deployment-configuration) وحده ينفّذ الإعدادات الخاصة بكل route، لكن اللبنات الأساسية موجودة لتنفيذ ذلك لمنصات أخرى. وإذا كنت تكتب adapter، فاطّلع على التغييرات في [الـ PR](https://github.com/sveltejs/kit/pull/8740) لتعرف المطلوب.
 
-## Incremental static regeneration on Vercel
+## الـ incremental static regeneration على Vercel [#Incremental-static-regeneration-on-Vercel]
 
-Route-level config also unlocked another much-requested feature – you can now use [incremental static regeneration](/docs/kit/adapter-vercel#Incremental-Static-Regeneration) (ISR) with SvelteKit apps deployed to Vercel. ISR provides the performance and cost advantages of prerendered content with the flexibility of dynamically rendered content.
+وقد فتحت الإعدادات على مستوى الـ route الباب أيضًا أمام ميزة أخرى كثر طلبها: يمكنك الآن استخدام [incremental static regeneration](/docs/kit/adapter-vercel#Incremental-Static-Regeneration) (ISR) مع تطبيقات SvelteKit المنشورة على Vercel. يجمع الـ ISR بين مزايا الأداء والتكلفة للمحتوى الذي عُمل له prerender ومرونة المحتوى المعروض ديناميكيًا.
 
-To add ISR to a route, include the `isr` property in your `config` object:
+ولإضافة ISR إلى route، أدرج الخاصية `isr` في كائن `config`:
 
 ```ts
 export const config = {
@@ -196,12 +196,12 @@ export const config = {
 };
 ```
 
-## And much more...
+## والمزيد... [#And-much-more]
 
-- The [OPTIONS method](/docs/kit/routing#server) is now supported in `+server.js` files
-- Better error messages when you [export something that belongs in a different file](https://github.com/sveltejs/kit/pull/9055) or [forget to put a slot](https://github.com/sveltejs/kit/pull/8475) in your +layout.svelte.
-- You can now [access public environment variables in app.html](/docs/kit/project-structure#Project-files-src)
-- A new [text helper](/docs/kit/@sveltejs-kit#text) for creating responses
-- And a ton of bug fixes – see [the changelog](https://github.com/sveltejs/kit/blob/master/packages/kit/CHANGELOG.md) for the full release notes.
+- صارت [طريقة OPTIONS (OPTIONS method)](/docs/kit/routing#server) مدعومة في ملفات `+server.js`
+- رسائل خطأ أفضل عندما [تصدّر شيئًا مكانه ملف آخر](https://github.com/sveltejs/kit/pull/9055) أو [تنسى وضع slot](https://github.com/sveltejs/kit/pull/8475) في ملف +layout.svelte.
+- يمكنك الآن [الوصول إلى متغيرات البيئة العامة في app.html](/docs/kit/project-structure#Project-files-src)
+- [الـ helper الجديد text](/docs/kit/@sveltejs-kit#text) لإنشاء الاستجابات (response)
+- وعدد كبير من إصلاحات الأخطاء، انظر [الـ changelog](https://github.com/sveltejs/kit/blob/master/packages/kit/CHANGELOG.md) للاطلاع على ملاحظات الإصدار كاملة.
 
-Thank you to everyone who has contributed and uses SvelteKit in their projects. We’ve said it before, but Svelte is a community project, and it wouldn’t be possible without your feedback and contributions.
+شكرًا لكل من ساهم في SvelteKit واستخدمه في مشاريعه. قلناها من قبل، لكن Svelte مشروع مجتمعي، وما كان ليكون ممكنًا لولا ملاحظاتكم ومساهماتكم.

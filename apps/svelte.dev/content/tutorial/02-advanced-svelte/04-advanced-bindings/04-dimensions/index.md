@@ -1,8 +1,8 @@
 ---
-title: Dimensions
+title: "الأبعاد"
 ---
 
-You can add `clientWidth`, `clientHeight`, `offsetWidth` and `offsetHeight` bindings to any element, and Svelte will update the bound values using a [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver):
+يمكنك إضافة الـ bindings المسمّاة `clientWidth` و`clientHeight` و`offsetWidth` و`offsetHeight` إلى أي عنصر (element)، وسيحدّث Svelte القيم المرتبطة باستخدام [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver):
 
 ```svelte
 /// file: App.svelte
@@ -12,6 +12,6 @@ You can add `clientWidth`, `clientHeight`, `offsetWidth` and `offsetHeight` bind
 </div>
 ```
 
-These bindings are readonly — changing the values of `w` and `h` won't have any effect on the element.
+هذه الـ bindings للقراءة فقط، أي أن تغيير قيمتي `w` و`h` لن يؤثر في العنصر.
 
-> [!NOTE] `display: inline` elements do not have a width or height (except for elements with 'intrinsic' dimensions, like `<img>` and `<canvas>`), and cannot be observed with a `ResizeObserver`. You will need to change the `display` style of these elements to something else, such as `inline-block`.
+> [!NOTE] العناصر ذات `display: inline` ليس لها عرض ولا ارتفاع (باستثناء العناصر ذات الأبعاد «الجوهرية»، مثل `<img>` و`<canvas>`)، ولا يمكن مراقبتها بـ `ResizeObserver`. ستحتاج إلى تغيير نمط `display` لهذه العناصر إلى قيمة أخرى مثل `inline-block`.

@@ -1,36 +1,36 @@
 ---
-title: Dynamic attributes
+title: "السمات الديناميكية"
 ---
 
-Just like you can use curly braces to control text, you can use them to control element attributes.
+كما يمكنك استخدام الأقواس المعقوفة للتحكم في النص، يمكنك استخدامها للتحكم في سمات (attribute) العناصر (element).
 
-Our image is missing a `src` — let's add one:
+صورتنا تفتقر إلى السمة `src`، فلنضف واحدة:
 
 ```svelte
 /// file: App.svelte
 <img +++src={src}+++ />
 ```
 
-That's better. But if you hover over the `<img>` in the editor, Svelte is giving us a warning:
+هذا أفضل. لكن إذا مرّرت المؤشر فوق `<img>` في المحرر، فإن Svelte يعرض لنا تحذيرًا:
 
 ```
 `<img>` element should have an alt attribute
 ```
 
-When building web apps, it's important to make sure that they're _accessible_ to the broadest possible userbase, including people with (for example) impaired vision or motion, or people without powerful hardware or good internet connections. Accessibility (shortened to a11y) isn't always easy to get right, but Svelte will help by warning you if you write inaccessible markup.
+عند بناء تطبيقات الويب، من المهم التأكد من أنها _يمكن الوصول إليها (accessible)_ لأوسع شريحة ممكنة من المستخدمين، ومنهم مثلًا من لديهم ضعف في البصر أو الحركة، ومن لا يملكون أجهزة قوية أو اتصالًا جيدًا بالإنترنت. وليس من السهل دائمًا تحقيق إمكانية الوصول (تُختصر إلى a11y) بالشكل الصحيح، لكن Svelte يساعدك بتحذيرك إذا كتبت markup لا يمكن الوصول إليه.
 
-In this case, we're missing the `alt` attribute that describes the image for people using screenreaders, or people with slow or flaky internet connections that can't download the image. Let's add one:
+في هذه الحالة، تنقصنا السمة `alt` التي تصف الصورة لمن يستخدمون قارئات الشاشة، أو لمن لديهم اتصال إنترنت بطيء أو متقطع لا يستطيع تنزيل الصورة. فلنضف واحدة:
 
 ```svelte
 /// file: App.svelte
 <img src={src} +++alt="A man dances."+++ />
 ```
 
-We can use curly braces _inside_ attributes. Try changing it to `"{name} dances."` — remember to declare a `name` variable in the `<script>` block.
+يمكننا استخدام الأقواس المعقوفة _داخل_ السمات. جرّب تغييرها إلى `"{name} dances."` — وتذكّر أن تصرّح عن متغير `name` في كتلة `<script>`.
 
-## Shorthand attributes
+## السمات المختصرة [#Shorthand-attributes]
 
-It's not uncommon to have an attribute where the name and value are the same, like `src={src}`. Svelte gives us a convenient shorthand for these cases:
+ليس نادرًا أن تجد سمة (attribute) اسمها وقيمتها واحد، مثل `src={src}`. ويوفّر لنا Svelte صيغة مختصرة (shorthand) مريحة لهذه الحالات:
 
 ```svelte
 /// file: App.svelte

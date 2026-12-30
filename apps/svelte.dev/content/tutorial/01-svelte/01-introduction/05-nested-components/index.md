@@ -1,10 +1,10 @@
 ---
-title: Nested components
+title: "الـ components المتداخلة"
 ---
 
-It would be impractical to put your entire app in a single component. Instead, we can import components from other files and include them in our markup.
+لن يكون عمليًا أن تضع تطبيقك كله في component واحد. بدلًا من ذلك، يمكننا استيراد components من ملفات أخرى وتضمينها في الـ markup.
 
-Add a `<script>` tag to the top of `App.svelte` that imports `Nested.svelte`...
+أضف وسم `<script>` في أعلى `App.svelte` يستورد `Nested.svelte`...
 
 ```svelte
 /// file: App.svelte
@@ -13,7 +13,7 @@ Add a `<script>` tag to the top of `App.svelte` that imports `Nested.svelte`...
 </script>+++
 ```
 
-...and include a `<Nested />` component:
+...وضمّن الـ component `<Nested />`:
 
 ```svelte
 /// file: App.svelte
@@ -21,6 +21,6 @@ Add a `<script>` tag to the top of `App.svelte` that imports `Nested.svelte`...
 +++<Nested />+++
 ```
 
-Notice that even though `Nested.svelte` has a `<p>` element, the styles from `App.svelte` don't leak in.
+لاحظ أنه رغم وجود عنصر (element) `<p>` في `Nested.svelte`، فإن الأنماط الموجودة في `App.svelte` لا تتسرب إليه.
 
-> [!NOTE] Component names are capitalised, to distinguish them from HTML elements.
+> [!NOTE] تبدأ أسماء الـ components بحرف كبير (capital) لتمييزها عن عناصر HTML.

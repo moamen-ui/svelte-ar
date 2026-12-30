@@ -1,10 +1,10 @@
 ---
-title: setContext and getContext
+title: "setContext وgetContext"
 ---
 
-The context API provides a mechanism for components to 'talk' to each other without passing around data and functions as props, or dispatching lots of events. It's an advanced feature, but a useful one. In this exercise, we're going to recreate [Schotter](https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/) by George Nees — one of the pioneers of generative art — using the context API.
+يوفّر الـ context API آلية تتيح للـ components «التحدث» إلى بعضها دون تمرير البيانات والدوال (function) على شكل props، أو عمل dispatch لعدد كبير من الأحداث (event). إنه من الميزات المتقدمة، لكنه مفيد. في هذا التمرين سنعيد إنشاء العمل الفني [Schotter](https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/) لجورج نيس (George Nees)، من رواد الفن التوليدي، باستخدام الـ context API.
 
-Inside `Canvas.svelte`, there's an `addItem` function that adds an item to the canvas. We can make it available to components inside `<Canvas>`, like `<Square>`, with `setContext`:
+داخل `Canvas.svelte` توجد دالة باسم `addItem` تضيف عنصرًا إلى الـ canvas. يمكننا إتاحتها للـ components الموجودة داخل `<Canvas>`، مثل `<Square>`، باستخدام `setContext`:
 
 ```js
 /// file: Canvas.svelte
@@ -26,7 +26,7 @@ function addItem(fn) {
 }
 ```
 
-Inside child components, we can now get the context with, well, `getContext`:
+وداخل الـ components الأبناء (child) يمكننا الآن الحصول على الـ context باستخدام، كما تتوقع، `getContext`:
 
 ```js
 /// file: Square.svelte
@@ -37,7 +37,7 @@ let { x, y, size, rotate } = $props();
 +++getContext('canvas').addItem(draw);+++
 ```
 
-So far, so... boring. Let's add some randomness to the grid:
+حتى الآن، لا جديد... وهذا مملّ بعض الشيء. فلنضف شيئًا من العشوائية إلى الشبكة:
 
 ```svelte
 /// file: App.svelte
@@ -57,9 +57,9 @@ So far, so... boring. Let's add some randomness to the grid:
 </div>
 ```
 
-`setContext` and `getContext` must be called during component initialisation, so that the context can be correctly bound. The key — `'canvas'` in this case — can be anything you like, including non-strings, which is useful for controlling who can access the context.
+يجب استدعاء `setContext` و`getContext` أثناء تهيئة الـ component، حتى يرتبط الـ context ارتباطًا صحيحًا. أما المفتاح (key)، وهو `'canvas'` هنا، فيمكن أن يكون أي شيء تريده، بما في ذلك قيم ليست سلاسل نصية (string)، وهذا مفيد للتحكم في من يستطيع الوصول إلى الـ context.
 
-> [!NOTE] Your context object can include anything, including reactive state. This allows you to pass values that change over time to child components:
+> [!NOTE] يمكن أن يحتوي كائن (object) الـ context على أي شيء، بما في ذلك حالة (state) تفاعلية. وهذا يتيح لك تمرير قيم تتغير مع الوقت إلى الـ components الأبناء:
 >
 > ```js
 > // in a parent component

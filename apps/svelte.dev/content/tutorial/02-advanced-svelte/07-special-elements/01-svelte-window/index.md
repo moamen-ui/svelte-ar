@@ -2,9 +2,9 @@
 title: <svelte:window>
 ---
 
-Just as you can add event listeners to any DOM element, you can add event listeners to the `window` object with `<svelte:window>`.
+كما يمكنك إضافة مستمعي أحداث (event listener) إلى أي عنصر (element) في الـ DOM، يمكنك إضافتها إلى الكائن (object) `window` باستخدام `<svelte:window>`.
 
-We've already got an `onkeydown` function declared — now all we need to do is wire it up:
+لدينا بالفعل دالة (function) `onkeydown` مصرَّح عنها، ولم يبقَ إلا أن نربطها:
 
 ```svelte
 /// file: App.svelte

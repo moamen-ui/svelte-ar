@@ -2,7 +2,7 @@
 title: <svelte:element>
 ---
 
-Sometimes you don't know in advance which element needs to be rendered. Rather than having a long list of `{#if ...}` blocks...
+أحيانًا لا تعرف مسبقًا أي عنصر (element) ينبغي عرضه. فبدلًا من كتابة قائمة طويلة من كتل (block) `{#if ...}`...
 
 ```svelte
 /// file: App.svelte
@@ -13,7 +13,7 @@ Sometimes you don't know in advance which element needs to be rendered. Rather t
 {/if}
 ```
 
-...we can use `<svelte:element>`:
+...يمكننا استخدام `<svelte:element>`:
 
 ```svelte
 /// file: App.svelte
@@ -22,4 +22,4 @@ Sometimes you don't know in advance which element needs to be rendered. Rather t
 </svelte:element>+++
 ```
 
-The `this` value can be any string, or a falsy value — if it's falsy, no element is rendered.
+يمكن أن تكون قيمة `this` أي سلسلة نصية (string)، أو قيمة falsy، وفي هذه الحالة الأخيرة لا يُعرض أي عنصر.

@@ -1,14 +1,14 @@
 ---
-title: Snippets and render tags
+title: "الـ snippets والوسم render"
 ---
 
-Snippets allow you to reuse content within a component, without extracting it out into a separate file.
+تتيح لك الـ snippets إعادة استخدام المحتوى داخل الـ component دون استخراجه إلى ملف مستقل.
 
-In this exercise, we're creating a table of the [three wise monkeys](https://en.wikipedia.org/wiki/Three_wise_monkeys), along with their unicode escape sequences and HTML entities. So far, we have but a single monkey.
+في هذا التمرين ننشئ جدولًا لـ [القرود الثلاثة الحكيمة](https://en.wikipedia.org/wiki/Three_wise_monkeys)، مع تسلسلات الهروب (escape sequence) في unicode وكيانات (entity) HTML الخاصة بها. وحتى الآن ليس لدينا إلا قرد واحد.
 
-We could duplicate the markup, of course. Or we could create an array of `{ emoji, description }` objects and pass it into an `{#each ...}` block. But a neater solution is to encapsulate the markup in a reusable block.
+كان بإمكاننا تكرار الـ markup بالطبع. أو إنشاء مصفوفة (array) من الكائنات `{ emoji, description }` وتمريرها إلى كتلة (block) `{#each ...}`. لكن الحل الأرتب هو تغليف الـ markup في كتلة قابلة لإعادة الاستخدام.
 
-Begin by _declaring a snippet_:
+ابدأ بـ _التصريح عن snippet_:
 
 ```svelte
 /// file: App.svelte
@@ -22,7 +22,7 @@ Begin by _declaring a snippet_:
 +++{/snippet}+++
 ```
 
-The monkey is no longer visible until we _render_ it. Let's do that:
+لم يعد القرد ظاهرًا إلى أن نعمل _render_ له. فلنفعل ذلك:
 
 ```svelte
 /// file: App.svelte
@@ -33,7 +33,7 @@ The monkey is no longer visible until we _render_ it. Let's do that:
 </tbody>
 ```
 
-Before we can use the snippet for the rest of our monkeys, we need to pass data into the snippet. Snippets can have zero or more parameters:
+قبل أن نتمكن من استخدام الـ snippet لبقية القرود، علينا تمرير بيانات إليه. يمكن أن يكون للـ snippet أي عدد من المعاملات (parameter)، أو ألا يكون له أي معامل:
 
 ```svelte
 /// file: App.svelte
@@ -44,15 +44,15 @@ Before we can use the snippet for the rest of our monkeys, we need to pass data 
 </tbody>
 ```
 
-> [!NOTE] You can also use destructured parameters, if you like.
+> [!NOTE] يمكنك أيضًا استخدام معاملات مفكَّكة (destructured) إن أردت.
 
-Add the rest of the monkeys:
+أضف بقية القرود:
 
 - `'🙈', 'see no evil'`
 - `'🙉', 'hear no evil'`
 - `'🙊', 'speak no evil'`
 
-Finally, delete the `<script>` block we no longer need it:
+وأخيرًا، احذف الكتلة `<script>` فلم نعد بحاجة إليها:
 
 ```svelte
 /// file: App.svelte
@@ -62,4 +62,4 @@ Finally, delete the `<script>` block we no longer need it:
 </script>---
 ```
 
-> [!NOTE] Snippets can be declared anywhere in your component, but, like functions, are only visible to render tags in the same 'scope' or a child scope.
+> [!NOTE] يمكن التصريح عن الـ snippets في أي مكان داخل الـ component، لكنها، مثل الدوال (function)، لا تكون مرئية إلا للوسوم render في النطاق (scope) نفسه أو في نطاق ابن.

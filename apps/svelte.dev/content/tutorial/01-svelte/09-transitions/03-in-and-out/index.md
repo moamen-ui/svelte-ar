@@ -1,15 +1,15 @@
 ---
-title: In and out
+title: "in وout"
 ---
 
-Instead of the `transition` directive, an element can have an `in` or an `out` directive, or both together. Import `fade` alongside `fly`...
+بدلًا من التوجيه (directive) `transition`، يمكن أن يكون للعنصر (element) التوجيه `in` أو `out` أو كلاهما معًا. استورد `fade` إلى جانب `fly`...
 
 ```js
 /// file: App.svelte
 import { +++fade+++, fly } from 'svelte/transition';
 ```
 
-...then replace the `transition` directive with separate `in` and `out` directives:
+...ثم استبدل التوجيه `transition` بتوجيهين منفصلين هما `in` و`out`:
 
 ```svelte
 /// file: App.svelte
@@ -18,4 +18,4 @@ import { +++fade+++, fly } from 'svelte/transition';
 </p>
 ```
 
-In this case, the transitions are _not_ reversed.
+في هذه الحالة _لا_ تنعكس الـ transitions.

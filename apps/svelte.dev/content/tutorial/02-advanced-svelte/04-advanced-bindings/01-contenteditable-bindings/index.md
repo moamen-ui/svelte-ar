@@ -1,8 +1,8 @@
 ---
-title: Contenteditable bindings
+title: "الـ bindings مع contenteditable"
 ---
 
-Elements with a `contenteditable` attribute support `textContent` and `innerHTML` bindings:
+تدعم العناصر (element) التي لها السمة (attribute) `contenteditable` الـ bindings `textContent` و`innerHTML`:
 
 ```svelte
 /// file: App.svelte

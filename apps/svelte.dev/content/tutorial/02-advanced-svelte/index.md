@@ -1,6 +1,6 @@
 ---
-title: Advanced Svelte
-label: Part 2
+title: "Svelte المتقدم"
+label: "الجزء الثاني"
 scope: { 'prefix': '/src/lib/', 'name': 'src' }
 focus: /src/lib/App.svelte
 ---

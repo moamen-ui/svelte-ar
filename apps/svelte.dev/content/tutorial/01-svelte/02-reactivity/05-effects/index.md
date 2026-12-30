@@ -1,15 +1,15 @@
 ---
-title: Effects
+title: "الـ effects"
 tags: rune-effect
 ---
 
-So far we've talked about reactivity in terms of state. But that's only half of the equation — state is only reactive if something is _reacting_ to it, otherwise it's just a sparkling variable.
+حتى الآن تحدثنا عن الـ reactivity من ناحية الحالة (state). لكن هذا نصف المعادلة فقط، فالحالة لا تكون تفاعلية (reactive) إلا إذا كان هناك شيء _يتفاعل_ معها، وإلا فهي مجرد متغير (variable) متلألئ.
 
-The thing that reacts is called an _effect_. You've already encountered effects — the ones that Svelte creates on your behalf to update the DOM in response to state changes — but you can also create your own with the `$effect` rune.
+الشيء الذي يتفاعل يُسمّى _effect_. وقد صادفت effects من قبل، وهي التي ينشئها Svelte نيابةً عنك لتحديث الـ DOM استجابةً لتغيّرات الحالة، لكن يمكنك أيضًا إنشاء effects خاصة بك بالـ rune المسمّى `$effect`.
 
-> [!NOTE] Most of the time, you shouldn't. `$effect` is best thought of as an escape hatch, rather than something to use frequently. If you can put your side effects in an [event handler](dom-events), for example, that's almost always preferable.
+> [!NOTE] في معظم الأحيان لا ينبغي لك ذلك. فالأفضل أن تنظر إلى `$effect` بوصفه مخرج طوارئ (escape hatch) لا شيئًا يُستخدم كثيرًا. وإذا استطعت وضع الـ side effects في [معالج الحدث](dom-events) (event handler)، مثلًا، فهذا أفضل في الغالب الأعم.
 
-Let's say we want to use `setInterval` to keep track of how long the component has been mounted. Create the effect:
+لنفترض أننا نريد استخدام `setInterval` لتتبّع المدة التي مضت منذ عمل Svelte mount للـ component. أنشئ الـ effect:
 
 ```svelte
 /// file: App.svelte
@@ -25,9 +25,9 @@ Let's say we want to use `setInterval` to keep track of how long the component h
 </script>
 ```
 
-Click the 'speed up' button a few times and notice that `elapsed` ticks up faster, because we're calling `setInterval` each time `interval` gets smaller.
+اضغط الزر 'speed up' بضع مرات ولاحظ أن `elapsed` يزداد أسرع، لأننا نستدعي `setInterval` في كل مرة يصغر فيها `interval`.
 
-If we then click the 'slow down' button... well, it doesn't work. That's because we're not clearing out the old intervals when the effect updates. We can fix that by returning a cleanup function:
+فإذا ضغطنا بعد ذلك الزر 'slow down'... حسنًا، لا يعمل. ذلك لأننا لا نمسح الفواصل الزمنية القديمة حين يعمل الـ effect من جديد. ويمكننا إصلاح ذلك بإرجاع دالة تنظيف (cleanup function):
 
 ```js
 /// file: App.svelte
@@ -42,8 +42,8 @@ $effect(() => {
 });
 ```
 
-The cleanup function is called immediately before the effect function re-runs when `interval` changes, and also when the component is destroyed.
+تُستدعى دالة التنظيف قبيل أن تعمل دالة الـ effect من جديد عندما يتغير `interval`، وكذلك عندما يعمل Svelte destroy للـ component.
 
-If the effect function doesn't read any state when it runs, it will only run once, when the component mounts.
+وإذا لم تقرأ دالة الـ effect أي حالة عند تشغيلها، فلن تعمل إلا مرة واحدة، عندما يعمل Svelte mount للـ component.
 
-> [!NOTE] Effects do not run during server-side rendering.
+> [!NOTE] لا تعمل الـ effects أثناء الـ server-side rendering.

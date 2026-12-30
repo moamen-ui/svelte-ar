@@ -2,9 +2,9 @@
 title: <svelte:body>
 ---
 
-Similar to `<svelte:window>` and `<svelte:document>`, the `<svelte:body>` element allows you to listen for events that fire on `document.body`. This is useful with the `mouseenter` and `mouseleave` events, which don't fire on `window`.
+على غرار `<svelte:window>` و`<svelte:document>`، يتيح لك العنصر (element) `<svelte:body>` الاستماع إلى الأحداث (event) التي تُطلَق على `document.body`. ويفيد هذا مع الحدثين `mouseenter` و`mouseleave` اللذين لا يُطلَقان على `window`.
 
-Add `onmouseenter` and `onmouseleave` handlers to the `<svelte:body>` tag...
+أضف معالجي `onmouseenter` و`onmouseleave` إلى الوسم (tag) `<svelte:body>`...
 
 ```svelte
 /// file: App.svelte
@@ -14,4 +14,4 @@ Add `onmouseenter` and `onmouseleave` handlers to the `<svelte:body>` tag...
 />
 ```
 
-...and hover over the `<body>`.
+...ثم مرّر المؤشر فوق `<body>`.

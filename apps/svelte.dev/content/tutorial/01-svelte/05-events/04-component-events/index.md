@@ -1,8 +1,8 @@
 ---
-title: Component events
+title: "أحداث الـ component"
 ---
 
-You can pass event handlers to components like any other prop. In `Stepper.svelte`, add `increment` and `decrement` props...
+يمكنك تمرير معالجات الأحداث (event handler) إلى الـ components مثل أي prop آخر. في `Stepper.svelte` أضف الـ props المسمّاة `increment` و`decrement`...
 
 ```svelte
 /// file: Stepper.svelte
@@ -11,7 +11,7 @@ You can pass event handlers to components like any other prop. In `Stepper.svelt
 </script>
 ```
 
-...and wire them up:
+...ثم اربطها:
 
 ```svelte
 /// file: Stepper.svelte
@@ -19,7 +19,7 @@ You can pass event handlers to components like any other prop. In `Stepper.svelt
 <button +++onclick={increment}+++>+1</button>
 ```
 
-In `App.svelte`, define the handlers:
+في `App.svelte` عرّف المعالجات:
 
 ```svelte
 /// file: App.svelte

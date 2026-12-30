@@ -1,17 +1,17 @@
 ---
-title: HTML tags
+title: "وسوم HTML"
 tags: template-html
 ---
 
-Ordinarily, strings are inserted as plain text, meaning that characters like `<` and `>` have no special meaning.
+عادةً تُدرج السلاسل النصية (string) بوصفها نصًا عاديًا، أي أن محارف مثل `<` و`>` ليس لها معنى خاص.
 
-But sometimes you need to render HTML directly into a component. For example, the words you're reading right now exist in a markdown file that gets included on this page as a blob of HTML.
+لكنك تحتاج أحيانًا إلى عرض HTML مباشرةً داخل component. فالكلمات التي تقرؤها الآن، مثلًا، موجودة في ملف markdown يُضمَّن في هذه الصفحة في صورة قطعة HTML واحدة.
 
-In Svelte, you do this with the special `{@html ...}` tag:
+في Svelte، تفعل ذلك بالوسم الخاص `{@html ...}`:
 
 ```svelte
 /// file: App.svelte
 <p>{+++@html+++ string}</p>
 ```
 
-> [!NOTE] Important: Svelte doesn't perform any sanitization of the expression inside `{@html ...}` before it gets inserted into the DOM. This isn't an issue if the content is something you trust like an article you wrote yourself. However if it's some untrusted user content, e.g. a comment on an article, then it's critical that you manually escape it, otherwise you risk exposing your users to <a href="https://owasp.org/www-community/attacks/xss/" target="_blank">Cross-Site Scripting</a> (XSS) attacks.
+> [!NOTE] مهم: لا يجري Svelte أي تنقية (sanitization) للتعبير (expression) داخل `{@html ...}` قبل إدراجه في الـ DOM. وهذا ليس مشكلة إذا كان المحتوى موثوقًا، كمقال كتبته بنفسك. أما إذا كان محتوى مستخدم غير موثوق، كتعليق على مقال، فمن الضروري أن تعمل escape له يدويًا، وإلا عرّضت مستخدميك لهجمات <a href="https://owasp.org/www-community/attacks/xss/" target="_blank">Cross-Site Scripting</a> (XSS).

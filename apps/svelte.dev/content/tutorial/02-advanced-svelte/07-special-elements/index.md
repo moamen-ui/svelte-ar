@@ -1,5 +1,5 @@
 ---
-title: Special elements
+title: "العناصر الخاصة"
 scope: { 'prefix': '/src/lib/', 'name': 'src' }
 focus: /src/lib/App.svelte
 ---

@@ -1,8 +1,8 @@
 ---
-title: Exports
+title: "الـ exports"
 ---
 
-Anything exported from a `module` script block becomes an export from the module itself. Let's export a `pauseAll` function:
+كل ما يُصدَّر من كتلة (block) script من النوع `module` يصبح export من الـ module نفسه. لنصدّر دالة (function) باسم `pauseAll`:
 
 ```svelte
 /// file: AudioPlayer.svelte
@@ -15,7 +15,7 @@ Anything exported from a `module` script block becomes an export from the module
 </script>
 ```
 
-We can now import `pauseAll` in `App.svelte`...
+يمكننا الآن استيراد الدالة `pauseAll` في `App.svelte`...
 
 ```svelte
 /// file: App.svelte
@@ -25,7 +25,7 @@ We can now import `pauseAll` in `App.svelte`...
 </script>
 ```
 
-...and use it in an event handler:
+...واستخدامها في معالج حدث (event handler):
 
 ```svelte
 /// file: App.svelte
@@ -40,4 +40,4 @@ We can now import `pauseAll` in `App.svelte`...
 </div>
 ```
 
-> [!NOTE] You can't have a default export, because the component _is_ the default export.
+> [!NOTE] لا يمكن أن يكون لديك default export، لأن الـ component _هو_ الـ default export.

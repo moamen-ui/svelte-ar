@@ -1,8 +1,8 @@
 ---
-title: DOM events
+title: "أحداث الـ DOM"
 ---
 
-As we've briefly seen already, you can listen to any DOM event on an element (such as click or [pointermove](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event)) with an `on<name>` function:
+كما رأينا باختصار من قبل، يمكنك الاستماع إلى أي حدث (event) من أحداث الـ DOM على عنصر (element) ما (مثل click أو [pointermove](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event)) باستخدام دالة (function) على الصورة `on<name>`:
 
 ```svelte
 /// file: App.svelte
@@ -11,7 +11,7 @@ As we've briefly seen already, you can listen to any DOM event on an element (su
 </div>
 ```
 
-Like with any other property where the name matches the value, we can use the short form:
+كما هو الحال مع أي خاصية (property) يتطابق اسمها مع قيمتها، يمكننا استخدام الصيغة المختصرة (shorthand):
 
 ```svelte
 /// file: App.svelte

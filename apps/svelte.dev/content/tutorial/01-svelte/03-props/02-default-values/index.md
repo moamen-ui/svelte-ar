@@ -1,8 +1,8 @@
 ---
-title: Default values
+title: "القيم الافتراضية"
 ---
 
-We can easily specify default values for props in `Nested.svelte`:
+يمكننا بسهولة تحديد قيم افتراضية للـ props في `Nested.svelte`:
 
 ```svelte
 /// file: Nested.svelte
@@ -11,7 +11,7 @@ We can easily specify default values for props in `Nested.svelte`:
 </script>
 ```
 
-If we now add a second component _without_ an `answer` prop, it will fall back to the default:
+فإذا أضفنا الآن component ثانيًا _دون_ الـ prop `answer`، فسيعود إلى القيمة الافتراضية:
 
 ```svelte
 /// file: App.svelte

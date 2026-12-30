@@ -1,8 +1,8 @@
 ---
-title: Custom JS transitions
+title: "الـ transitions المخصصة بالـ JS"
 ---
 
-While you should generally use CSS for transitions as much as possible, there are some effects that can't be achieved without JavaScript, such as a typewriter effect:
+مع أن الأصل أن تستخدم CSS للـ transitions قدر الإمكان، فهناك بعض التأثيرات التي لا يمكن تحقيقها دون JavaScript، مثل تأثير الآلة الكاتبة:
 
 ```js
 /// file: App.svelte

@@ -1,20 +1,20 @@
 ---
-title: The attach tag
+title: "الوسم attach"
 tags: attachments
 ---
 
-Attachments are essentially element-level lifecycle functions. They're useful for things like:
+الـ attachments هي في جوهرها دوال (function) من نوع lifecycle تعمل على مستوى العنصر (element). وهي مفيدة في أمور مثل:
 
-- interfacing with third-party libraries
-- lazy-loaded images
-- tooltips
-- adding custom event handlers
+- التعامل مع مكتبات الجهات الخارجية
+- الصور المحمّلة تحميلًا كسولًا (lazy)
+- تلميحات الأدوات (tooltip)
+- إضافة معالجات أحداث (event handler) مخصصة
 
-In this app, you can scribble on the `<canvas>`, and change colours and brush size via the menu. But if you open the menu and cycle through the options with the Tab key, you'll soon find that the focus isn't _trapped_ inside the modal.
+في هذا التطبيق يمكنك الرسم على `<canvas>`، وتغيير الألوان وحجم الفرشاة من القائمة. لكن إن فتحت القائمة وتنقلت بين خياراتها بمفتاح Tab فسترى سريعًا أن التركيز (focus) لا يبقى _محصورًا_ داخل النافذة.
 
-> [!NOTE] Safari only focuses text fields and pop-up menus with the Tab key by default. To follow this exercise in Safari, use Option + Tab or enable Tab to highlight in Safari's advanced settings.
+> [!NOTE] لا يركّز Safari افتراضيًا بمفتاح Tab إلا على حقول النص والقوائم المنبثقة. ولمتابعة هذا التمرين في Safari استخدم Option + Tab، أو فعّل «Tab to highlight» في الإعدادات المتقدمة لـ Safari.
 
-We can fix that with an attachment. Import `trapFocus` from `attachments.svelte.js`...
+يمكننا إصلاح ذلك بـ attachment. استورد `trapFocus` من `attachments.svelte.js`...
 
 ```svelte
 /// file: App.svelte
@@ -30,16 +30,16 @@ We can fix that with an attachment. Import `trapFocus` from `attachments.svelte.
 </script>
 ```
 
-...then add it to the menu with the `{@attach}` tag:
+...ثم أضفه إلى القائمة بالوسم `{@attach}`:
 
 ```svelte
 /// file: App.svelte
 <div class="menu" +++{@attach trapFocus}+++>
 ```
 
-Let's take a look at the `trapFocus` function in `attachments.svelte.js`. An attachment function is called with a `node` — the `<div class="menu">` in our case — when the node is mounted to the DOM. Attachments run inside an [effect](effects), so they re-run whenever any state read inside the function changes.
+لنلقِ نظرة على الدالة `trapFocus` في `attachments.svelte.js`. تُستدعى دالة الـ attachment مع `node` — وهو `<div class="menu">` في حالتنا — عند الـ mount للـ node في الـ DOM. وتعمل الـ attachments داخل [effect](effects)، فتعمل من جديد كلما تغيّرت أي حالة (state) تُقرأ داخل الدالة.
 
-First, we need to add an event listener that intercepts Tab key presses:
+أولًا، نحتاج إلى إضافة مستمع حدث (event listener) يعترض ضغطات مفتاح Tab:
 
 ```js
 /// file: attachments.svelte.js
@@ -47,9 +47,9 @@ focusable()[0]?.focus();
 +++const off = on(node, 'keydown', handleKeydown);+++
 ```
 
-> [!NOTE] [`on`](/docs/svelte/svelte-events#on) is a wrapper around `addEventListener` that uses <a href="/docs/svelte/basic-markup#Events-Event-delegation">event delegation</a>. It returns a function that removes the handler.
+> [!NOTE] الدالة [`on`](/docs/svelte/svelte-events#on) هي wrapper حول `addEventListener` تستخدم <a href="/docs/svelte/basic-markup#Events-Event-delegation">تفويض الأحداث (event delegation)</a>. وهي تُرجع دالة تزيل المعالج.
 
-Second, we need to do some cleanup when the node is unmounted — removing the event listener, and restoring focus to where it was before the element mounted. As with effects, an attachment can return a teardown function, which runs immediately before the attachment re-runs or after the element is removed from the DOM:
+ثانيًا، نحتاج إلى بعض التنظيف عند إزالة الـ node — بإزالة مستمع الحدث وإعادة التركيز إلى حيث كان قبل ظهور العنصر. وكما هو الحال مع الـ effects، يمكن للـ attachment أن يُرجع دالة teardown تعمل مباشرةً قبل أن يعمل الـ attachment من جديد أو بعد إزالة العنصر من الـ DOM:
 
 ```js
 /// file: attachments.svelte.js
@@ -62,4 +62,4 @@ const off = on(node, 'keydown', handleKeydown);
 };+++
 ```
 
-Now, when you open the menu, you can cycle through the options with the Tab key.
+الآن، عندما تفتح القائمة يمكنك التنقل بين خياراتها بمفتاح Tab.

@@ -1,8 +1,8 @@
 ---
-title: Inline handlers
+title: "المعالجات المضمّنة"
 ---
 
-You can also declare event handlers inline:
+يمكنك أيضًا التصريح عن معالجات الأحداث (event handler) بصورة مضمّنة (inline):
 
 ```svelte
 /// file: App.svelte

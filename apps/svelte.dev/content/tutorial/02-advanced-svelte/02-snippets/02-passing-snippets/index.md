@@ -1,12 +1,12 @@
 ---
-title: Passing snippets to components
+title: "تمرير الـ snippets إلى الـ components"
 ---
 
-Since snippets — like functions — are just values, they can be passed to components as props.
+بما أن الـ snippets — مثل الدوال (function) — مجرد قيم، فيمكن تمريرها إلى الـ components بوصفها props.
 
-Take this `<FilteredList>` component. Its job is to filter the `data` that gets passed into it, but it has no opinions about how that data should be rendered — that's the responsibility of the parent component.
+خذ الـ component المسمّى `<FilteredList>`. وظيفته ترشيح `data` التي تُمرَّر إليه، لكن لا رأي له في كيفية عرض تلك البيانات — فتلك مسؤولية الـ component الأب.
 
-We've already got some snippets defined. Begin by passing them into the `<FilteredList>`:
+لدينا بالفعل بعض الـ snippets المعرَّفة. ابدأ بتمريرها إلى `<FilteredList>`:
 
 ```svelte
 /// file: App.svelte
@@ -18,7 +18,7 @@ We've already got some snippets defined. Begin by passing them into the `<Filter
 ></FilteredList>
 ```
 
-Then, on the other side, declare `header` and `row` as props:
+ثم، في الجهة الأخرى، صرّح عن `header` و`row` بوصفهما props:
 
 ```svelte
 /// file: FilteredList.svelte
@@ -29,7 +29,7 @@ Then, on the other side, declare `header` and `row` as props:
 </script>
 ```
 
-Finally, replace the placeholder content with render tags:
+وأخيرًا، استبدل المحتوى النائب (placeholder) بوسوم render:
 
 ```svelte
 /// file: FilteredList.svelte
@@ -44,4 +44,4 @@ Finally, replace the placeholder content with render tags:
 </div>
 ```
 
-Never again will you have to memorize the hex code for `MistyRose` or `PeachPuff`.
+لن تضطر بعد الآن إلى حفظ الرمز السداسي (hex) للون `MistyRose` أو `PeachPuff`.

@@ -1,8 +1,8 @@
 ---
-title: Implicit snippet props
+title: "الـ snippets كـ props ضمنية"
 ---
 
-As an authoring convenience, snippets declared directly inside components become props _on_ those components. Take the `header` and `row` snippets and move them inside `<FilteredList>`:
+تسهيلًا للكتابة، تصبح الـ snippets المصرَّح عنها مباشرةً داخل الـ components props _على_ تلك الـ components. خذ الـ snippets المسمّاة `header` و`row` وانقلها إلى داخل `<FilteredList>`:
 
 ```svelte
 /// file: App.svelte
@@ -22,7 +22,7 @@ As an authoring convenience, snippets declared directly inside components become
 ---{#snippet row(d)}...{/snippet}---
 ```
 
-We can now remove them from the explicit props:
+يمكننا الآن حذفها من الـ props الصريحة:
 
 ```svelte
 /// file: App.svelte
@@ -33,7 +33,7 @@ We can now remove them from the explicit props:
 </FilteredList>
 ```
 
-Any content inside a component that is _not_ part of a declared snippet becomes a special `children` snippet. Since `header` has no parameters, we can turn it into `children` by removing the block tags...
+أي محتوى داخل الـ component وليس جزءًا من snippet مصرَّح عنه يصبح snippet خاصًا اسمه `children`. وبما أن `header` بلا معاملات (parameter)، يمكننا تحويله إلى `children` بإزالة وسوم الكتلة (block)...
 
 ```svelte
 /// file: App.svelte
@@ -48,7 +48,7 @@ Any content inside a component that is _not_ part of a declared snippet becomes 
 ---{/snippet}---
 ```
 
-...and renaming the `header` prop to `children` on the other side:
+...وإعادة تسمية الـ prop المسمّى `header` إلى `children` في الجهة الأخرى:
 
 ```svelte
 /// file: FilteredList.svelte

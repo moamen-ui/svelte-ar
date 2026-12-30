@@ -1,8 +1,8 @@
 ---
-title: Custom CSS transitions
+title: "الـ transitions المخصصة بالـ CSS"
 ---
 
-The `svelte/transition` module has a handful of built-in transitions, but it's very easy to create your own. By way of example, this is the source of the `fade` transition:
+يضم الـ module المسمّى `svelte/transition` حفنة من الـ transitions المدمجة، لكن من السهل جدًا إنشاء transition خاص بك. وعلى سبيل المثال، هذا هو مصدر الـ transition المسمّى `fade`:
 
 ```js
 function fade(node, { delay = 0, duration = 400 }) {
@@ -16,19 +16,19 @@ function fade(node, { delay = 0, duration = 400 }) {
 }
 ```
 
-The function takes two arguments — the node to which the transition is applied, and any parameters that were passed in — and returns a transition object which can have the following properties:
+تأخذ الدالة (function) وسيطين (argument) — الـ node الذي يُطبَّق عليه الـ transition، وأي معاملات مُرِّرت إليه — وتُرجع كائن (object) transition يمكن أن تكون له الخصائص (property) التالية:
 
-- `delay` — milliseconds before the transition begins
-- `duration` — length of the transition in milliseconds
-- `easing` — a `p => t` easing function (see the chapter on [tweening](/tutorial/svelte/tweens))
-- `css` — a `(t, u) => css` function, where `u === 1 - t`
-- `tick` — a `(t, u) => {...}` function that has some effect on the node
+- `delay` — عدد المللي ثانية قبل أن يبدأ الـ transition
+- `duration` — مدة الـ transition بالمللي ثانية
+- `easing` — دالة easing على الصورة `p => t` (انظر الفصل عن الـ [tween](/tutorial/svelte/tweens))
+- `css` — دالة على الصورة `(t, u) => css` حيث `u === 1 - t`
+- `tick` — دالة على الصورة `(t, u) => {...}` لها تأثير ما في الـ node
 
-The `t` value is `0` at the beginning of an intro or the end of an outro, and `1` at the end of an intro or beginning of an outro.
+تكون قيمة `t` هي `0` عند بداية الـ intro أو نهاية الـ outro، و`1` عند نهاية الـ intro أو بداية الـ outro.
 
-Most of the time you should return the `css` property and _not_ the `tick` property, as CSS animations run off the main thread to prevent jank where possible. Svelte 'simulates' the transition and constructs a CSS animation, then lets it run.
+في أغلب الأحيان ينبغي أن تُرجع الخاصية `css` و_ألّا_ تُرجع الخاصية `tick`، لأن الـ CSS animations تعمل خارج الخيط الرئيسي (main thread) تفاديًا للتقطّع (jank) قدر الإمكان. ويعمل Svelte على «محاكاة» الـ transition وبناء CSS animation، ثم يتركه يعمل.
 
-For example, the `fade` transition generates a CSS animation somewhat like this:
+فمثلًا، يولّد الـ transition المسمّى `fade` الـ CSS animation التالي، وهو يشبه هذا:
 
 <!-- prettier-ignore-start -->
 ```css
@@ -40,7 +40,7 @@ For example, the `fade` transition generates a CSS animation somewhat like this:
 ```
 <!-- prettier-ignore-end -->
 
-We can get a lot more creative though. Let's make something truly gratuitous:
+ويمكننا أن نكون أكثر إبداعًا من ذلك بكثير. فلنصنع شيئًا مُسرفًا حقًا:
 
 ```svelte
 /// file: App.svelte
@@ -69,4 +69,4 @@ We can get a lot more creative though. Let's make something truly gratuitous:
 </script>
 ```
 
-Remember: with great power comes great responsibility.
+تذكّر: مع القوة الكبيرة تأتي المسؤولية الكبيرة.

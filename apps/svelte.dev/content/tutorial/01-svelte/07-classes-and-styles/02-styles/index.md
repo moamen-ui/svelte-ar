@@ -1,9 +1,9 @@
 ---
-title: The style directive
+title: "التوجيه style"
 tags: template-style
 ---
 
-As with `class`, you can write your inline `style` attributes literally, because Svelte is really just HTML with fancy bits:
+كما هو الحال مع `class`، يمكنك كتابة السمات (attribute) `style` المضمّنة كما هي، لأن Svelte في حقيقته HTML مع بعض الإضافات الأنيقة:
 
 ```svelte
 /// file: App.svelte
@@ -14,7 +14,7 @@ As with `class`, you can write your inline `style` attributes literally, because
 >
 ```
 
-When you have a lot of styles, it can start to look a bit wacky. We can tidy things up by using the `style:` directive:
+وحين تكثر الأنماط قد يبدو الأمر فوضويًا بعض الشيء. ويمكننا ترتيبه باستخدام التوجيه (directive) `style:`:
 
 ```svelte
 /// file: App.svelte

@@ -1,8 +1,8 @@
 ---
-title: Else-if blocks
+title: "كتل else if"
 ---
 
-Multiple conditions can be 'chained' together with `else if`:
+يمكن 'ربط' عدة شروط معًا بـ `else if`:
 
 ```svelte
 /// file: App.svelte

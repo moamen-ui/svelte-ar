@@ -1,10 +1,10 @@
 ---
-title: Getters and setters
+title: "الـ getters والـ setters"
 ---
 
-Classes are particularly useful when you need to validate data. In the case of this `Box` class, it shouldn't be possible to keep embiggening past the maximum allowed by the sliders, but that's exactly what happens.
+تفيد الأصناف (class) خصوصًا حين تحتاج إلى التحقق من البيانات. ففي حالة الصنف `Box` هذا، ينبغي ألّا يكون ممكنًا الاستمرار في «embiggen» بعد الحد الأقصى الذي تسمح به المنزلقات، لكن هذا بالضبط ما يحدث.
 
-We can fix that by replacing `width` and `height` with _getters_ and _setters_, otherwise known as _accessors_. First, convert them to [private properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties):
+يمكننا إصلاح ذلك باستبدال `width` و`height` بـ _getters_ و_setters_، وتُعرف أيضًا بـ _accessors_. أولًا، حوّلهما إلى [خصائص خاصة (private)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties):
 
 ```js
 /// file: App.svelte
@@ -22,7 +22,7 @@ class Box {
 }
 ```
 
-Then, create some getters and setters:
+ثم أنشئ بعض الـ getters والـ setters:
 
 ```js
 /// file: App.svelte
@@ -52,7 +52,7 @@ class Box {
 }
 ```
 
-Finally, add the validation to the setters:
+وأخيرًا، أضف التحقّق (validation) إلى الـ setters:
 
 ```js
 /// file: App.svelte
@@ -65,4 +65,4 @@ set height(value) {
 }
 ```
 
-It's now impossible to increase the box size past safe limits, whether through the `bind:value` on the range inputs, or the `embiggen` method, no matter how hard you press the button.
+صار من المستحيل الآن زيادة حجم الصندوق فوق الحدود الآمنة، سواء عبر `bind:value` على حقول range، أو عبر الدالة `embiggen`، مهما ضغطت الزر بقوة.

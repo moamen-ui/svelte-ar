@@ -1,10 +1,10 @@
 ---
-title: Springs
+title: "الـ springs"
 ---
 
-The `Spring` class is an alternative to `Tween` that often works better for values that are frequently changing.
+الصنف `Spring` بديل عن `Tween` غالبًا ما يعمل بصورة أفضل مع القيم التي تتغير باستمرار.
 
-In this example we have a circle that follows the mouse, and two values — the circle's coordinates, and its size. Let's convert them to springs:
+في هذا المثال لدينا دائرة تتبع الفأرة، وقيمتان — إحداثيات الدائرة وحجمها. فلنحوّلهما إلى springs:
 
 ```svelte
 /// file: App.svelte
@@ -16,7 +16,7 @@ In this example we have a circle that follows the mouse, and two values — the 
 </script>
 ```
 
-As with `Tween`, springs have a writable `target` property and a readonly `current` property. Update the event handlers...
+كما هو الحال مع `Tween`، للـ springs خاصية (property) `target` قابلة للكتابة وخاصية `current` للقراءة فقط. حدّث معالجات الأحداث (event)...
 
 ```svelte
 <svg
@@ -29,7 +29,7 @@ As with `Tween`, springs have a writable `target` property and a readonly `curre
 >
 ```
 
-...and the `<circle>` attributes:
+...وسمات (attribute) `<circle>`:
 
 ```svelte
 <circle
@@ -39,7 +39,7 @@ As with `Tween`, springs have a writable `target` property and a readonly `curre
 ></circle>
 ```
 
-Both springs have default `stiffness` and `damping` values, which control the spring's, well... springiness. We can specify our own initial values:
+لكلا الـ springs قيمتان افتراضيتان هما `stiffness` و`damping`، وهما تتحكمان في مرونة الـ spring... أو لنقل «نطّاطيته». ويمكننا تحديد قيمنا الأولية:
 
 ```js
 /// file: App.svelte
@@ -49,4 +49,4 @@ let coords = new Spring({ x: 50, y: 50 }, +++{
 }+++);
 ```
 
-Waggle your mouse around, and try dragging the sliders to get a feel for how they affect the spring's behaviour. Notice that you can adjust the values while the spring is still in motion.
+حرّك الفأرة يمينًا ويسارًا، وجرّب سحب المنزلقات لتتعرف على أثرها في سلوك الـ spring. ولاحظ أنه يمكنك تعديل القيم والـ spring ما زال يتحرك.

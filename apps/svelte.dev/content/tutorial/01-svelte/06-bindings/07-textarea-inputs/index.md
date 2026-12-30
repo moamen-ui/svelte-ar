@@ -1,19 +1,19 @@
 ---
-title: Textarea inputs
+title: "حقول textarea"
 ---
 
-The `<textarea>` element behaves similarly to a text input in Svelte — use `bind:value`:
+يتصرف العنصر (element) `<textarea>` في Svelte مثل حقل النص: استخدم `bind:value`:
 
 ```svelte
 /// file: App.svelte
 <textarea +++bind:value=+++{value}></textarea>
 ```
 
-In cases like these, where the names match, we can also use a shorthand form:
+وفي حالات كهذه، حيث يتطابق الاسمان، يمكننا أيضًا استخدام صيغة مختصرة (shorthand):
 
 ```svelte
 /// file: App.svelte
 <textarea +++bind:value+++></textarea>
 ```
 
-This applies to all bindings, not just `<textarea>` bindings.
+وينطبق ذلك على كل الـ bindings، لا على `<textarea>` وحده.

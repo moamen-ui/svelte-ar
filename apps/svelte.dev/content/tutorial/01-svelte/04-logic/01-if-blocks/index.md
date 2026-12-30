@@ -1,11 +1,11 @@
 ---
-title: If blocks
+title: "كتل if"
 tags: template-if
 ---
 
-HTML doesn't have a way of expressing _logic_, like conditionals and loops. Svelte does.
+ليس في HTML طريقة للتعبير عن _المنطق_، كالشروط والحلقات التكرارية. أما في Svelte فهناك.
 
-To conditionally render some markup, we wrap it in an `if` block. Let's add some text that appears when `count` is greater than `10`:
+لعرض markup بشرط معيّن، نلفّه في كتلة (block) `if`. فلنضف نصًا يظهر عندما تكون قيمة `count` أكبر من `10`:
 
 ```svelte
 /// file: App.svelte
@@ -19,4 +19,4 @@ To conditionally render some markup, we wrap it in an `if` block. Let's add some
 {/if}+++
 ```
 
-Try it — update the component, and click on the button a few times.
+جرّبه: حدّث الـ component، واضغط الزر بضع مرات.

@@ -1,10 +1,10 @@
 ---
-title: Media elements
+title: "عناصر الوسائط"
 ---
 
-You can bind to properties of `<audio>` and `<video>` elements, making it easy to (for example) build custom player UI, like `AudioPlayer.svelte`.
+يمكنك عمل bind لخصائص (property) العنصرين (element) `<audio>` و`<video>`، مما يسهّل بناء واجهة مستخدم مخصصة للمشغّل، مثل `AudioPlayer.svelte`.
 
-First, add the `<audio>` element along with its bindings (we'll use the shorthand form for `src`, `duration` and `paused`):
+أضف أولًا العنصر `<audio>` مع الـ bindings الخاصة به، وسنستخدم الصيغة المختصرة (shorthand) مع `src` و`duration` و`paused`:
 
 ```svelte
 /// file: AudioPlayer.svelte
@@ -22,7 +22,7 @@ First, add the `<audio>` element along with its bindings (we'll use the shorthan
 	></button>
 ```
 
-Next, add an event handler to the `<button>` that toggles `paused`:
+ثم أضف معالج حدث (event handler) إلى الزر `<button>` يبدّل قيمة `paused`:
 
 ```svelte
 /// file: AudioPlayer.svelte
@@ -33,7 +33,7 @@ Next, add an event handler to the `<button>` that toggles `paused`:
 ></button>
 ```
 
-Our audio player now has basic functionality. Let's add the ability to seek to a specific part of a track by dragging the slider. Inside the slider's `pointerdown` handler there's a `seek` function, where we can update `time`:
+صار لمشغّل الصوت الآن وظائفه الأساسية. لنضف إمكانية الانتقال إلى جزء معيّن من المقطع بسحب شريط التمرير. داخل معالج `pointerdown` الخاص بالشريط توجد دالة (function) باسم `seek`، وفيها نحدّث `time`:
 
 ```js
 /// file: AudioPlayer.svelte
@@ -48,7 +48,7 @@ function seek(e) {
 }
 ```
 
-When the track ends, be kind — rewind:
+وعندما ينتهي المقطع، فلنحسن صنيعًا ونعيده إلى بدايته:
 
 ```svelte
 /// file: AudioPlayer.svelte
@@ -63,22 +63,22 @@ When the track ends, be kind — rewind:
 ></audio>
 ```
 
-The complete set of bindings for `<audio>` and `<video>` is as follows — seven _readonly_ bindings...
+وهذه هي المجموعة الكاملة من الـ bindings الخاصة بـ `<audio>` و`<video>`: سبعة bindings _للقراءة فقط (readonly)_...
 
-- `duration` — the total duration, in seconds
-- `buffered` — an array of `{start, end}` objects
-- `seekable` — ditto
-- `played` — ditto
-- `seeking` — boolean
-- `ended` — boolean
-- `readyState` — number between (and including) 0 and 4
+- `duration` — المدة الكلية بالثواني
+- `buffered` — مصفوفة (array) من كائنات (object) على الشكل `{start, end}`
+- `seekable` — مثل السابق
+- `played` — مثل السابق
+- `seeking` — قيمة منطقية (boolean)
+- `ended` — قيمة منطقية
+- `readyState` — رقم بين 0 و4 (شاملًا الطرفين)
 
-...and five _two-way_ bindings:
+...وخمسة _two-way bindings_:
 
-- `currentTime` — the current position of the playhead, in seconds
-- `playbackRate` — speed up or slow down (`1` is 'normal')
-- `paused` — this one should be self-explanatory
-- `volume` — a value between 0 and 1
-- `muted` — a boolean value where true is muted
+- `currentTime` — الموضع الحالي لرأس التشغيل بالثواني
+- `playbackRate` — لتسريع التشغيل أو إبطائه (`1` هي السرعة «العادية»)
+- `paused` — وهذا لا يحتاج إلى شرح
+- `volume` — قيمة بين 0 و1
+- `muted` — قيمة منطقية تعني كتم الصوت حين تكون true
 
-Videos additionally have readonly `videoWidth` and `videoHeight` bindings.
+وللفيديو أيضًا الـ bindings `videoWidth` و`videoHeight`، وهما للقراءة فقط.

@@ -1,12 +1,12 @@
 ---
-title: Sharing code
+title: "مشاركة الشيفرة"
 ---
 
-In all the examples we've seen so far, the `<script>` block contains code that runs when each component instance is initialised. For the vast majority of components, that's all you'll ever need.
+في جميع الأمثلة التي رأيناها حتى الآن، تحتوي كتلة (block) `<script>` على شيفرة تعمل عند تهيئة كل نسخة (instance) من الـ component. وهذا كل ما ستحتاج إليه في الغالبية العظمى من الـ components.
 
-Very occasionally, you'll need to run some code outside of an individual component instance. For example: returning to our custom audio player from a [previous exercise](media-elements), you can play all four tracks simultaneously. It would be better if playing one stopped all the others.
+وفي حالات نادرة جدًا، ستحتاج إلى تشغيل شيفرة خارج أي نسخة بعينها من الـ component. مثال ذلك أن نعود إلى مشغّل الصوت المخصص من [تمرين سابق](media-elements)، حيث يمكنك تشغيل المقاطع الأربعة في الوقت نفسه. سيكون من الأفضل أن يؤدي تشغيل أحدها إلى إيقاف البقية.
 
-We can do that by declaring a `<script module>` block. Code contained inside it will run once, when the module first evaluates, rather than when a component is instantiated. Place this at the top of `AudioPlayer.svelte` (note that this is a _separate_ script tag):
+يمكننا فعل ذلك بالتصريح عن كتلة `<script module>`. تعمل الشيفرة الموجودة داخلها مرة واحدة، عند أول تقييم للـ module، لا عند إنشاء نسخة من الـ component. ضع هذه الكتلة في أعلى `AudioPlayer.svelte` (لاحظ أنها وسم script _منفصل_):
 
 ```svelte
 /// file: AudioPlayer.svelte
@@ -15,7 +15,7 @@ We can do that by declaring a `<script module>` block. Code contained inside it 
 </script>+++
 ```
 
-It's now possible for the components to 'talk' to each other without any state management:
+صار بإمكان الـ components الآن «التحدث» إلى بعضها دون أي إدارة للحالة (state):
 
 ```svelte
 /// file: AudioPlayer.svelte

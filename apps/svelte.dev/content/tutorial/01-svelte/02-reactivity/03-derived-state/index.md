@@ -1,9 +1,9 @@
 ---
-title: Derived state
+title: "الـ derived state"
 tags: rune-derived
 ---
 
-Often, you will need to _derive_ state from other state. For this, we have the `$derived` rune:
+كثيرًا ما ستحتاج إلى _اشتقاق_ حالة (state) من حالة أخرى. ولهذا لدينا الـ rune المسمّى `$derived`:
 
 ```js
 /// file: App.svelte
@@ -11,11 +11,11 @@ let numbers = $state([1, 2, 3, 4]);
 +++let total = $derived(numbers.reduce((t, n) => t + n, 0));+++
 ```
 
-We can now use this in our markup:
+يمكننا الآن استخدامه في الـ markup:
 
 ```svelte
 /// file: App.svelte
 <p>{numbers.join(' + ')} = +++{total}+++</p>
 ```
 
-The expression inside the `$derived` declaration will be re-evaluated whenever its dependencies (in this case, just `numbers`) are updated.
+يُعاد تقييم التعبير (expression) داخل التصريح `$derived` كلما تحدّثت الـ dependencies الخاصة به (في هذه الحالة `numbers` فقط).
