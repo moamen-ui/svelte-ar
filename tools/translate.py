@@ -28,7 +28,15 @@ def files():
     return full, bare_
 def pages(): return sorted(files()[0])
 @functools.lru_cache(None)
-def source(f): return git('show', f'{BASE}:{f}').lstrip('\ufeff')
+def sources():
+    names = [x for x in git('ls-tree', '-r', '--name-only', '-z', BASE, C).split('\0') if x.endswith('.md')]
+    out = subprocess.run(['git', '-C', R, 'cat-file', '--batch'], input=''.join(f'{BASE}:{n}\n' for n in names).encode(), check=True, capture_output=True).stdout
+    found, i = {}, 0
+    for n in names:
+        j = out.index(b'\n', i); size = int(out[i:j].split()[-1])
+        found[n] = out[j + 1:j + 1 + size].decode().replace('\r\n', '\n'); i = j + 1 + size + 1
+    return found
+def source(f): return (sources()[f] if f in sources() else git('show', f'{BASE}:{f}')).lstrip('\ufeff')
 PATCH = {}   # places that differ from svelte.dev on purpose, after join: page -> [(English text, ours)]
 API = re.compile(r'(?m)^```js\n// @noErrors\nimport .*', re.S)   # from here on made from the source code by sync-docs
 

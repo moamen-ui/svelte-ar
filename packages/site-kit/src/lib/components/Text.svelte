@@ -152,6 +152,11 @@
 				overflow: hidden;
 				text-overflow: ellipsis;
 			}
+
+			/* a title in code stays on the side of the text around it */
+			&:dir(rtl) > span {
+				text-align: right;
+			}
 		}
 
 		/* code reads left to right inside an Arabic sentence too */

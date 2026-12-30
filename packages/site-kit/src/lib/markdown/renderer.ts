@@ -653,7 +653,7 @@ export async function render_content_markdown(
 					<div class="code-block" dir="ltr">
 						<div class="controls">
 							<div class="tabs" role="tablist" aria-label="الملفات">${buttons.join('')}</div>
-							<div class="open-in-playground"><a href="/playground/untitled#${current_block.hash}">افتح <span class="if-large">في الـ playground</span></a></div>
+							<div class="open-in-playground"><a dir="rtl" href="/playground/untitled#${current_block.hash}">افتح <span class="if-large">في الـ playground</span></a></div>
 							${current_block.converted ? `<input class="ts-toggle raised" checked title="تبديل اللغة" type="checkbox" aria-label="تبديل JS/TS">` : ``}
 							<button class="copy-to-clipboard raised" title="نسخ" aria-label="نسخ"></button>
 						</div>`;
